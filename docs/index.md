@@ -102,9 +102,9 @@ pixi run serve
 ## End-to-End Online Repair Loop
 
 ```{mermaid}
-flowchart LR
-    ZED[Orin AGX + ZED X Nano<br/>3xSFP + 3xSC Failure Trace] --> CAL[Residual Calibrator<br/>reflexgraph.residuals]
+flowchart TD
     PPLX[Perplexity Portable Computer<br/>PPLX 27B Local · SKILL.md] -->|"compact JSON <450 tok"| CLI[reflexgraph CLI]
+    ZED[Orin AGX + ZED X Nano<br/>3xSFP + 3xSC Failure Trace] --> CAL[Residual Calibrator<br/>reflexgraph.residuals]
     CLI --> CAL
     CAL -->|"minimal perturbation θ̂"| SIM[Pluggable Physics Engine<br/>mujoco / BART bridge]
     SIM --> SPLICE[Surgical Reflex Splicer<br/>reflexgraph.splicer]

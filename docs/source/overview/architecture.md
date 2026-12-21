@@ -8,20 +8,19 @@ flowchart TD
     SKILL -->|"compact JSON <450 tok"| CLI[reflexgraph CLI<br/>src/reflexgraph/cli.py]
     CLI --> CORE[Core Orchestrator<br/>src/reflexgraph/core.py]
 
-    CORE --> IR[ReflexGraph IR & Diff<br/>src/reflexgraph/graph_ir.py]
-    CORE --> TB[3xSFP + 3xSC Taskboard<br/>src/reflexgraph/taskboard.py]
+    CORE --> IR[ReflexGraph IR & Taskboard<br/>graph_ir.py + taskboard.py]
     CORE --> CAL[Residual Calibrator<br/>src/reflexgraph/residuals.py]
-    CORE --> SPLICE[Surgical Reflex Splicer<br/>src/reflexgraph/splicer.py]
-    CORE --> GATE[Zero-Regression Gate<br/>src/reflexgraph/regression.py]
-
+    IR --> SPLICE[Surgical Reflex Splicer<br/>src/reflexgraph/splicer.py]
     CAL --> ENG[Pluggable Physics Engine<br/>src/reflexgraph/sim_engine.py]
-    GATE --> ENG
+
     ENG -->|"--engine mujoco"| MJ[Calibrated Contact Solver]
     ENG -->|"--engine bart"| BART[Upstream BART / RoboSim Bridge]
+    SPLICE --> GATE[Zero-Regression Gate<br/>src/reflexgraph/regression.py]
+    MJ --> GATE
+    BART --> GATE
 
-    CORE -->|"--mode sim"| SIM[ZED Replay Driver<br/>drivers/sim.py]
-    CORE -->|"--mode hardware --confirm"| HW[reBot Arm + Orin ZED Driver<br/>drivers/hardware.py]
-    CORE --> WEB[Obsidian DAG Diff Web UI<br/>src/reflexgraph/webapp.py :8081]
+    GATE -->|"--mode sim"| SIM[ZED Replay + Web UI :8081<br/>drivers/sim.py + webapp.py]
+    GATE -->|"--mode hardware --confirm"| HW[reBot Arm + Orin ZED Driver<br/>drivers/hardware.py]
 ```
 
 ## Surgical Reflex Splicing Topology (`v0 → v3`)
@@ -29,7 +28,7 @@ flowchart TD
 All six nominal spine nodes (`n0_pregrasp → n5_release_verify`) remain untouched across every version. Fault edges branch ONLY on measured physical failure triggers and rejoin cleanly without introducing cycles:
 
 ```{mermaid}
-flowchart LR
+flowchart TD
     N0[n0_pregrasp<br/>MoveToPregrasp] --> N1[n1_grasp<br/>CloseGripper]
     N1 --> N2[n2_lift<br/>LiftClear]
     N2 --> N3[n3_approach<br/>MoveAboveBay]
