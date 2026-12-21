@@ -1,21 +1,21 @@
 # API Reference
 
-Auto-generated Python API documentation for `project_pkg`.
+Auto-generated Python API documentation for `reflexgraph`.
 
 ```{eval-rst}
-.. automodule:: project_pkg.core
+.. automodule:: reflexgraph.core
    :members:
    :undoc-members:
 
-.. automodule:: project_pkg.cli
+.. automodule:: reflexgraph.cli
    :members:
    :undoc-members:
 
-.. automodule:: project_pkg.drivers.sim
+.. automodule:: reflexgraph.drivers.sim
    :members:
    :undoc-members:
 
-.. automodule:: project_pkg.drivers.hardware
+.. automodule:: reflexgraph.drivers.hardware
    :members:
    :undoc-members:
 ```

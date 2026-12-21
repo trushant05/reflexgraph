@@ -1,13 +1,13 @@
-# Project Name — One-Page Brief
+# ReflexGraph — One-Page Brief
 
-- **Repository:** https://github.com/trushant05/project-slug
+- **Repository:** https://github.com/trushant05/reflexgraph
 - **Target System:** Replace with target workstation / hardware (e.g., Dell Pro Precision GB10)
 - **Local Model / Stack:** Replace with local model or runtime (e.g., PPLX 27B / Qwen 3.8 27B)
 - **Off-Device Execution:** None (100% local · 0 cloud credits)
 
 ## 1. What It Does
 
-Short one-sentence description of what this standalone project builds and solves. Replace with 2–3 crisp sentences explaining the core capability and user experience.
+Online Real-to-Sim-to-Real failure residual calibration and surgical reflex splicing for 3xSFP + 3xSC datacenter optics insertion on Dell RTX PRO 6000. Replace with 2–3 crisp sentences explaining the core capability and user experience.
 
 ## 2. The Problem It Solves & Who It's For
 
@@ -21,7 +21,7 @@ Describe the end-to-end pipeline (harness, local model, compact CLI, simulation 
 
 ## 4. Measured Results
 
-| Metric | Baseline | Project Name |
+| Metric | Baseline | ReflexGraph |
 | :--- | :--- | :--- |
 | Cloud Credits Used | — | **0** |
 | End-to-End Runtime | — | *TBD* |

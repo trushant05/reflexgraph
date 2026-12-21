@@ -1,6 +1,6 @@
 # Overview
 
-> Short one-sentence description of what this standalone project builds and solves.
+> Online Real-to-Sim-to-Real failure residual calibration and surgical reflex splicing for 3xSFP + 3xSC datacenter optics insertion on Dell RTX PRO 6000.
 
 ```{margin} Template Tip
 Replace the placeholder copy on this page after running `scripts/init_project.py`. See **Usage → UI Components** for copy-ready tabs, dropdowns, admonitions, margin notes, and Mermaid blocks.
@@ -8,12 +8,12 @@ Replace the placeholder copy on this page after running `scripts/init_project.py
 
 ## Problem Statement
 
-Replace this placeholder with the real-world engineering problem **Project Name** addresses, who experiences it, and why existing solutions fall short.
+Replace this placeholder with the real-world engineering problem **ReflexGraph** addresses, who experiences it, and why existing solutions fall short.
 
 ## Design Goals
 
 - **Local-First & Reproducible:** Runs deterministically out of the box via `--mode sim` with zero external API keys required.
-- **Clean Driver Abstraction:** Separates core domain logic (`project_pkg.core`) from simulation (`drivers.sim`) and physical hardware (`drivers.hardware`).
+- **Clean Driver Abstraction:** Separates core domain logic (`reflexgraph.core`) from simulation (`drivers.sim`) and physical hardware (`drivers.hardware`).
 - **Agent-Friendly CLI:** Compact, bounded JSON output engineered for both human operators and local AI harnesses.
 
 :::{admonition} Dual Execution Modes

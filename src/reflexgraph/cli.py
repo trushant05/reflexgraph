@@ -1,4 +1,4 @@
-"""Compact JSON CLI for Project Name (friendly to humans and local AI agents)."""
+"""Compact JSON CLI for ReflexGraph (friendly to humans and local AI agents)."""
 
 from __future__ import annotations
 
@@ -6,14 +6,14 @@ import argparse
 import json
 import sys
 
-from project_pkg.core import execute_workflow, get_status
+from reflexgraph.core import execute_workflow, get_status
 
 
 def build_parser() -> argparse.ArgumentParser:
     """Construct the top-level CLI argument parser."""
     parser = argparse.ArgumentParser(
-        prog="project-cli",
-        description="Short one-sentence description of what this standalone project builds and solves.",
+        prog="reflexgraph",
+        description="Online Real-to-Sim-to-Real failure residual calibration and surgical reflex splicing for 3xSFP + 3xSC datacenter optics insertion on Dell RTX PRO 6000.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

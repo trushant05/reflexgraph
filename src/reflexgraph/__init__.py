@@ -1,4 +1,4 @@
-"""Project Name — standalone Python package."""
+"""ReflexGraph — standalone Python package."""
 
 from __future__ import annotations
 

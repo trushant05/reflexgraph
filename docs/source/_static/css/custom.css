@@ -9,12 +9,12 @@
    ========================================================================== */
 
 :root {
-  --brand-accent: #38bdf8;
-  --brand-accent-hover: #7dd3fc;
-  --brand-accent-soft: rgba(56, 189, 248, 0.12);
-  --brand-accent-border: rgba(56, 189, 248, 0.35);
-  --brand-emerald: #76b900;
-  --brand-emerald-soft: rgba(118, 185, 0, 0.14);
+  --brand-accent: #52a65a;
+  --brand-accent-hover: #72c47a;
+  --brand-accent-soft: rgba(82, 166, 90, 0.14);
+  --brand-accent-border: rgba(82, 166, 90, 0.38);
+  --brand-emerald: #52a65a;
+  --brand-emerald-soft: rgba(82, 166, 90, 0.14);
 
   --pst-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --pst-font-family-heading: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -590,9 +590,9 @@ html[data-theme="dark"] .sd-badge.sd-bg-primary {
 }
 
 html[data-theme="dark"] .sd-badge.sd-bg-success {
-  background-color: rgba(118, 185, 0, 0.14) !important;
-  color: #a3e635 !important;
-  border: 1px solid rgba(118, 185, 0, 0.38) !important;
+  background-color: rgba(82, 166, 90, 0.14) !important;
+  color: #86d68e !important;
+  border: 1px solid rgba(82, 166, 90, 0.38) !important;
 }
 
 html[data-theme="dark"] .sd-badge.sd-bg-info {

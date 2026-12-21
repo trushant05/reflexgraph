@@ -11,10 +11,10 @@ Before editing files manually, run the built-in hydrator from the repository roo
 
 ```bash
 python3 scripts/init_project.py \
-  --name "My Project Name" \
+  --name "My ReflexGraph" \
   --slug "my-project-name" \
   --pkg "my_project_name" \
-  --cli "my-project-cli" \
+  --cli "my-reflexgraph" \
   --tagline "Concise one-sentence description of what this project builds and solves." \
   --github-user "trushant05" \
   --accent cyan
@@ -28,13 +28,13 @@ python3 scripts/init_project.py \
 
 | Placeholder Token | Meaning | Typical Replacement |
 | :--- | :--- | :--- |
-| `Project Name` | Human-readable title | `"LocalBART"` |
-| `project-slug` | GitHub repository name / pip dist name | `"local-bart"` |
-| `project_pkg` | Importable Python package in `src/` | `"local_bart"` |
-| `project-cli` | Console entrypoint in `pyproject.toml` | `"bart-cli"` |
-| `project-skill` | Agent skill directory under `skills/` | `"local-bart"` |
+| `ReflexGraph` | Human-readable title | `"LocalBART"` |
+| `reflexgraph` | GitHub repository name / pip dist name | `"local-bart"` |
+| `reflexgraph` | Importable Python package in `src/` | `"local_bart"` |
+| `reflexgraph` | Console entrypoint in `pyproject.toml` | `"bart-cli"` |
+| `reflexgraph` | Agent skill directory under `skills/` | `"local-bart"` |
 | `trushant05` | GitHub owner username | `"trushant05"` |
-| `Short one-sentence description of what this standalone project builds and solves.` | Project tagline | Your 1-sentence value prop |
+| `Online Real-to-Sim-to-Real failure residual calibration and surgical reflex splicing for 3xSFP + 3xSC datacenter optics insertion on Dell RTX PRO 6000.` | Project tagline | Your 1-sentence value prop |
 
 ---
 
@@ -54,14 +54,14 @@ python3 scripts/init_project.py \
 │   ├── init_project.py               # 1-command template hydrator
 │   ├── install.sh                    # Reproducible 1-command local install
 │   └── smoke_test.sh                 # Zero-hardware end-to-end verification
-├── src/project_pkg/                  # Standalone Python source package (renamed by init_project.py)
+├── src/reflexgraph/                  # Standalone Python source package (renamed by init_project.py)
 │   ├── __init__.py
 │   ├── cli.py                        # Compact JSON CLI (human & local-agent friendly)
 │   ├── core.py                       # Core logic + hardware safety gate
 │   └── drivers/
 │       ├── sim.py                    # Default deterministic zero-hardware backend (--mode sim)
 │       └── hardware.py               # Real physical device / SDK backend (--mode hardware)
-├── skills/project-skill/SKILL.md     # Optional local AI harness skill (e.g., Perplexity Portable Computer)
+├── skills/reflexgraph/SKILL.md     # Optional local AI harness skill (e.g., Perplexity Portable Computer)
 ├── brief/one_page_brief.md           # Optional 1-page executive/hackathon brief template (delete if unused)
 ├── tests/test_smoke.py               # Pytest suite
 └── docs/
