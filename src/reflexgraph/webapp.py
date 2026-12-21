@@ -2,6 +2,7 @@
 
 Self-contained Python stdlib HTTP server (default ``0.0.0.0:8081``, zero
 external CDNs) rendering:
+
 1. Interactive Before vs. After ReflexGraph DAG Diff SVG (red fault triggers ->
    shaded NVIDIA emerald ``#52a65a`` spliced recovery branches).
 2. 3xSFP + 3xSC Datacenter Optics Taskboard Bay pass/fail heatmap.

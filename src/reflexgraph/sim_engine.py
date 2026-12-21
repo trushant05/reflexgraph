@@ -1,6 +1,7 @@
 """Pluggable contact/insertion physics engine and co-resident 96 GB VRAM probe.
 
 Supports two backends:
+
 - ``--engine mujoco`` (default): Fast, deterministic, zero-compile contact &
   insertion mechanics calibrated to MSA SFP (``13.9 x 9.2 mm``) and keyed SC
   (``9.4 x 9.4 mm``) connectors. Runs identically on any judge laptop or Linux
