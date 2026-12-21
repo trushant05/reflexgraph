@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "capture_id": "zed_x_nano_optics_taskboard_2026_12_20",
+  "sensor": {
+    "camera_model": "Stereolabs ZED X Nano",
+    "host": "NVIDIA Jetson Orin AGX (LAN)",
+    "resolution": [1920, 1200],
+    "stereo_baseline_mm": 50.0,
+    "depth_sigma_mm": 0.35,
+    "frame_id": "rebot_base_link"
+  },
+  "taskboard": {
+    "name": "3xSFP + 3xSC AI-for-Industry Datacenter Optics Taskboard",
+    "dimensions_mm": [180.0, 120.0, 28.0],
+    "board_origin_robot_mm": [210.0, 0.0, 0.0],
+    "faceplate_z_mm": 28.0,
+    "material": "CF-PETG + anodized aluminum SFP cages"
+  },
+  "bays": [
+    {
+      "bay_id": "bay1_sfp",
+      "bay_group": "bay1_nominal",
+      "connector": "SFP",
+      "pose_mm": [-55.0, 26.0, 28.0],
+      "clearance_mm": 0.40,
+      "friction_mu": 0.42,
+      "neighbor_pitch_mm": 28.0,
+      "occupied_neighbors": 0,
+      "confidence": 0.992
+    },
+    {
+      "bay_id": "bay1_sc",
+      "bay_group": "bay1_nominal",
+      "connector": "SC",
+      "pose_mm": [-55.0, -26.0, 28.0],
+      "clearance_mm": 0.40,
+      "friction_mu": 0.42,
+      "neighbor_pitch_mm": 28.0,
+      "occupied_neighbors": 0,
+      "confidence": 0.990
+    },
+    {
+      "bay_id": "bay2_sfp",
+      "bay_group": "bay2_tight_fit",
+      "connector": "SFP",
+      "pose_mm": [0.0, 26.0, 28.0],
+      "clearance_mm": 0.15,
+      "friction_mu": 0.16,
+      "neighbor_pitch_mm": 24.0,
+      "occupied_neighbors": 0,
+      "confidence": 0.985
+    },
+    {
+      "bay_id": "bay2_sc",
+      "bay_group": "bay2_tight_fit",
+      "connector": "SC",
+      "pose_mm": [0.0, -26.0, 28.0],
+      "clearance_mm": 0.15,
+      "friction_mu": 0.18,
+      "neighbor_pitch_mm": 24.0,
+      "occupied_neighbors": 0,
+      "confidence": 0.984
+    },
+    {
+      "bay_id": "bay3_sfp",
+      "bay_group": "bay3_crowded",
+      "connector": "SFP",
+      "pose_mm": [55.0, 26.0, 28.0],
+      "clearance_mm": 0.25,
+      "friction_mu": 0.34,
+      "neighbor_pitch_mm": 4.0,
+      "occupied_neighbors": 2,
+      "occupied_neighbor_bboxes": [
+        {
+          "label": "neighbor_sfp_left",
+          "center_offset_mm": [-17.9, 0.0, 11.0],
+          "size_mm": [13.9, 9.2, 22.0]
+        },
+        {
+          "label": "neighbor_sfp_right",
+          "center_offset_mm": [17.9, 0.0, 11.0],
+          "size_mm": [13.9, 9.2, 22.0]
+        }
+      ],
+      "confidence": 0.976
+    },
+    {
+      "bay_id": "bay3_sc",
+      "bay_group": "bay3_crowded",
+      "connector": "SC",
+      "pose_mm": [55.0, -26.0, 28.0],
+      "clearance_mm": 0.25,
+      "friction_mu": 0.34,
+      "neighbor_pitch_mm": 4.0,
+      "occupied_neighbors": 2,
+      "occupied_neighbor_bboxes": [
+        {
+          "label": "neighbor_sc_left",
+          "center_offset_mm": [-13.4, 0.0, 11.0],
+          "size_mm": [9.4, 9.4, 22.0]
+        },
+        {
+          "label": "neighbor_sc_right",
+          "center_offset_mm": [13.4, 0.0, 11.0],
+          "size_mm": [9.4, 9.4, 22.0]
+        }
+      ],
+      "confidence": 0.978
+    }
+  ],
+  "staged_modules": [
+    {
+      "module_id": "sfp_module_01",
+      "connector": "SFP",
+      "pose_mm": [-78.0, 48.0, 28.0],
+      "surface": "smooth_anodized_aluminum",
+      "mass_kg": 0.032
+    },
+    {
+      "module_id": "sc_module_01",
+      "connector": "SC",
+      "pose_mm": [-78.0, -48.0, 28.0],
+      "surface": "molded_pbt_keyed",
+      "mass_kg": 0.018
+    }
+  ],
+  "captured_failure_traces": {
+    "p1": {
+      "trace_id": "trace_p1_bay2_sfp_wedge_slip",
+      "bay_id": "bay2_sfp",
+      "connector": "SFP",
+      "failed_node_id": "n4_insert",
+      "zed_pose_slip_mm": 3.15,
+      "zed_xy_residual_mm": [0.85, -0.45],
+      "zed_yaw_residual_deg": 2.9,
+      "contact_z_depth_mm": 2.2,
+      "peak_axial_force_n": 13.8,
+      "peak_joint_torque_nm": 1.18,
+      "lateral_contact_force_n": 1.4,
+      "occupied_neighbors": 0,
+      "notes": "Bay 2 tight-fit 0.15 mm SFP cage bevel wedge with low-friction anodized pull-tab slip."
+    },
+    "p2": {
+      "trace_id": "trace_p2_bay2_sc_key_mismatch",
+      "bay_id": "bay2_sc",
+      "connector": "SC",
+      "failed_node_id": "n4_insert",
+      "zed_pose_slip_mm": 0.65,
+      "zed_xy_residual_mm": [0.42, 0.31],
+      "zed_yaw_residual_deg": 6.2,
+      "contact_z_depth_mm": 3.1,
+      "peak_axial_force_n": 12.6,
+      "peak_joint_torque_nm": 0.96,
+      "lateral_contact_force_n": 0.9,
+      "occupied_neighbors": 0,
+      "notes": "Bay 2 keyed SC connector stalled on alignment keyway shoulder before snap-latch click."
+    },
+    "p3": {
+      "trace_id": "trace_p3_bay3_crowded_corridor",
+      "bay_id": "bay3_sfp",
+      "connector": "SFP",
+      "failed_node_id": "n3_approach",
+      "zed_pose_slip_mm": 0.48,
+      "zed_xy_residual_mm": [0.55, -0.30],
+      "zed_yaw_residual_deg": 1.8,
+      "contact_z_depth_mm": 0.0,
+      "peak_axial_force_n": 4.2,
+      "peak_joint_torque_nm": 1.42,
+      "lateral_contact_force_n": 9.8,
+      "occupied_neighbors": 2,
+      "notes": "Bay 3 crowded 4 mm pitch neighbor fiber boot collision during lateral approach."
+    }
+  }
+}
