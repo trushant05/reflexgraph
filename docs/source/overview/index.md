@@ -3,12 +3,12 @@
 > Online Real-to-Sim-to-Real failure residual calibration and surgical reflex splicing for 3×SFP + 3×SC datacenter optics insertion on Dell Pro Max T2 (RTX PRO 6000 Blackwell, 96 GB VRAM).
 
 ```{margin} Hackathon Entry #1
-Built for the **Dell Pro Precision × NVIDIA × Perplexity Portable Computer Hackathon** — 100% local execution with **0 cloud credits** and deterministic zero-hardware verification.
+Built for the **Dell Pro Precision × NVIDIA × Perplexity Portable Computer Hackathon**: 100% local execution with **0 cloud credits** and deterministic zero-hardware verification.
 ```
 
 ## Problem Statement
 
-High-density AI datacenter assembly and maintenance depend on mating thousands of fragile optical transceivers—**MSA SFF-8432 SFP/SFP+ cages (`13.9 × 9.2 mm`)** and **IEC 61754-4 keyed SC adapters (`9.4 × 9.4 mm`)**. Offline agentic manipulation pipelines such as UC Berkeley + NVIDIA's **BART** (`Berkeley-Agentic-Robotics-Toolkit`) generate clean nominal skill graphs that pass open, nominal bays, yet break down immediately on real hardware perturbations:
+High-density AI datacenter assembly and maintenance depend on mating thousands of fragile optical transceivers: **MSA SFF-8432 SFP/SFP+ cages (`13.9 × 9.2 mm`)** and **IEC 61754-4 keyed SC adapters (`9.4 × 9.4 mm`)**. Offline agentic manipulation pipelines such as UC Berkeley + NVIDIA's **BART** (`Berkeley-Agentic-Robotics-Toolkit`) generate clean nominal skill graphs that pass open, nominal bays, yet break down immediately on real hardware perturbations:
 
 1. **Tight-fit bevel wedging & smooth-module slip (Bay 2):** Tight `0.15 mm` SFP cages combined with anodized low-friction pull-tabs (`μ = 0.16`) cause parallel-jaw slip and chamfer lip wedges during rigid linear descent.
 2. **Keyway shoulder stalls (Bay 2 SC):** Just `±4–8°` of wrist or ZED orientation drift stalls keyed `9.4 × 9.4 mm` SC connectors against the keyway shoulder before the snap-latch clicks.
@@ -33,7 +33,7 @@ Every reviewer and CI runner can verify the complete `v0 → v3` Real→Sim→Re
 
 | Policy Revision | Spliced Reflex Branch(es) | Perturbed Gauntlet (36 trials) | Bay 1 Nominal Lock (12 trials) | Nominal Regression |
 | :--- | :--- | :---: | :---: | :---: |
-| **`v0` (Baseline Rigid)** | None (6 nominal nodes) | **16.7%** (6/36) | **100.0%** (12/12) | — |
+| **`v0` (Baseline Rigid)** | None (6 nominal nodes) | **16.7%** (6/36) | **100.0%** (12/12) | N/A |
 | **`v1` (After P1 Splice)** | `+ForceRampRegrasp`, `+CompliantLeadInWiggle` | **41.7%** (15/36) | **100.0%** (12/12) | **0.0%** |
 | **`v2` (After P2 Splice)** | `+KeyAlignRotateAndSeat` | **66.7%** (24/36) | **100.0%** (12/12) | **0.0%** |
 | **`v3` (After P3 Splice)** | `+VerticalClearanceDropIn` | **94.4%** (34/36) | **100.0%** (12/12) | **0.0%** |

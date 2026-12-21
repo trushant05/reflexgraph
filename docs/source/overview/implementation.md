@@ -1,6 +1,6 @@
 # Implementation Blueprint & Trilogy Context
 
-This page captures the complete implementation specification, hardware integration roadmap, and cross-project synergy so engineers—and AI coding agents reading `AGENTS.md`—can extend **ReflexGraph** cleanly on dedicated hardware.
+This page captures the complete implementation specification, hardware integration roadmap, and cross-project synergy so engineers (and AI coding agents reading `AGENTS.md`) can extend **ReflexGraph** cleanly on dedicated hardware.
 
 ## Connected Hackathon Trilogy (100% Standalone Repos)
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0 — Dell Pro Precision × NVIDIA × Perplexity Hackathon Release
+## v0.1.0: Dell Pro Precision × NVIDIA × Perplexity Hackathon Release
 
 - **ReflexGraph IR (`graph_ir.py`):** Added versioned typed `PolicyGraph` DAG (`SkillNode`, `ReflexEdge`), Kahn cycle detection, workspace/force safety envelope checks, BART `graph-as-policy` export, and structural `diff_graphs`.
 - **3×SFP + 3×SC Taskboard & Pluggable Physics (`taskboard.py`, `sim_engine.py`):** Modeled MSA SFF-8432 SFP (`13.9 × 9.2 mm`) and keyed SC (`9.4 × 9.4 mm`) bays across Nominal, Tight-Fit (`0.15 mm` + `μ=0.16`), and Crowded (`4 mm` pitch) regimes, plus `--engine mujoco|bart` adapters and live `nvidia-smi` 96 GB VRAM probe.

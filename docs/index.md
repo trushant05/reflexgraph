@@ -9,7 +9,7 @@
   <div class="hero-title">ReflexGraph</div>
   <p class="hero-subtitle">
     Online Real&rarr;Sim&rarr;Real failure residual calibration and surgical reflex splicing for
-    3&times;SFP + 3&times;SC datacenter optics insertion &mdash; 100% local, zero cloud credits,
+    3&times;SFP + 3&times;SC datacenter optics insertion: 100% local, zero cloud credits,
     zero nominal regression.
   </p>
   <div class="hero-actions">
@@ -38,7 +38,7 @@ Ingests ZED X Nano 3D pose slip, early Z-contact depth, and reBot Arm joint torq
 ::::{grid-item-card} Surgical Reflex Splicing + Zero-Regression Gate
 :class-card: project-card
 
-Instead of rewriting a brittle monolithic script, **ReflexGraph** grafts typed recovery branches (`ForceRampRegrasp`, `CompliantLeadInWiggle`, `KeyAlignRotateAndSeat`, `VerticalClearanceDropIn`) onto ONLY the failing node—driving perturbed gauntlet pass rate from **16.7% → 94.4%** with **0.0% Bay 1 nominal regression**.
+Instead of rewriting a brittle monolithic script, **ReflexGraph** grafts typed recovery branches (`ForceRampRegrasp`, `CompliantLeadInWiggle`, `KeyAlignRotateAndSeat`, `VerticalClearanceDropIn`) onto ONLY the failing node, driving perturbed gauntlet pass rate from **16.7% → 94.4%** with **0.0% Bay 1 nominal regression**.
 
 :::{card-footer}
 {bdg-primary}`Typed DAG IR` {bdg-success}`0.0% Regression`
@@ -59,7 +59,7 @@ Co-residents **Perplexity Portable Computer (`PPLX 27B`)**, physics simulation, 
 
 ## 60-Second Zero-Hardware Quickstart
 
-Select your operating system once—every command block across the documentation updates automatically.
+Select your operating system once, and every command block across the documentation updates automatically.
 
 ::::{tab-set}
 :sync-group: platform
