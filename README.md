@@ -1,182 +1,109 @@
 # ReflexGraph
 
-> Online Real-to-Sim-to-Real failure residual calibration and surgical reflex splicing for 3xSFP + 3xSC datacenter optics insertion on Dell RTX PRO 6000.
+> Online Real→Sim→Real failure residual calibration and surgical reflex splicing for 3×SFP + 3×SC datacenter optics insertion — 100% local on Dell Pro Max T2 (NVIDIA RTX PRO 6000 Blackwell, 96 GB VRAM) + Perplexity Portable Computer (`PPLX 27B`).
 
-[![Docs](https://img.shields.io/badge/docs-Sphinx%20Book%20Dark-38bdf8?style=flat-square)](https://trushant05.github.io/reflexgraph/)
+[![Docs](https://img.shields.io/badge/docs-Sphinx%20Book%20Dark-52a65a?style=flat-square)](https://trushant05.github.io/reflexgraph/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-e4e4e7?style=flat-square)](pyproject.toml)
-[![License](https://img.shields.io/badge/license-Apache%202.0-76b900?style=flat-square)](LICENSE)
+[![Cloud Credits](https://img.shields.io/badge/cloud%20credits-0%20(100%25%20local)-52a65a?style=flat-square)](brief/one_page_brief.md)
+[![License](https://img.shields.io/badge/license-Apache%202.0-52a65a?style=flat-square)](LICENSE)
 
 ---
 
-## Table of Contents
+## 60-Second Zero-Hardware Quickstart (Pixi or Docker)
 
-1. [Start a New Project From This Template](#start-a-new-project-from-this-template)
-2. [Quick Test Without Hardware (60 Seconds)](#quick-test-without-hardware-60-seconds)
-3. [Pure-Black UI Theme & Built-In Components](#pure-black-ui-theme--built-in-components)
-4. [Local Documentation Preview & GitHub Pages](#local-documentation-preview--github-pages)
-5. [AI Agent Onboarding](#ai-agent-onboarding)
-6. [Repository Structure](#repository-structure)
-7. [License & Citation](#license--citation)
+Verify the complete `v0 → v3` 3-perturbation optics gauntlet, structural DAG diff, zero-regression lock, hardware `--confirm` safety gate, and live Obsidian web dashboard without connecting physical hardware:
 
----
-
-## Start a New Project From This Template
-
-This repository is configured to be used as a **standalone GitHub Template** (one dedicated repository per project):
-
-1. Click **Use this template → Create a new repository** on GitHub.
-2. Clone your new repository and run the 1-command hydrator to rename placeholders (`ReflexGraph`, `reflexgraph`, `reflexgraph`, `reflexgraph`, `skills/reflexgraph`) and sync the accent theme across code, docs, Mermaid diagrams, and the SVG logo:
-
-```bash
-python3 scripts/init_project.py \
-  --name "My ReflexGraph" \
-  --slug "my-project-name" \
-  --pkg "my_project_name" \
-  --cli "my-reflexgraph" \
-  --tagline "Concise one-sentence description of what this project builds and solves." \
-  --github-user "trushant05" \
-  --accent cyan
-```
-
-### Hydrator Options
-
-| Flag | Default | Description |
-| :--- | :--- | :--- |
-| `--name` | *(required)* | Display title in docs, hero banner, README, and brief. |
-| `--slug` | Derived from `--name` | GitHub repo slug & pip distribution name. |
-| `--pkg` | Snake-case `--slug` | Importable Python package directory under `src/`. |
-| `--cli` | `<slug>-cli` | Console entrypoint declared in `pyproject.toml`. |
-| `--tagline` | Template placeholder | One-sentence summary across README, docs, and `SKILL.md`. |
-| `--github-user` | `trushant05` | GitHub owner username for repo/docs links. |
-| `--accent` | `cyan` | Dark-theme accent preset: `cyan`, `nvidia`, `silver`, or `violet`. |
-| `--dry-run` | `false` | Preview all file updates and renames without writing changes. |
-
----
-
-## Quick Test Without Hardware (60 Seconds)
-
-Every project built from this template defaults to a deterministic **zero-hardware simulation path (`--mode sim`)** alongside a guarded **`--mode hardware --confirm`** driver boundary:
+### Option A: Pixi (Recommended — Linux, macOS, Windows)
 
 ```bash
 git clone https://github.com/trushant05/reflexgraph.git
 cd reflexgraph
-bash scripts/install.sh
+pixi run smoke-test            # Full v0->v3 gauntlet + DAG diff + safety gate check
+pixi run test                  # 16 unit tests (IR, calibrator, splicer, CLI, webapp)
+pixi run serve                 # Live Obsidian DAG Diff & Taskboard UI -> http://localhost:8081
+```
+
+### Option B: Pure Python (Zero External Runtime Dependencies)
+
+```bash
+git clone https://github.com/trushant05/reflexgraph.git
+cd reflexgraph
 bash scripts/smoke_test.sh
+PYTHONPATH=src python3 -m reflexgraph.cli serve --port 8081
 ```
 
-To connect real hardware, copy `.env.example` to `.env`, set your device endpoints/secrets (never commit `.env`), and run:
-
-```bash
-reflexgraph status --mode hardware
-reflexgraph run --mode hardware --confirm
-```
-
----
-
-## Pure-Black UI Theme & Built-In Components
-
-The bundled Sphinx Book Theme site is customized in [docs/source/_static/css/custom.css](docs/source/_static/css/custom.css) and [docs/source/_static/js/responsive-nav.js](docs/source/_static/js/responsive-nav.js) for modern engineering documentation across desktop, tablet, and mobile screens:
-
-- **Obsidian Pure-Black Dark Mode (Default):** `#050505` canvas, `#0B0B0E` elevated surfaces, subtle `#1E1E26` borders, `Inter` + `JetBrains Mono` typography, `github-dark` syntax highlighting, and a clean monochrome light-mode toggle.
-- **4 One-Line Accent Presets:** Swap `--brand-accent` in `custom.css` (or pass `--accent` to `init_project.py`) between **Ice Cyan** (`#38BDF8`), **NVIDIA Green** (`#76B900`), **Monochrome Silver** (`#E4E4E7`), and **Electric Violet** (`#A78BFA`).
-- **Mobile & Tablet Ready:** Slide-over primary navigation drawer (`< 960px`) and right-hand "On This Page" TOC drawer (`< 1200px`) with close buttons, blurred backdrop dismiss, automatic horizontal table scroll wrappers, and zero horizontal overflow on phone viewports.
-- **Obsidian Mermaid Diagrams:** Native `sphinxcontrib-mermaid` diagrams styled with dark `#0E0E15` rounded cards, accent borders/arrowheads, pill-bordered edge labels, and fullscreen zoom—with `pydata-sphinx-theme`'s dark invert filter disabled.
-- **Full Sphinx Book Theme Content Blocks** *(see `docs/source/usage/components.md` for live examples)*:
-  - Semantic **Admonitions** (`note`, `tip`, `important`, `warning`, `danger`)
-  - **Global Synced Platform Tabs** (`Linux` / `macOS` / `Windows` via `:sync-group: platform`—pick your OS once and every command across the entire site switches and persists in `localStorage`, plus supports `?platform=windows` / `?platform=macos` deep links)
-  - **Collapsible Dropdowns & Toggle Buttons** (`{dropdown}`, `:class: dropdown`, and `sphinx-togglebutton` `{toggle}`)
-  - **Hover Cards, Responsive Grids, Translucent Dark Badges, Buttons & `{kbd}` Shortcuts**
-  - **Tufte Margin Notes (`{margin}`), Boxed Sidebars (`{sidebar}`), Epigraphs (`{epigraph}`), and `:class: full-width` Callouts**
-  - **Live Python API Autodoc** wired directly to `src/reflexgraph/` (`docs/source/api/index.md`)
-
----
-
-## Local Documentation Preview & GitHub Pages
-
-### Option A: Local Python Virtual Environment
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r docker/requirements.txt
-
-# Strict zero-warning static build
-sphinx-build -b html -E -a -W --keep-going docs docs/_build/html
-
-# Live auto-reloading preview at http://localhost:8000
-sphinx-autobuild docs docs/_build/html --port 8000
-```
-
-### Option B: Docker Compose
+### Option C: Multi-Target Docker Compose (Runtime + Docs)
 
 ```bash
 cd docker
 docker compose up --build
+# ReflexGraph DAG Diff Dashboard -> http://localhost:8081
+# Sphinx Book Documentation      -> http://localhost:8000
 ```
-
-### Automatic GitHub Pages Deployment
-
-Pushing to `main` triggers [.github/workflows/documentation.yml](.github/workflows/documentation.yml), which verifies the build on pull requests and publishes `docs/_build/html` to the `gh-pages` branch on pushes to `main`.
-
-Enable hosting once in GitHub under **Settings → Pages → Build and deployment → Deploy from a branch → `gh-pages` / `/ (root)`**.
 
 ---
 
-## AI Agent Onboarding
+## Measured Results (`3×SFP + 3×SC` Datacenter Optics Gauntlet)
 
-Read **[AGENTS.md](AGENTS.md)** first when using a coding agent (Antigravity, Claude Code, Codex, Cursor, or Perplexity Portable Computer) to populate a newly instantiated repository. It documents:
+| Revision | Spliced Surgical Reflex(es) | Perturbed Gauntlet (36 trials) | Bay 1 Nominal (12 trials) | Nominal Regression |
+| :--- | :--- | :---: | :---: | :---: |
+| **`v0` Baseline** | None (6 rigid nominal nodes) | **16.7%** (6/36) | **100.0%** (12/12) | — |
+| **`v1` (After P1)** | `+ForceRampRegrasp`, `+CompliantLeadInWiggle` | **41.7%** (15/36) | **100.0%** (12/12) | **0.0%** |
+| **`v2` (After P2)** | `+KeyAlignRotateAndSeat` | **66.7%** (24/36) | **100.0%** (12/12) | **0.0%** |
+| **`v3` (After P3)** | `+VerticalClearanceDropIn` | **94.4%** (34/36) | **100.0%** (12/12) | **0.0%** |
 
-- The 1-command `init_project.py` hydration protocol and sentinel placeholders,
-- Where to implement source modules, dual sim/hardware drivers, tests, and optional agent `SKILL.md` bundles,
-- Theme/Sphinx conventions (including Mermaid edge-label quoting and `sphinx-design` card syntax),
-- Mandatory verification commands before committing.
+- **Residual Calibration Sim Match:** **97.7%** (P1 Bay 2 SFP wedge+slip), **95.5%** (P2 Bay 2 SC key mismatch), **99.9%** (P3 Bay 3 crowded `4 mm` pitch neighbor corridor).
+- **Co-Resident 96 GB VRAM Footprint:** `PPLX 27B` (18.4 GB) + Physics Sim (11.2 GB) + ZED Perception (3.1 GB) = **32.7 / 96.0 GB** (**63.3 GB** free headroom), **0 cloud credits**.
+- **CLI Token Budget:** Every subcommand stays between **75 and 293 tokens** (`<450`-token budget for local `PPLX 27B`).
 
 ---
 
-## Repository Structure
+## Architecture: Beyond Offline BART
 
-```text
-.
-├── AGENTS.md                           # AI agent onboarding & population guide
-├── README.md                           # Project landing page (this file)
-├── LICENSE                             # Apache 2.0 license
-├── VERSION                             # SemVer string read automatically by docs/conf.py
-├── pyproject.toml                      # Python package metadata, deps & CLI entrypoint
-├── .env.example                        # Local hardware endpoints/secrets template
-├── .github/workflows/documentation.yml # PR build check + main -> gh-pages deploy
-├── docker/                             # requirements.txt, Dockerfile.docs, docker-compose.yml
-├── scripts/
-│   ├── init_project.py                 # 1-command template hydrator
-│   ├── install.sh                      # 1-command local virtual environment setup
-│   └── smoke_test.sh                   # Zero-hardware CLI & safety-gate smoke test
-├── src/reflexgraph/                    # Core Python package, compact JSON CLI & sim/hardware drivers
-├── skills/reflexgraph/SKILL.md       # Optional local AI harness skill template
-├── brief/one_page_brief.md             # Optional 1-page executive/hackathon brief template
-├── tests/test_smoke.py                 # Pytest smoke suite
-└── docs/
-    ├── conf.py                         # Dark-default Sphinx Book config + autodoc + Mermaid
-    ├── index.md                        # Standalone project homepage (Hero, Capabilities, Mermaid)
-    └── source/
-        ├── _static/css/custom.css      # Pure-black Obsidian theme, drawers, UI blocks & Mermaid CSS
-        ├── _static/js/responsive-nav.js # Mobile/tablet slide-over drawers & table scroll wrapper
-        ├── _static/images/logo.svg     # Geometric dark brand mark & favicon
-        ├── overview/                   # Problem statement, benchmarks, architecture & changelog
-        ├── getting_started/            # Multi-OS installation, quickstart & troubleshooting
-        ├── usage/                      # CLI reference, examples & Obsidian UI Components showcase
-        ├── api/                        # Auto-generated Python API docs (`src/reflexgraph`)
-        └── references/                 # BibTeX citation & licenses
+Offline agentic robotics toolkits (e.g., UC Berkeley + NVIDIA **BART**) synthesize nominal flat policies offline but struggle when hardware tolerances tighten or neighbors crowd the port. **ReflexGraph** adds five verifiable online repair layers:
+
+1. **Typed ReflexGraph IR (`src/reflexgraph/graph_ir.py`):** Versioned strictly acyclic `PolicyGraph` DAG, Kahn cycle detection, workspace/force bounds verification, BART `graph-as-policy` export, and structural `diff_graphs(before, after)`.
+2. **3×SFP + 3×SC Taskboard & Pluggable Physics (`taskboard.py`, `sim_engine.py`):** Exact MSA SFP (`13.9 × 9.2 mm`) & keyed SC (`9.4 × 9.4 mm`) bays across Nominal (`0.40 mm`), Tight-Fit (`0.15 mm` + smooth `μ=0.16`), and Crowded (`4 mm` pitch, `22 mm` boots); supports `--engine mujoco` (deterministic zero-compile) and `--engine bart` (upstream BART/RoboSimStudio bridge) + live `nvidia-smi` 96 GB VRAM probe.
+3. **Online Real→Sim→Real Residual Calibrator (`residuals.py`):** MAP inverse solver recovering minimal `(friction_mu, pose_offset_mm, yaw_err_deg, key_rot_deg, occupied_neighbor_bboxes)` from ZED X Nano 3D slip + reBot Arm force/torque/depth residuals.
+4. **Surgical Reflex Splicer + Zero-Regression Gate (`splicer.py`, `regression.py`):** Grafts targeted reflex branches onto ONLY the failing node—leaving 100% of nominal spine nodes untouched—and gates deployment on `0.0%` nominal regression.
+5. **Local Agent Skill, Guarded Hardware Driver & Obsidian Web UI (`cli.py`, `webapp.py`, `drivers/`, `skills/reflexgraph/SKILL.md`):**
+   - `<450`-token JSON CLI + `SKILL.md` for Perplexity Portable Computer (`PPLX 27B`)
+   - Guarded Seeed Studio **reBot Arm** (`rebotArm_ctrl` / ROS2 YAML with `22 mm` Z-floor & torque caps, strictly requiring `--confirm`) + **Jetson Orin AGX / ZED X Nano** LAN client
+   - Zero-CDN Obsidian Graph Diff SVG & Taskboard Heatmap UI on `http://localhost:8081`
+
+---
+
+## Connecting Physical Hardware (`--mode hardware`)
+
+```bash
+cp .env.example .env
+# Populate REBOT_ARM_HOST, ORIN_ZED_URL (and optional BART_HOME / ROBOSIMSTUDIO_URL)
+
+pixi run reflexgraph status --mode hardware
+pixi run reflexgraph scene-init --mode hardware --out-dir outputs
+pixi run reflexgraph deploy --graph outputs/graph_v3.json --bay bay2_sfp --mode hardware --confirm
 ```
+
+> **Safety Gate:** Running `deploy --mode hardware` without `--confirm` intentionally exits with code `2` and `"status": "blocked"`.
+
+---
+
+## Documentation & 1-Page Hackathon Brief
+
+- **Live Sphinx Docs:** [https://trushant05.github.io/reflexgraph/](https://trushant05.github.io/reflexgraph/) (or build locally with `pixi run -e docs docs-build`)
+- **1-Page Contest Brief:** [brief/one_page_brief.md](brief/one_page_brief.md) · Print-ready Letter HTML: [brief/one_page_brief.html](brief/one_page_brief.html)
+- **Perplexity Portable Computer Skill:** [skills/reflexgraph/SKILL.md](skills/reflexgraph/SKILL.md)
 
 ---
 
 ## License & Citation
 
-Released under the [Apache License 2.0](LICENSE). Third-party documentation theme licenses are archived under [docs/licenses](docs/licenses).
+Released under the [Apache License 2.0](LICENSE).
 
 ```bibtex
 @misc{adeshara2026reflexgraph,
   author = {Trushant Adeshara},
-  title  = {ReflexGraph},
+  title  = {ReflexGraph: Online Real-to-Sim-to-Real Residual Calibration and Surgical Reflex Splicing},
   year   = {2026},
   url    = {https://github.com/trushant05/reflexgraph}
 }

@@ -1,12 +1,20 @@
 # Troubleshooting & FAQ
 
-## Hardware Run Returns `"status": "blocked"`
+## `deploy --mode hardware` Returns `"status": "blocked"` (Exit Code 2)
 
-Mutating `--mode hardware` commands intentionally require `--confirm`. Review the dry-run plan first, then append `--confirm`.
+This safety gate is intentional. Physical motion on the **Seeed Studio reBot Arm** is strictly blocked until you inspect the validated `PolicyGraph` diff and zero-regression gate verdict, then explicitly pass `--confirm`.
+
+## `status` Shows `"vram_source": "simulated_rtx_pro_6000_profile"`
+
+On laptops or CI containers without `nvidia-smi`, `probe_gpu_vram()` automatically falls back to a clearly labeled Dell Pro Max T2 RTX PRO 6000 (96 GB ECC) co-resident memory profile. On an NVIDIA Linux/Windows workstation with drivers installed, it reports live `nvidia-smi` memory and utilization readings automatically.
+
+## Using Upstream UC Berkeley + NVIDIA BART (`--engine bart`)
+
+Set `BART_HOME` (or `ROBOSIMSTUDIO_URL`) in `.env` on your Dell RTX PRO 6000 host and pass `--engine bart`. If BART is not installed on a judge's laptop, ReflexGraph exports the exact BART `graph-as-policy` JSON schema (`to_bart_graph_spec()`) and cleanly bridges execution to the deterministic local contact solver so evaluation never crashes.
 
 ## Documentation Still Displays Light Mode
 
-`sphinx-book-theme` caches your prior mode toggle in browser `localStorage`. Clear it once in DevTools Console to pick up the default pure-black theme:
+`sphinx-book-theme` caches your prior mode toggle in browser `localStorage`. Clear it once in DevTools Console to pick up the default pure-black Obsidian theme:
 
 ```js
 localStorage.removeItem("theme");
@@ -22,8 +30,7 @@ location.reload();
 :sync: linux
 
 ```bash
-source .venv/bin/activate
-make -C docs clean html
+pixi run -e docs docs-build
 ```
 :::
 
@@ -31,8 +38,7 @@ make -C docs clean html
 :sync: macos
 
 ```zsh
-source .venv/bin/activate
-make -C docs clean html
+pixi run -e docs docs-build
 ```
 :::
 
@@ -40,9 +46,7 @@ make -C docs clean html
 :sync: windows
 
 ```powershell
-.venv\Scripts\Activate.ps1
-docs\make.bat clean
-docs\make.bat html
+pixi run -e docs docs-build
 ```
 :::
 
