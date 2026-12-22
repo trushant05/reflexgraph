@@ -1,0 +1,1519 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>reflexgraph.webapp &#8212; ReflexGraph Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=d6049aeb" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=de5a9c30"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: auto;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: auto;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "neutral", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "neutral", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/reflexgraph/webapp';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/responsive-nav.js?v=421567d3"></script>
+    <script src="../../_static/js/mermaid-interactive.js?v=8202828b"></script>
+    <link rel="icon" href="../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="dark">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-dark" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-light pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ReflexGraph</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Project Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/trushant05/reflexgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/trushant05/reflexgraph/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../index.html">
+                    ReflexGraph
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/implementation.html">Implementation Blueprint &amp; Trilogy Context</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/changelog.html">Changelog</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../source/getting_started/index.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Usage &amp; Examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../source/usage/index.html">Usage &amp; Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../source/usage/examples.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/usage/components.html">UI Components</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API &amp; References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../source/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/references/index.html">References &amp; License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/trushant05/reflexgraph" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/trushant05/reflexgraph/issues/new?title=Issue%20on%20page%20%2F_modules/reflexgraph/webapp.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for reflexgraph.webapp</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Interactive localhost Obsidian Graph Diff &amp; 3xSFP+3xSC Taskboard Web Dashboard.</span>
+
+<span class="sd">Self-contained Python stdlib HTTP server (default ``0.0.0.0:8081``, zero</span>
+<span class="sd">external CDNs) rendering:</span>
+
+<span class="sd">1. Interactive Before vs. After ReflexGraph DAG Diff SVG (red fault triggers -&gt;</span>
+<span class="sd">   shaded NVIDIA emerald ``#52a65a`` spliced recovery branches).</span>
+<span class="sd">2. 3xSFP + 3xSC Datacenter Optics Taskboard Bay pass/fail heatmap.</span>
+<span class="sd">3. Co-resident 96 GB VRAM gauge (Dell Pro Max T2 RTX PRO 6000 Blackwell).</span>
+<span class="sd">4. ``v0 -&gt; v3`` gauntlet pass-rate climb &amp; 0% Bay 1 nominal regression chart.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">http</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPStatus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">http.server</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseHTTPRequestHandler</span><span class="p">,</span> <span class="n">ThreadingHTTPServer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">reflexgraph.regression</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_full_gauntlet</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">reflexgraph.sim_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">EngineName</span><span class="p">,</span> <span class="n">PhysicsEngine</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">reflexgraph.taskboard</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_default_taskboard</span>
+
+
+<div class="viewcode-block" id="load_or_generate_state">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.webapp.load_or_generate_state">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_or_generate_state</span><span class="p">(</span><span class="n">state_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">=</span> <span class="s2">"outputs"</span><span class="p">,</span> <span class="n">engine</span><span class="p">:</span> <span class="n">EngineName</span> <span class="o">=</span> <span class="s2">"mujoco"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Load cached ``gauntlet_report.json`` or run the deterministic gauntlet on demand."""</span>
+    <span class="n">report_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">state_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"gauntlet_report.json"</span>
+    <span class="k">if</span> <span class="n">report_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">report_path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="n">taskboard</span> <span class="o">=</span> <span class="n">build_default_taskboard</span><span class="p">()</span>
+    <span class="n">phys</span> <span class="o">=</span> <span class="n">PhysicsEngine</span><span class="p">(</span><span class="n">engine</span><span class="o">=</span><span class="n">engine</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">run_full_gauntlet</span><span class="p">(</span><span class="n">taskboard</span><span class="p">,</span> <span class="n">phys</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="n">state_dir</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="render_dashboard_html">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.webapp.render_dashboard_html">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">render_dashboard_html</span><span class="p">(</span><span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Render the self-contained pure-black Obsidian interactive HTML dashboard."""</span>
+    <span class="n">state_json</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"&lt;/"</span><span class="p">,</span> <span class="s2">"&lt;</span><span class="se">\\</span><span class="s2">/"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"""&lt;!DOCTYPE html&gt;</span>
+<span class="s2">&lt;html lang="en"&gt;</span>
+<span class="s2">&lt;head&gt;</span>
+<span class="s2">&lt;meta charset="utf-8" /&gt;</span>
+<span class="s2">&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</span>
+<span class="s2">&lt;title&gt;ReflexGraph — Live DAG Diff &amp;amp; Optics Taskboard&lt;/title&gt;</span>
+<span class="s2">&lt;style&gt;</span>
+<span class="s2">  :root </span><span class="se">{{</span>
+<span class="s2">    --bg: #050505;</span>
+<span class="s2">    --surface: #0b0b0e;</span>
+<span class="s2">    --surface-2: #111116;</span>
+<span class="s2">    --border: #1e1e26;</span>
+<span class="s2">    --text: #f4f4f6;</span>
+<span class="s2">    --muted: #8e8e9c;</span>
+<span class="s2">    --accent: #52a65a;</span>
+<span class="s2">    --accent-hover: #72c47a;</span>
+<span class="s2">    --accent-soft: rgba(82, 166, 90, 0.14);</span>
+<span class="s2">    --accent-border: rgba(82, 166, 90, 0.42);</span>
+<span class="s2">    --fault: #ef4444;</span>
+<span class="s2">    --fault-soft: rgba(239, 68, 68, 0.14);</span>
+<span class="s2">    --warn: #f59e0b;</span>
+<span class="s2">    --cyan: #38bdf8;</span>
+<span class="s2">    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;</span>
+<span class="s2">    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  * </span><span class="se">{{</span><span class="s2"> box-sizing: border-box; </span><span class="se">}}</span>
+<span class="s2">  body </span><span class="se">{{</span>
+<span class="s2">    margin: 0;</span>
+<span class="s2">    background: var(--bg);</span>
+<span class="s2">    color: var(--text);</span>
+<span class="s2">    font-family: var(--sans);</span>
+<span class="s2">    line-height: 1.5;</span>
+<span class="s2">    -webkit-font-smoothing: antialiased;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .shell </span><span class="se">{{</span>
+<span class="s2">    max-width: 1380px;</span>
+<span class="s2">    margin: 0 auto;</span>
+<span class="s2">    padding: 20px 24px 40px;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  header </span><span class="se">{{</span>
+<span class="s2">    display: flex;</span>
+<span class="s2">    flex-wrap: wrap;</span>
+<span class="s2">    justify-content: space-between;</span>
+<span class="s2">    align-items: center;</span>
+<span class="s2">    gap: 14px;</span>
+<span class="s2">    padding: 18px 22px;</span>
+<span class="s2">    background: radial-gradient(750px circle at 10% -30%, rgba(82, 166, 90, 0.14), transparent 58%), var(--surface);</span>
+<span class="s2">    border: 1px solid var(--border);</span>
+<span class="s2">    border-radius: 14px;</span>
+<span class="s2">    margin-bottom: 18px;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .brand </span><span class="se">{{</span><span class="s2"> display: flex; align-items: center; gap: 12px; </span><span class="se">}}</span>
+<span class="s2">  .logo-mark </span><span class="se">{{</span>
+<span class="s2">    width: 38px; height: 38px; border-radius: 10px;</span>
+<span class="s2">    background: #09090d; border: 1px solid var(--accent-border);</span>
+<span class="s2">    display: grid; place-items: center;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  h1 </span><span class="se">{{</span><span class="s2"> margin: 0; font-size: 1.3rem; letter-spacing: -0.025em; </span><span class="se">}}</span>
+<span class="s2">  .subtitle </span><span class="se">{{</span><span class="s2"> margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); </span><span class="se">}}</span>
+<span class="s2">  .header-right </span><span class="se">{{</span><span class="s2"> display: flex; flex-wrap: wrap; align-items: center; gap: 8px; </span><span class="se">}}</span>
+<span class="s2">  .pill </span><span class="se">{{</span>
+<span class="s2">    display: inline-flex; align-items: center; gap: 6px;</span>
+<span class="s2">    font-size: 0.75rem; font-weight: 600;</span>
+<span class="s2">    padding: 5px 11px; border-radius: 999px;</span>
+<span class="s2">    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .pill.emerald </span><span class="se">{{</span><span class="s2"> border-color: var(--accent-border); background: var(--accent-soft); color: #86d68e; </span><span class="se">}}</span>
+<span class="s2">  .dot </span><span class="se">{{</span><span class="s2"> width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); </span><span class="se">}}</span>
+<span class="s2">  button.action-btn </span><span class="se">{{</span>
+<span class="s2">    cursor: pointer; border-radius: 9px; padding: 7px 14px;</span>
+<span class="s2">    font-size: 0.82rem; font-weight: 600; font-family: var(--sans);</span>
+<span class="s2">    background: var(--accent); color: #050505; border: 1px solid var(--accent);</span>
+<span class="s2">    transition: background 0.15s ease, transform 0.15s ease;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  button.action-btn:hover </span><span class="se">{{</span><span class="s2"> background: var(--accent-hover); transform: translateY(-1px); </span><span class="se">}}</span>
+<span class="s2">  .kpi-row </span><span class="se">{{</span>
+<span class="s2">    display: grid;</span>
+<span class="s2">    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));</span>
+<span class="s2">    gap: 12px;</span>
+<span class="s2">    margin-bottom: 18px;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .kpi </span><span class="se">{{</span>
+<span class="s2">    background: var(--surface); border: 1px solid var(--border);</span>
+<span class="s2">    border-radius: 12px; padding: 14px 16px;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .kpi-label </span><span class="se">{{</span><span class="s2"> font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); </span><span class="se">}}</span>
+<span class="s2">  .kpi-val </span><span class="se">{{</span><span class="s2"> font-size: 1.55rem; font-weight: 700; letter-spacing: -0.03em; margin-top: 3px; </span><span class="se">}}</span>
+<span class="s2">  .kpi-val.emerald </span><span class="se">{{</span><span class="s2"> color: #86d68e; </span><span class="se">}}</span>
+<span class="s2">  .kpi-sub </span><span class="se">{{</span><span class="s2"> font-size: 0.78rem; color: var(--muted); margin-top: 2px; </span><span class="se">}}</span>
+<span class="s2">  .grid-main </span><span class="se">{{</span>
+<span class="s2">    display: grid;</span>
+<span class="s2">    grid-template-columns: 1.55fr 1fr;</span>
+<span class="s2">    gap: 16px;</span>
+<span class="s2">    margin-bottom: 16px;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  @media (max-width: 1020px) </span><span class="se">{{</span>
+<span class="s2">    .grid-main </span><span class="se">{{</span><span class="s2"> grid-template-columns: 1fr; </span><span class="se">}}</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .card </span><span class="se">{{</span>
+<span class="s2">    background: var(--surface); border: 1px solid var(--border);</span>
+<span class="s2">    border-radius: 14px; padding: 16px 18px; overflow: hidden;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .card-head </span><span class="se">{{</span>
+<span class="s2">    display: flex; flex-wrap: wrap; justify-content: space-between;</span>
+<span class="s2">    align-items: center; gap: 10px;</span>
+<span class="s2">    padding-bottom: 12px; margin-bottom: 12px;</span>
+<span class="s2">    border-bottom: 1px solid var(--border);</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .card-title </span><span class="se">{{</span><span class="s2"> font-size: 0.96rem; font-weight: 650; letter-spacing: -0.015em; margin: 0; </span><span class="se">}}</span>
+<span class="s2">  .tabs </span><span class="se">{{</span><span class="s2"> display: inline-flex; gap: 6px; flex-wrap: wrap; </span><span class="se">}}</span>
+<span class="s2">  .tab-btn </span><span class="se">{{</span>
+<span class="s2">    cursor: pointer; font-family: var(--mono); font-size: 0.74rem; font-weight: 600;</span>
+<span class="s2">    padding: 4px 10px; border-radius: 7px;</span>
+<span class="s2">    border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .tab-btn.active </span><span class="se">{{</span>
+<span class="s2">    border-color: var(--accent-border); background: var(--accent-soft); color: #86d68e;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .svg-frame </span><span class="se">{{</span>
+<span class="s2">    width: 100%; background: #07070a; border: 1px solid #16161d;</span>
+<span class="s2">    border-radius: 11px; padding: 10px; overflow-x: auto;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .inspector </span><span class="se">{{</span>
+<span class="s2">    margin-top: 12px; padding: 12px 14px; border-radius: 10px;</span>
+<span class="s2">    background: #08080c; border: 1px solid var(--border);</span>
+<span class="s2">    font-family: var(--mono); font-size: 0.78rem; color: #d4d4dc;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .inspector strong </span><span class="se">{{</span><span class="s2"> color: #86d68e; </span><span class="se">}}</span>
+<span class="s2">  .legend </span><span class="se">{{</span>
+<span class="s2">    display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px;</span>
+<span class="s2">    font-size: 0.76rem; color: var(--muted);</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .legend span </span><span class="se">{{</span><span class="s2"> display: inline-flex; align-items: center; gap: 6px; </span><span class="se">}}</span>
+<span class="s2">  .swatch </span><span class="se">{{</span><span class="s2"> width: 10px; height: 10px; border-radius: 3px; display: inline-block; </span><span class="se">}}</span>
+<span class="s2">  .grid-bottom </span><span class="se">{{</span>
+<span class="s2">    display: grid;</span>
+<span class="s2">    grid-template-columns: 1fr 1fr;</span>
+<span class="s2">    gap: 16px;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  @media (max-width: 960px) </span><span class="se">{{</span>
+<span class="s2">    .grid-bottom </span><span class="se">{{</span><span class="s2"> grid-template-columns: 1fr; </span><span class="se">}}</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .vram-bar </span><span class="se">{{</span>
+<span class="s2">    height: 22px; width: 100%; border-radius: 8px; overflow: hidden;</span>
+<span class="s2">    display: flex; background: #14141c; border: 1px solid var(--border);</span>
+<span class="s2">    margin: 12px 0;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .vram-rows </span><span class="se">{{</span>
+<span class="s2">    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;</span>
+<span class="s2">    font-size: 0.8rem;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .vram-item </span><span class="se">{{</span>
+<span class="s2">    padding: 9px 11px; border-radius: 9px; background: var(--surface-2);</span>
+<span class="s2">    border: 1px solid var(--border); display: flex; justify-content: space-between;</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  .mono </span><span class="se">{{</span><span class="s2"> font-family: var(--mono); </span><span class="se">}}</span>
+<span class="s2">  table </span><span class="se">{{</span><span class="s2"> width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 10px; </span><span class="se">}}</span>
+<span class="s2">  th, td </span><span class="se">{{</span><span class="s2"> padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); </span><span class="se">}}</span>
+<span class="s2">  th </span><span class="se">{{</span><span class="s2"> color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; </span><span class="se">}}</span>
+<span class="s2">&lt;/style&gt;</span>
+<span class="s2">&lt;/head&gt;</span>
+<span class="s2">&lt;body&gt;</span>
+<span class="s2">&lt;div class="shell"&gt;</span>
+<span class="s2">  &lt;header&gt;</span>
+<span class="s2">    &lt;div class="brand"&gt;</span>
+<span class="s2">      &lt;div class="logo-mark"&gt;</span>
+<span class="s2">        &lt;svg viewBox="0 0 64 64" width="24" height="24" fill="none"&gt;</span>
+<span class="s2">          &lt;polygon points="32,8 54,20 54,44 32,56 10,44 10,20" stroke="#52a65a" stroke-width="4" fill="rgba(82,166,90,0.14)"/&gt;</span>
+<span class="s2">          &lt;circle cx="32" cy="32" r="7" fill="#f4f4f6"/&gt;</span>
+<span class="s2">        &lt;/svg&gt;</span>
+<span class="s2">      &lt;/div&gt;</span>
+<span class="s2">      &lt;div&gt;</span>
+<span class="s2">        &lt;h1&gt;ReflexGraph — Surgical Policy DAG Diff &amp;amp; Optics Taskboard&lt;/h1&gt;</span>
+<span class="s2">        &lt;p class="subtitle"&gt;Online Real&amp;rarr;Sim&amp;rarr;Real Residual Calibration &amp;middot; Dell Pro Max T2 RTX PRO 6000 (96 GB) &amp;middot; Seeed reBot Arm + Orin AGX ZED X Nano&lt;/p&gt;</span>
+<span class="s2">      &lt;/div&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">    &lt;div class="header-right"&gt;</span>
+<span class="s2">      &lt;span class="pill emerald"&gt;&lt;span class="dot"&gt;&lt;/span&gt;100% Local &amp;middot; 0 Cloud Credits&lt;/span&gt;</span>
+<span class="s2">      &lt;span class="pill mono" id="engine-pill"&gt;engine: mujoco&lt;/span&gt;</span>
+<span class="s2">      &lt;button class="action-btn" id="rerun-btn"&gt;Re-run v0 &amp;rarr; v3 Gauntlet&lt;/button&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">  &lt;/header&gt;</span>
+
+<span class="s2">  &lt;section class="kpi-row" id="kpi-row"&gt;&lt;/section&gt;</span>
+
+<span class="s2">  &lt;section class="grid-main"&gt;</span>
+<span class="s2">    &lt;div class="card"&gt;</span>
+<span class="s2">      &lt;div class="card-head"&gt;</span>
+<span class="s2">        &lt;h2 class="card-title"&gt;Before vs. After ReflexGraph DAG Diff&lt;/h2&gt;</span>
+<span class="s2">        &lt;div class="tabs" id="diff-tabs"&gt;&lt;/div&gt;</span>
+<span class="s2">      &lt;/div&gt;</span>
+<span class="s2">      &lt;div class="svg-frame" id="dag-container"&gt;&lt;/div&gt;</span>
+<span class="s2">      &lt;div class="legend"&gt;</span>
+<span class="s2">        &lt;span&gt;&lt;i class="swatch" style="background:#1a1a24;border:1px solid #3a3a4a"&gt;&lt;/i&gt;Nominal Spine (Unmodified)&lt;/span&gt;</span>
+<span class="s2">        &lt;span&gt;&lt;i class="swatch" style="background:#ef4444"&gt;&lt;/i&gt;Fault Trigger Edge&lt;/span&gt;</span>
+<span class="s2">        &lt;span&gt;&lt;i class="swatch" style="background:#52a65a"&gt;&lt;/i&gt;Spliced Reflex Branch &amp;amp; Rejoin&lt;/span&gt;</span>
+<span class="s2">      &lt;/div&gt;</span>
+<span class="s2">      &lt;div class="inspector" id="node-inspector"&gt;Click any node in the DAG to inspect parameters, fault trigger, and safety envelope.&lt;/div&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+
+<span class="s2">    &lt;div class="card"&gt;</span>
+<span class="s2">      &lt;div class="card-head"&gt;</span>
+<span class="s2">        &lt;h2 class="card-title"&gt;3&amp;times;SFP + 3&amp;times;SC Taskboard Heatmap (180 &amp;times; 120 mm)&lt;/h2&gt;</span>
+<span class="s2">        &lt;div class="tabs" id="board-ver-tabs"&gt;&lt;/div&gt;</span>
+<span class="s2">      &lt;/div&gt;</span>
+<span class="s2">      &lt;div class="svg-frame" id="taskboard-container"&gt;&lt;/div&gt;</span>
+<span class="s2">      &lt;table id="bay-table"&gt;&lt;/table&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">  &lt;/section&gt;</span>
+
+<span class="s2">  &lt;section class="grid-bottom"&gt;</span>
+<span class="s2">    &lt;div class="card"&gt;</span>
+<span class="s2">      &lt;div class="card-head"&gt;</span>
+<span class="s2">        &lt;h2 class="card-title"&gt;v0 &amp;rarr; v3 Pass-Rate Climb &amp;amp; Zero-Regression Lock&lt;/h2&gt;</span>
+<span class="s2">        &lt;span class="pill emerald" id="reg-pill"&gt;0.0% Nominal Regression&lt;/span&gt;</span>
+<span class="s2">      &lt;/div&gt;</span>
+<span class="s2">      &lt;div class="svg-frame" id="chart-container"&gt;&lt;/div&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+
+<span class="s2">    &lt;div class="card"&gt;</span>
+<span class="s2">      &lt;div class="card-head"&gt;</span>
+<span class="s2">        &lt;h2 class="card-title"&gt;Co-Resident 96 GB VRAM Telemetry&lt;/h2&gt;</span>
+<span class="s2">        &lt;span class="pill mono" id="vram-source-pill"&gt;RTX PRO 6000&lt;/span&gt;</span>
+<span class="s2">      &lt;/div&gt;</span>
+<span class="s2">      &lt;div id="vram-subtitle" class="subtitle"&gt;&lt;/div&gt;</span>
+<span class="s2">      &lt;div class="vram-bar" id="vram-bar"&gt;&lt;/div&gt;</span>
+<span class="s2">      &lt;div class="vram-rows" id="vram-rows"&gt;&lt;/div&gt;</span>
+<span class="s2">      &lt;table id="cal-table"&gt;&lt;/table&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">  &lt;/section&gt;</span>
+<span class="s2">&lt;/div&gt;</span>
+
+<span class="s2">&lt;script&gt;</span>
+<span class="s2">let STATE = </span><span class="si">{</span><span class="n">state_json</span><span class="si">}</span><span class="s2">;</span>
+<span class="s2">let ACTIVE_PAIR = ["v0", "v3"];</span>
+<span class="s2">let BOARD_VERSION = "v3";</span>
+
+<span class="s2">const SPINE_POS = </span><span class="se">{{</span>
+<span class="s2">  n0_pregrasp: </span><span class="se">{{</span><span class="s2"> x: 60, y: 120 </span><span class="se">}}</span><span class="s2">,</span>
+<span class="s2">  n1_grasp: </span><span class="se">{{</span><span class="s2"> x: 185, y: 120 </span><span class="se">}}</span><span class="s2">,</span>
+<span class="s2">  n2_lift: </span><span class="se">{{</span><span class="s2"> x: 310, y: 120 </span><span class="se">}}</span><span class="s2">,</span>
+<span class="s2">  n3_approach: </span><span class="se">{{</span><span class="s2"> x: 435, y: 120 </span><span class="se">}}</span><span class="s2">,</span>
+<span class="s2">  n4_insert: </span><span class="se">{{</span><span class="s2"> x: 560, y: 120 </span><span class="se">}}</span><span class="s2">,</span>
+<span class="s2">  n5_release_verify: </span><span class="se">{{</span><span class="s2"> x: 695, y: 120 </span><span class="se">}}</span>
+<span class="se">}}</span><span class="s2">;</span>
+
+<span class="s2">const REFLEX_POS = </span><span class="se">{{</span>
+<span class="s2">  rx_force_ramp_regrasp: </span><span class="se">{{</span><span class="s2"> x: 247, y: 24 </span><span class="se">}}</span><span class="s2">,</span>
+<span class="s2">  rx_vertical_dropin: </span><span class="se">{{</span><span class="s2"> x: 497, y: 24 </span><span class="se">}}</span><span class="s2">,</span>
+<span class="s2">  rx_sfp_leadin_wiggle: </span><span class="se">{{</span><span class="s2"> x: 625, y: 225 </span><span class="se">}}</span><span class="s2">,</span>
+<span class="s2">  rx_sc_key_align: </span><span class="se">{{</span><span class="s2"> x: 625, y: 310 </span><span class="se">}}</span>
+<span class="se">}}</span><span class="s2">;</span>
+
+<span class="s2">function renderKPIs() </span><span class="se">{{</span>
+<span class="s2">  const v0 = STATE.progression[0];</span>
+<span class="s2">  const v3 = STATE.progression[STATE.progression.length - 1];</span>
+<span class="s2">  const gain = (v3.perturbed_pass_rate_pct - v0.perturbed_pass_rate_pct).toFixed(1);</span>
+<span class="s2">  document.getElementById("engine-pill").textContent = "engine: " + (STATE.engine.engine || "mujoco");</span>
+<span class="s2">  document.getElementById("reg-pill").textContent = STATE.nominal_regression_pct.toFixed(1) + "% Bay 1 Regression";</span>
+<span class="s2">  const items = [</span>
+<span class="s2">    ["Perturbed Gauntlet (v0 → v3)", v0.perturbed_pass_rate_pct + "% → " + v3.perturbed_pass_rate_pct + "%", "+" + gain + " pp across 36 trials", true],</span>
+<span class="s2">    ["Bay 1 Nominal Lock", v3.nominal_pass_rate_pct + "%", STATE.nominal_regression_pct.toFixed(1) + "% regression (12/12 pass)", true],</span>
+<span class="s2">    ["Surgical Reflexes Spliced", "+" + STATE.diff_v0_to_v3.added_nodes.length + " nodes", "0 nominal nodes modified", false],</span>
+<span class="s2">    ["Co-Resident VRAM Free", STATE.vram.vram_free_gb + " / " + STATE.vram.vram_total_gb + " GB", "PPLX 27B + Sim + ZED local", false]</span>
+<span class="s2">  ];</span>
+<span class="s2">  document.getElementById("kpi-row").innerHTML = items.map(([label, val, sub, em]) =&gt; `</span>
+<span class="s2">    &lt;div class="kpi"&gt;</span>
+<span class="s2">      &lt;div class="kpi-label"&gt;$</span><span class="se">{{</span><span class="s2">label</span><span class="se">}}</span><span class="s2">&lt;/div&gt;</span>
+<span class="s2">      &lt;div class="kpi-val $</span><span class="se">{{</span><span class="s2">em ? "emerald" : ""</span><span class="se">}}</span><span class="s2">"&gt;$</span><span class="se">{{</span><span class="s2">val</span><span class="se">}}</span><span class="s2">&lt;/div&gt;</span>
+<span class="s2">      &lt;div class="kpi-sub"&gt;$</span><span class="se">{{</span><span class="s2">sub</span><span class="se">}}</span><span class="s2">&lt;/div&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">  `).join("");</span>
+<span class="se">}}</span>
+
+<span class="s2">function renderTabs() </span><span class="se">{{</span>
+<span class="s2">  const pairs = [["v0","v1"], ["v0","v2"], ["v0","v3"], ["v1","v2"], ["v2","v3"]];</span>
+<span class="s2">  document.getElementById("diff-tabs").innerHTML = pairs.map(([a, b]) =&gt; `</span>
+<span class="s2">    &lt;button class="tab-btn $</span><span class="se">{{</span><span class="s2">ACTIVE_PAIR[0]===a &amp;&amp; ACTIVE_PAIR[1]===b ? "active" : ""</span><span class="se">}}</span><span class="s2">"</span>
+<span class="s2">      onclick="selectPair('$</span><span class="se">{{</span><span class="s2">a</span><span class="se">}}</span><span class="s2">','$</span><span class="se">{{</span><span class="s2">b</span><span class="se">}}</span><span class="s2">')"&gt;$</span><span class="se">{{</span><span class="s2">a</span><span class="se">}}</span><span class="s2"> &amp;rarr; $</span><span class="se">{{</span><span class="s2">b</span><span class="se">}}</span><span class="s2">&lt;/button&gt;</span>
+<span class="s2">  `).join("");</span>
+
+<span class="s2">  const vers = ["v0", "v1", "v2", "v3"];</span>
+<span class="s2">  document.getElementById("board-ver-tabs").innerHTML = vers.map(v =&gt; `</span>
+<span class="s2">    &lt;button class="tab-btn $</span><span class="se">{{</span><span class="s2">BOARD_VERSION===v ? "active" : ""</span><span class="se">}}</span><span class="s2">"</span>
+<span class="s2">      onclick="selectBoardVersion('$</span><span class="se">{{</span><span class="s2">v</span><span class="se">}}</span><span class="s2">')"&gt;$</span><span class="se">{{</span><span class="s2">v</span><span class="se">}}</span><span class="s2">&lt;/button&gt;</span>
+<span class="s2">  `).join("");</span>
+<span class="se">}}</span>
+
+<span class="s2">function selectPair(a, b) </span><span class="se">{{</span>
+<span class="s2">  ACTIVE_PAIR = [a, b];</span>
+<span class="s2">  renderTabs();</span>
+<span class="s2">  renderDAG();</span>
+<span class="se">}}</span>
+
+<span class="s2">function selectBoardVersion(v) </span><span class="se">{{</span>
+<span class="s2">  BOARD_VERSION = v;</span>
+<span class="s2">  renderTabs();</span>
+<span class="s2">  renderTaskboard();</span>
+<span class="se">}}</span>
+
+<span class="s2">function inspectNode(nid) </span><span class="se">{{</span>
+<span class="s2">  const g = STATE.graphs[ACTIVE_PAIR[1]];</span>
+<span class="s2">  const node = g.nodes[nid];</span>
+<span class="s2">  if (!node) return;</span>
+<span class="s2">  const before = STATE.graphs[ACTIVE_PAIR[0]];</span>
+<span class="s2">  const isNew = !(nid in before.nodes);</span>
+<span class="s2">  document.getElementById("node-inspector").innerHTML =</span>
+<span class="s2">    `&lt;strong&gt;$</span><span class="se">{{</span><span class="s2">node.node_id</span><span class="se">}}</span><span class="s2">&lt;/strong&gt; ($</span><span class="se">{{</span><span class="s2">node.skill</span><span class="se">}}</span><span class="s2">) &amp;middot; role=$</span><span class="se">{{</span><span class="s2">node.role</span><span class="se">}}</span><span class="s2"> &amp;middot; connector=$</span><span class="se">{{</span><span class="s2">node.connector</span><span class="se">}}</span><span class="s2"> &amp;middot; ` +</span>
+<span class="s2">    `status=$</span><span class="se">{{</span><span class="s2">isNew ? "SPLICED IN " + ACTIVE_PAIR[1] : "UNCHANGED NOMINAL"</span><span class="se">}}</span><span class="s2">&lt;br/&gt;` +</span>
+<span class="s2">    `params: $</span><span class="se">{{</span><span class="s2">JSON.stringify(node.params)</span><span class="se">}}</span><span class="s2">`;</span>
+<span class="se">}}</span>
+
+<span class="s2">function renderDAG() </span><span class="se">{{</span>
+<span class="s2">  const gBefore = STATE.graphs[ACTIVE_PAIR[0]];</span>
+<span class="s2">  const gAfter = STATE.graphs[ACTIVE_PAIR[1]];</span>
+<span class="s2">  const w = 785, h = 368;</span>
+<span class="s2">  const boxW = 108, boxH = 44;</span>
+
+<span class="s2">  const posOf = (nid) =&gt; SPINE_POS[nid] || REFLEX_POS[nid] || </span><span class="se">{{</span><span class="s2"> x: 400, y: 200 </span><span class="se">}}</span><span class="s2">;</span>
+<span class="s2">  let edgesSvg = "";</span>
+<span class="s2">  let nodesSvg = "";</span>
+
+<span class="s2">  for (const edge of gAfter.edges) </span><span class="se">{{</span>
+<span class="s2">    const p1 = posOf(edge.source);</span>
+<span class="s2">    const p2 = posOf(edge.target);</span>
+<span class="s2">    const isAdded = !gBefore.edges.some(e =&gt; e.edge_id === edge.edge_id);</span>
+<span class="s2">    const isFault = edge.condition.startsWith("on_fault:");</span>
+<span class="s2">    const stroke = isFault ? "#ef4444" : (edge.is_reflex ? "#52a65a" : "#3a3a4d");</span>
+<span class="s2">    const dash = isFault ? 'stroke-dasharray="5 3"' : "";</span>
+<span class="s2">    const width = isAdded ? 2.4 : (edge.is_reflex ? 1.8 : 1.6);</span>
+
+<span class="s2">    const x1 = p1.x + (p2.x &gt; p1.x ? boxW / 2 : 0);</span>
+<span class="s2">    const y1 = p1.y + (p2.y &gt; p1.y ? boxH / 2 : (p2.y &lt; p1.y ? -boxH / 2 : 0));</span>
+<span class="s2">    const x2 = p2.x + (p2.x &gt; p1.x ? -boxW / 2 : 0);</span>
+<span class="s2">    const y2 = p2.y + (p2.y &gt; p1.y ? -boxH / 2 : (p2.y &lt; p1.y ? boxH / 2 : 0));</span>
+<span class="s2">    const mx = (x1 + x2) / 2;</span>
+<span class="s2">    const my = (y1 + y2) / 2;</span>
+<span class="s2">    const d = (p1.y === p2.y)</span>
+<span class="s2">      ? `M $</span><span class="se">{{</span><span class="s2">x1</span><span class="se">}}</span><span class="s2"> $</span><span class="se">{{</span><span class="s2">y1</span><span class="se">}}</span><span class="s2"> L $</span><span class="se">{{</span><span class="s2">x2</span><span class="se">}}</span><span class="s2"> $</span><span class="se">{{</span><span class="s2">y2</span><span class="se">}}</span><span class="s2">`</span>
+<span class="s2">      : `M $</span><span class="se">{{</span><span class="s2">p1.x</span><span class="se">}}</span><span class="s2"> $</span><span class="se">{{</span><span class="s2">y1</span><span class="se">}}</span><span class="s2"> Q $</span><span class="se">{{</span><span class="s2">mx</span><span class="se">}}</span><span class="s2"> $</span><span class="se">{{</span><span class="s2">y2</span><span class="se">}}</span><span class="s2">, $</span><span class="se">{{</span><span class="s2">x2</span><span class="se">}}</span><span class="s2"> $</span><span class="se">{{</span><span class="s2">p2.y</span><span class="se">}}</span><span class="s2">`;</span>
+
+<span class="s2">    edgesSvg += `&lt;path d="$</span><span class="se">{{</span><span class="s2">d</span><span class="se">}}</span><span class="s2">" fill="none" stroke="$</span><span class="se">{{</span><span class="s2">stroke</span><span class="se">}}</span><span class="s2">" stroke-width="$</span><span class="se">{{</span><span class="s2">width</span><span class="se">}}</span><span class="s2">" $</span><span class="se">{{</span><span class="s2">dash</span><span class="se">}}</span><span class="s2"> marker-end="url(#arrow-$</span><span class="se">{{</span><span class="s2">isFault ? 'fault' : (edge.is_reflex ? 'rx' : 'nom')</span><span class="se">}}</span><span class="s2">)" /&gt;`;</span>
+<span class="s2">    if (edge.is_reflex &amp;&amp; edge.label) </span><span class="se">{{</span>
+<span class="s2">      edgesSvg += `&lt;rect x="$</span><span class="se">{{</span><span class="s2">mx - 44</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">my - 10</span><span class="se">}}</span><span class="s2">" width="88" height="17" rx="5" fill="#09090d" stroke="$</span><span class="se">{{</span><span class="s2">stroke</span><span class="se">}}</span><span class="s2">" stroke-width="1"/&gt;`;</span>
+<span class="s2">      edgesSvg += `&lt;text x="$</span><span class="se">{{</span><span class="s2">mx</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">my + 2</span><span class="se">}}</span><span class="s2">" text-anchor="middle" fill="$</span><span class="se">{{</span><span class="s2">isFault ? '#fca5a5' : '#86d68e'</span><span class="se">}}</span><span class="s2">" font-size="9" font-family="monospace"&gt;$</span><span class="se">{{</span><span class="s2">edge.label</span><span class="se">}}</span><span class="s2">&lt;/text&gt;`;</span>
+<span class="s2">    </span><span class="se">}}</span>
+<span class="s2">  </span><span class="se">}}</span>
+
+<span class="s2">  for (const [nid, node] of Object.entries(gAfter.nodes)) </span><span class="se">{{</span>
+<span class="s2">    const p = posOf(nid);</span>
+<span class="s2">    const isAdded = !(nid in gBefore.nodes);</span>
+<span class="s2">    const isRx = node.role === "reflex";</span>
+<span class="s2">    const fill = isRx ? (isAdded ? "rgba(82,166,90,0.20)" : "rgba(82,166,90,0.10)") : "#111118";</span>
+<span class="s2">    const stroke = isRx ? "#52a65a" : "#2c2c3a";</span>
+<span class="s2">    const sw = isAdded ? 2.4 : 1.4;</span>
+<span class="s2">    const shortSkill = node.skill.length &gt; 17 ? node.skill.slice(0, 16) + "…" : node.skill;</span>
+<span class="s2">    nodesSvg += `</span>
+<span class="s2">      &lt;g style="cursor:pointer" onclick="inspectNode('$</span><span class="se">{{</span><span class="s2">nid</span><span class="se">}}</span><span class="s2">')"&gt;</span>
+<span class="s2">        &lt;rect x="$</span><span class="se">{{</span><span class="s2">p.x - boxW/2</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">p.y - boxH/2</span><span class="se">}}</span><span class="s2">" width="$</span><span class="se">{{</span><span class="s2">boxW</span><span class="se">}}</span><span class="s2">" height="$</span><span class="se">{{</span><span class="s2">boxH</span><span class="se">}}</span><span class="s2">" rx="9" fill="$</span><span class="se">{{</span><span class="s2">fill</span><span class="se">}}</span><span class="s2">" stroke="$</span><span class="se">{{</span><span class="s2">stroke</span><span class="se">}}</span><span class="s2">" stroke-width="$</span><span class="se">{{</span><span class="s2">sw</span><span class="se">}}</span><span class="s2">"/&gt;</span>
+<span class="s2">        &lt;text x="$</span><span class="se">{{</span><span class="s2">p.x</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">p.y - 4</span><span class="se">}}</span><span class="s2">" text-anchor="middle" fill="#f4f4f6" font-size="10.2" font-weight="600"&gt;$</span><span class="se">{{</span><span class="s2">shortSkill</span><span class="se">}}</span><span class="s2">&lt;/text&gt;</span>
+<span class="s2">        &lt;text x="$</span><span class="se">{{</span><span class="s2">p.x</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">p.y + 11</span><span class="se">}}</span><span class="s2">" text-anchor="middle" fill="$</span><span class="se">{{</span><span class="s2">isRx ? '#86d68e' : '#8e8e9c'</span><span class="se">}}</span><span class="s2">" font-size="8.6" font-family="monospace"&gt;$</span><span class="se">{{</span><span class="s2">nid</span><span class="se">}}</span><span class="s2">&lt;/text&gt;</span>
+<span class="s2">      &lt;/g&gt;</span>
+<span class="s2">    `;</span>
+<span class="s2">  </span><span class="se">}}</span>
+
+<span class="s2">  document.getElementById("dag-container").innerHTML = `</span>
+<span class="s2">    &lt;svg viewBox="0 0 $</span><span class="se">{{</span><span class="s2">w</span><span class="se">}}</span><span class="s2"> $</span><span class="se">{{</span><span class="s2">h</span><span class="se">}}</span><span class="s2">" width="100%" height="auto"&gt;</span>
+<span class="s2">      &lt;defs&gt;</span>
+<span class="s2">        &lt;marker id="arrow-nom" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"&gt;</span>
+<span class="s2">          &lt;path d="M 0 1 L 10 5 L 0 9 z" fill="#4d4d63"/&gt;</span>
+<span class="s2">        &lt;/marker&gt;</span>
+<span class="s2">        &lt;marker id="arrow-fault" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"&gt;</span>
+<span class="s2">          &lt;path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/&gt;</span>
+<span class="s2">        &lt;/marker&gt;</span>
+<span class="s2">        &lt;marker id="arrow-rx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"&gt;</span>
+<span class="s2">          &lt;path d="M 0 1 L 10 5 L 0 9 z" fill="#52a65a"/&gt;</span>
+<span class="s2">        &lt;/marker&gt;</span>
+<span class="s2">      &lt;/defs&gt;</span>
+<span class="s2">      $</span><span class="se">{{</span><span class="s2">edgesSvg</span><span class="se">}}</span>
+<span class="s2">      $</span><span class="se">{{</span><span class="s2">nodesSvg</span><span class="se">}}</span>
+<span class="s2">    &lt;/svg&gt;</span>
+<span class="s2">  `;</span>
+<span class="se">}}</span>
+
+<span class="s2">function heatColor(pct) </span><span class="se">{{</span>
+<span class="s2">  if (pct &gt;= 90) return ["#143519", "#52a65a", "#86d68e"];</span>
+<span class="s2">  if (pct &gt;= 50) return ["#352811", "#f59e0b", "#fcd34d"];</span>
+<span class="s2">  return ["#381417", "#ef4444", "#fca5a5"];</span>
+<span class="se">}}</span>
+
+<span class="s2">function renderTaskboard() </span><span class="se">{{</span>
+<span class="s2">  const step = STATE.progression.find(s =&gt; s.version === BOARD_VERSION) || STATE.progression[0];</span>
+<span class="s2">  const byBay = step.by_bay;</span>
+<span class="s2">  const cols = [</span>
+<span class="s2">    </span><span class="se">{{</span><span class="s2"> id: "bay1", label: "Bay 1 · Nominal", sub: "0.40 mm · μ=0.42", x: 90 </span><span class="se">}}</span><span class="s2">,</span>
+<span class="s2">    </span><span class="se">{{</span><span class="s2"> id: "bay2", label: "Bay 2 · Tight-Fit", sub: "0.15 mm · μ=0.16", x: 240 </span><span class="se">}}</span><span class="s2">,</span>
+<span class="s2">    </span><span class="se">{{</span><span class="s2"> id: "bay3", label: "Bay 3 · Crowded", sub: "4 mm pitch boots", x: 390 </span><span class="se">}}</span>
+<span class="s2">  ];</span>
+<span class="s2">  let svg = `&lt;rect x="18" y="14" width="444" height="216" rx="14" fill="#0d0d13" stroke="#252533" stroke-width="2"/&gt;`;</span>
+<span class="s2">  svg += `&lt;text x="34" y="34" fill="#8e8e9c" font-size="10" font-family="monospace"&gt;180 × 120 × 28 mm · 3xSFP (13.9×9.2) + 3xSC (9.4×9.4 keyed)&lt;/text&gt;`;</span>
+
+<span class="s2">  for (const col of cols) </span><span class="se">{{</span>
+<span class="s2">    svg += `&lt;text x="$</span><span class="se">{{</span><span class="s2">col.x</span><span class="se">}}</span><span class="s2">" y="56" text-anchor="middle" fill="#e4e4ec" font-size="10.5" font-weight="600"&gt;$</span><span class="se">{{</span><span class="s2">col.label</span><span class="se">}}</span><span class="s2">&lt;/text&gt;`;</span>
+<span class="s2">    svg += `&lt;text x="$</span><span class="se">{{</span><span class="s2">col.x</span><span class="se">}}</span><span class="s2">" y="69" text-anchor="middle" fill="#8e8e9c" font-size="8.8" font-family="monospace"&gt;$</span><span class="se">{{</span><span class="s2">col.sub</span><span class="se">}}</span><span class="s2">&lt;/text&gt;`;</span>
+
+<span class="s2">    for (const [rowIdx, conn] of [[0, "sfp"], [1, "sc"]]) </span><span class="se">{{</span>
+<span class="s2">      const bid = `$</span><span class="se">{{</span><span class="s2">col.id</span><span class="se">}}</span><span class="s2">_$</span><span class="se">{{</span><span class="s2">conn</span><span class="se">}}</span><span class="s2">`;</span>
+<span class="s2">      const stat = byBay[bid] || </span><span class="se">{{</span><span class="s2"> passed: 0, total: 0, pass_rate_pct: 0 </span><span class="se">}}</span><span class="s2">;</span>
+<span class="s2">      const [fill, stroke, txt] = heatColor(stat.pass_rate_pct);</span>
+<span class="s2">      const y = rowIdx === 0 ? 84 : 154;</span>
+<span class="s2">      const bw = conn === "sfp" ? 88 : 66;</span>
+<span class="s2">      const bh = 52;</span>
+
+<span class="s2">      if (col.id === "bay3") </span><span class="se">{{</span>
+<span class="s2">        // Draw protruding occupied neighbor modules at 4 mm pitch</span>
+<span class="s2">        svg += `&lt;rect x="$</span><span class="se">{{</span><span class="s2">col.x - bw/2 - 18</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">y + 4</span><span class="se">}}</span><span class="s2">" width="12" height="$</span><span class="se">{{</span><span class="s2">bh - 8</span><span class="se">}}</span><span class="s2">" rx="3" fill="#231719" stroke="#ef4444" stroke-width="1" stroke-dasharray="2 2"/&gt;`;</span>
+<span class="s2">        svg += `&lt;rect x="$</span><span class="se">{{</span><span class="s2">col.x + bw/2 + 6</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">y + 4</span><span class="se">}}</span><span class="s2">" width="12" height="$</span><span class="se">{{</span><span class="s2">bh - 8</span><span class="se">}}</span><span class="s2">" rx="3" fill="#231719" stroke="#ef4444" stroke-width="1" stroke-dasharray="2 2"/&gt;`;</span>
+<span class="s2">      </span><span class="se">}}</span>
+<span class="s2">      svg += `&lt;rect x="$</span><span class="se">{{</span><span class="s2">col.x - bw/2</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">y</span><span class="se">}}</span><span class="s2">" width="$</span><span class="se">{{</span><span class="s2">bw</span><span class="se">}}</span><span class="s2">" height="$</span><span class="se">{{</span><span class="s2">bh</span><span class="se">}}</span><span class="s2">" rx="8" fill="$</span><span class="se">{{</span><span class="s2">fill</span><span class="se">}}</span><span class="s2">" stroke="$</span><span class="se">{{</span><span class="s2">stroke</span><span class="se">}}</span><span class="s2">" stroke-width="2"/&gt;`;</span>
+<span class="s2">      svg += `&lt;text x="$</span><span class="se">{{</span><span class="s2">col.x</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">y + 21</span><span class="se">}}</span><span class="s2">" text-anchor="middle" fill="#f4f4f6" font-size="10" font-weight="600"&gt;$</span><span class="se">{{</span><span class="s2">conn.toUpperCase()</span><span class="se">}}</span><span class="s2">&lt;/text&gt;`;</span>
+<span class="s2">      svg += `&lt;text x="$</span><span class="se">{{</span><span class="s2">col.x</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">y + 39</span><span class="se">}}</span><span class="s2">" text-anchor="middle" fill="$</span><span class="se">{{</span><span class="s2">txt</span><span class="se">}}</span><span class="s2">" font-size="11.5" font-weight="700" font-family="monospace"&gt;$</span><span class="se">{{</span><span class="s2">stat.pass_rate_pct</span><span class="se">}}</span><span class="s2">%&lt;/text&gt;`;</span>
+<span class="s2">    </span><span class="se">}}</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="s2">  document.getElementById("taskboard-container").innerHTML = `&lt;svg viewBox="0 0 480 244" width="100%"&gt;$</span><span class="se">{{</span><span class="s2">svg</span><span class="se">}}</span><span class="s2">&lt;/svg&gt;`;</span>
+
+<span class="s2">  const rows = Object.entries(byBay).map(([bid, st]) =&gt; `</span>
+<span class="s2">    &lt;tr&gt;</span>
+<span class="s2">      &lt;td class="mono"&gt;$</span><span class="se">{{</span><span class="s2">bid</span><span class="se">}}</span><span class="s2">&lt;/td&gt;</span>
+<span class="s2">      &lt;td&gt;$</span><span class="se">{{</span><span class="s2">st.passed</span><span class="se">}}</span><span class="s2"> / $</span><span class="se">{{</span><span class="s2">st.total</span><span class="se">}}</span><span class="s2">&lt;/td&gt;</span>
+<span class="s2">      &lt;td class="mono" style="color:$</span><span class="se">{{</span><span class="s2">st.pass_rate_pct &gt;= 90 ? '#86d68e' : (st.pass_rate_pct &gt;= 50 ? '#fcd34d' : '#fca5a5')</span><span class="se">}}</span><span class="s2">"&gt;$</span><span class="se">{{</span><span class="s2">st.pass_rate_pct</span><span class="se">}}</span><span class="s2">%&lt;/td&gt;</span>
+<span class="s2">    &lt;/tr&gt;</span>
+<span class="s2">  `).join("");</span>
+<span class="s2">  document.getElementById("bay-table").innerHTML = `</span>
+<span class="s2">    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Bay ($</span><span class="se">{{</span><span class="s2">BOARD_VERSION</span><span class="se">}}</span><span class="s2">)&lt;/th&gt;&lt;th&gt;Passed&lt;/th&gt;&lt;th&gt;Rate&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;</span>
+<span class="s2">    &lt;tbody&gt;$</span><span class="se">{{</span><span class="s2">rows</span><span class="se">}}</span><span class="s2">&lt;/tbody&gt;</span>
+<span class="s2">  `;</span>
+<span class="se">}}</span>
+
+<span class="s2">function renderChart() </span><span class="se">{{</span>
+<span class="s2">  const steps = STATE.progression;</span>
+<span class="s2">  const w = 540, h = 230, padL = 46, padR = 24, padT = 22, padB = 38;</span>
+<span class="s2">  const plotW = w - padL - padR, plotH = h - padT - padB;</span>
+<span class="s2">  const xAt = (i) =&gt; padL + (i / (steps.length - 1)) * plotW;</span>
+<span class="s2">  const yAt = (pct) =&gt; padT + plotH - (pct / 100.0) * plotH;</span>
+
+<span class="s2">  let grid = "";</span>
+<span class="s2">  for (const pct of [0, 25, 50, 75, 100]) </span><span class="se">{{</span>
+<span class="s2">    const y = yAt(pct);</span>
+<span class="s2">    grid += `&lt;line x1="$</span><span class="se">{{</span><span class="s2">padL</span><span class="se">}}</span><span class="s2">" y1="$</span><span class="se">{{</span><span class="s2">y</span><span class="se">}}</span><span class="s2">" x2="$</span><span class="se">{{</span><span class="s2">w - padR</span><span class="se">}}</span><span class="s2">" y2="$</span><span class="se">{{</span><span class="s2">y</span><span class="se">}}</span><span class="s2">" stroke="#1b1b24" stroke-width="1"/&gt;`;</span>
+<span class="s2">    grid += `&lt;text x="$</span><span class="se">{{</span><span class="s2">padL - 8</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">y + 3</span><span class="se">}}</span><span class="s2">" text-anchor="end" fill="#8e8e9c" font-size="9.5" font-family="monospace"&gt;$</span><span class="se">{{</span><span class="s2">pct</span><span class="se">}}</span><span class="s2">%&lt;/text&gt;`;</span>
+<span class="s2">  </span><span class="se">}}</span>
+
+<span class="s2">  const pertPts = steps.map((s, i) =&gt; `$</span><span class="se">{{</span><span class="s2">xAt(i)</span><span class="se">}}</span><span class="s2">,$</span><span class="se">{{</span><span class="s2">yAt(s.perturbed_pass_rate_pct)</span><span class="se">}}</span><span class="s2">`).join(" ");</span>
+<span class="s2">  const nomPts = steps.map((s, i) =&gt; `$</span><span class="se">{{</span><span class="s2">xAt(i)</span><span class="se">}}</span><span class="s2">,$</span><span class="se">{{</span><span class="s2">yAt(s.nominal_pass_rate_pct)</span><span class="se">}}</span><span class="s2">`).join(" ");</span>
+
+<span class="s2">  let markers = "";</span>
+<span class="s2">  steps.forEach((s, i) =&gt; </span><span class="se">{{</span>
+<span class="s2">    const x = xAt(i);</span>
+<span class="s2">    const yp = yAt(s.perturbed_pass_rate_pct);</span>
+<span class="s2">    const yn = yAt(s.nominal_pass_rate_pct);</span>
+<span class="s2">    markers += `&lt;circle cx="$</span><span class="se">{{</span><span class="s2">x</span><span class="se">}}</span><span class="s2">" cy="$</span><span class="se">{{</span><span class="s2">yp</span><span class="se">}}</span><span class="s2">" r="5" fill="#52a65a" stroke="#050505" stroke-width="2"/&gt;`;</span>
+<span class="s2">    markers += `&lt;text x="$</span><span class="se">{{</span><span class="s2">x</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">yp - 10</span><span class="se">}}</span><span class="s2">" text-anchor="middle" fill="#86d68e" font-size="10.5" font-weight="700" font-family="monospace"&gt;$</span><span class="se">{{</span><span class="s2">s.perturbed_pass_rate_pct</span><span class="se">}}</span><span class="s2">%&lt;/text&gt;`;</span>
+<span class="s2">    markers += `&lt;circle cx="$</span><span class="se">{{</span><span class="s2">x</span><span class="se">}}</span><span class="s2">" cy="$</span><span class="se">{{</span><span class="s2">yn</span><span class="se">}}</span><span class="s2">" r="4" fill="#38bdf8" stroke="#050505" stroke-width="1.5"/&gt;`;</span>
+<span class="s2">    markers += `&lt;text x="$</span><span class="se">{{</span><span class="s2">x</span><span class="se">}}</span><span class="s2">" y="$</span><span class="se">{{</span><span class="s2">h - 12</span><span class="se">}}</span><span class="s2">" text-anchor="middle" fill="#d4d4dc" font-size="10.5" font-family="monospace"&gt;$</span><span class="se">{{</span><span class="s2">s.version</span><span class="se">}}</span><span class="s2"> (+$</span><span class="se">{{</span><span class="s2">s.reflex_count</span><span class="se">}}</span><span class="s2">rx)&lt;/text&gt;`;</span>
+<span class="s2">  </span><span class="se">}}</span><span class="s2">);</span>
+
+<span class="s2">  document.getElementById("chart-container").innerHTML = `</span>
+<span class="s2">    &lt;svg viewBox="0 0 $</span><span class="se">{{</span><span class="s2">w</span><span class="se">}}</span><span class="s2"> $</span><span class="se">{{</span><span class="s2">h</span><span class="se">}}</span><span class="s2">" width="100%"&gt;</span>
+<span class="s2">      $</span><span class="se">{{</span><span class="s2">grid</span><span class="se">}}</span>
+<span class="s2">      &lt;polyline points="$</span><span class="se">{{</span><span class="s2">nomPts</span><span class="se">}}</span><span class="s2">" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4"/&gt;</span>
+<span class="s2">      &lt;polyline points="$</span><span class="se">{{</span><span class="s2">pertPts</span><span class="se">}}</span><span class="s2">" fill="none" stroke="#52a65a" stroke-width="3"/&gt;</span>
+<span class="s2">      $</span><span class="se">{{</span><span class="s2">markers</span><span class="se">}}</span>
+<span class="s2">    &lt;/svg&gt;</span>
+<span class="s2">    &lt;div class="legend" style="margin-top:4px"&gt;</span>
+<span class="s2">      &lt;span&gt;&lt;i class="swatch" style="background:#52a65a"&gt;&lt;/i&gt;Perturbed Gauntlet (36 trials)&lt;/span&gt;</span>
+<span class="s2">      &lt;span&gt;&lt;i class="swatch" style="background:#38bdf8"&gt;&lt;/i&gt;Bay 1 Nominal Lock (12 trials, 0% regression)&lt;/span&gt;</span>
+<span class="s2">    &lt;/div&gt;</span>
+<span class="s2">  `;</span>
+<span class="se">}}</span>
+
+<span class="s2">function renderVRAM() </span><span class="se">{{</span>
+<span class="s2">  const v = STATE.vram;</span>
+<span class="s2">  document.getElementById("vram-source-pill").textContent = v.telemetry_source === "nvidia_smi_live" ? "LIVE nvidia-smi" : "RTX PRO 6000 Profile";</span>
+<span class="s2">  document.getElementById("vram-subtitle").textContent = `$</span><span class="se">{{</span><span class="s2">v.gpu_name</span><span class="se">}}</span><span class="s2"> — $</span><span class="se">{{</span><span class="s2">v.vram_used_gb</span><span class="se">}}</span><span class="s2"> GB used / $</span><span class="se">{{</span><span class="s2">v.vram_total_gb</span><span class="se">}}</span><span class="s2"> GB total ($</span><span class="se">{{</span><span class="s2">v.vram_free_gb</span><span class="se">}}</span><span class="s2"> GB free headroom)`;</span>
+
+<span class="s2">  const alloc = v.allocations_gb || </span><span class="se">{{}}</span><span class="s2">;</span>
+<span class="s2">  const pplx = alloc.pplx_27b_local || 18.4;</span>
+<span class="s2">  const sim = alloc.physics_sim || alloc.sim_and_perception || 11.2;</span>
+<span class="s2">  const zed = alloc.zed_perception || 0;</span>
+<span class="s2">  const free = v.vram_free_gb;</span>
+<span class="s2">  const tot = v.vram_total_gb || 96.0;</span>
+
+<span class="s2">  document.getElementById("vram-bar").innerHTML = `</span>
+<span class="s2">    &lt;div style="width:$</span><span class="se">{{</span><span class="s2">(pplx/tot)*100</span><span class="se">}}</span><span class="s2">%;background:#52a65a" title="PPLX 27B: $</span><span class="se">{{</span><span class="s2">pplx</span><span class="se">}}</span><span class="s2"> GB"&gt;&lt;/div&gt;</span>
+<span class="s2">    &lt;div style="width:$</span><span class="se">{{</span><span class="s2">(sim/tot)*100</span><span class="se">}}</span><span class="s2">%;background:#38bdf8" title="Physics Sim: $</span><span class="se">{{</span><span class="s2">sim</span><span class="se">}}</span><span class="s2"> GB"&gt;&lt;/div&gt;</span>
+<span class="s2">    &lt;div style="width:$</span><span class="se">{{</span><span class="s2">(zed/tot)*100</span><span class="se">}}</span><span class="s2">%;background:#a78bfa" title="ZED Perception: $</span><span class="se">{{</span><span class="s2">zed</span><span class="se">}}</span><span class="s2"> GB"&gt;&lt;/div&gt;</span>
+<span class="s2">    &lt;div style="width:$</span><span class="se">{{</span><span class="s2">(free/tot)*100</span><span class="se">}}</span><span class="s2">%;background:#181822" title="Free Headroom: $</span><span class="se">{{</span><span class="s2">free</span><span class="se">}}</span><span class="s2"> GB"&gt;&lt;/div&gt;</span>
+<span class="s2">  `;</span>
+
+<span class="s2">  const rows = [</span>
+<span class="s2">    ["PPLX 27B Local", pplx + " GB", "#86d68e"],</span>
+<span class="s2">    ["Sim / RoboSim", sim + " GB", "#7dd3fc"],</span>
+<span class="s2">    ["ZED Perception", zed + " GB", "#c4b5fd"],</span>
+<span class="s2">    ["Free Headroom", free + " GB", "#d4d4dc"]</span>
+<span class="s2">  ];</span>
+<span class="s2">  document.getElementById("vram-rows").innerHTML = rows.map(([k, val, col]) =&gt; `</span>
+<span class="s2">    &lt;div class="vram-item"&gt;&lt;span&gt;$</span><span class="se">{{</span><span class="s2">k</span><span class="se">}}</span><span class="s2">&lt;/span&gt;&lt;strong class="mono" style="color:$</span><span class="se">{{</span><span class="s2">col</span><span class="se">}}</span><span class="s2">"&gt;$</span><span class="se">{{</span><span class="s2">val</span><span class="se">}}</span><span class="s2">&lt;/strong&gt;&lt;/div&gt;</span>
+<span class="s2">  `).join("");</span>
+
+<span class="s2">  const calRows = STATE.calibrations.map(c =&gt; `</span>
+<span class="s2">    &lt;tr&gt;</span>
+<span class="s2">      &lt;td class="mono"&gt;$</span><span class="se">{{</span><span class="s2">c.bay_id</span><span class="se">}}</span><span class="s2">&lt;/td&gt;</span>
+<span class="s2">      &lt;td class="mono" style="color:#fca5a5"&gt;$</span><span class="se">{{</span><span class="s2">c.primary_fault</span><span class="se">}}</span><span class="s2">&lt;/td&gt;</span>
+<span class="s2">      &lt;td class="mono"&gt;μ=$</span><span class="se">{{</span><span class="s2">c.inferred_perturbation.friction_mu</span><span class="se">}}</span><span class="s2">, nb=$</span><span class="se">{{</span><span class="s2">c.inferred_perturbation.occupied_neighbors</span><span class="se">}}</span><span class="s2">&lt;/td&gt;</span>
+<span class="s2">      &lt;td class="mono" style="color:#86d68e"&gt;$</span><span class="se">{{</span><span class="s2">(c.sim_match_score * 100).toFixed(1)</span><span class="se">}}</span><span class="s2">%&lt;/td&gt;</span>
+<span class="s2">    &lt;/tr&gt;</span>
+<span class="s2">  `).join("");</span>
+<span class="s2">  document.getElementById("cal-table").innerHTML = `</span>
+<span class="s2">    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Calibrated Bay&lt;/th&gt;&lt;th&gt;Primary Fault&lt;/th&gt;&lt;th&gt;Inferred Residual&lt;/th&gt;&lt;th&gt;Sim Match&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;</span>
+<span class="s2">    &lt;tbody&gt;$</span><span class="se">{{</span><span class="s2">calRows</span><span class="se">}}</span><span class="s2">&lt;/tbody&gt;</span>
+<span class="s2">  `;</span>
+<span class="se">}}</span>
+
+<span class="s2">function renderAll() </span><span class="se">{{</span>
+<span class="s2">  renderKPIs();</span>
+<span class="s2">  renderTabs();</span>
+<span class="s2">  renderDAG();</span>
+<span class="s2">  renderTaskboard();</span>
+<span class="s2">  renderChart();</span>
+<span class="s2">  renderVRAM();</span>
+<span class="se">}}</span>
+
+<span class="s2">document.getElementById("rerun-btn").addEventListener("click", async () =&gt; </span><span class="se">{{</span>
+<span class="s2">  const btn = document.getElementById("rerun-btn");</span>
+<span class="s2">  btn.textContent = "Running Gauntlet...";</span>
+<span class="s2">  try </span><span class="se">{{</span>
+<span class="s2">    const res = await fetch("/api/run-gauntlet", </span><span class="se">{{</span><span class="s2"> method: "POST" </span><span class="se">}}</span><span class="s2">);</span>
+<span class="s2">    if (res.ok) </span><span class="se">{{</span>
+<span class="s2">      STATE = await res.json();</span>
+<span class="s2">      renderAll();</span>
+<span class="s2">    </span><span class="se">}}</span>
+<span class="s2">  </span><span class="se">}}</span><span class="s2"> finally </span><span class="se">{{</span>
+<span class="s2">    btn.textContent = "Re-run v0 → v3 Gauntlet";</span>
+<span class="s2">  </span><span class="se">}}</span>
+<span class="se">}}</span><span class="s2">);</span>
+
+<span class="s2">renderAll();</span>
+<span class="s2">&lt;/script&gt;</span>
+<span class="s2">&lt;/body&gt;</span>
+<span class="s2">&lt;/html&gt;</span>
+<span class="s2">"""</span></div>
+
+
+
+<div class="viewcode-block" id="create_server">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.webapp.create_server">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_server</span><span class="p">(</span>
+    <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"0.0.0.0"</span><span class="p">,</span>
+    <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8081</span><span class="p">,</span>
+    <span class="n">state_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">=</span> <span class="s2">"outputs"</span><span class="p">,</span>
+    <span class="n">engine</span><span class="p">:</span> <span class="n">EngineName</span> <span class="o">=</span> <span class="s2">"mujoco"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ThreadingHTTPServer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Create a configured stdlib HTTP server for the ReflexGraph dashboard."""</span>
+    <span class="n">state_holder</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"state"</span><span class="p">:</span> <span class="n">load_or_generate_state</span><span class="p">(</span><span class="n">state_dir</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="n">engine</span><span class="p">)}</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">ReflexGraphHandler</span><span class="p">(</span><span class="n">BaseHTTPRequestHandler</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">_send_bytes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">content_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">HTTPStatus</span><span class="o">.</span><span class="n">OK</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">send_response</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Content-Type"</span><span class="p">,</span> <span class="n">content_type</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Content-Length"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">body</span><span class="p">)))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Cache-Control"</span><span class="p">,</span> <span class="s2">"no-store"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">end_headers</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">body</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">do_GET</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># noqa: N802</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="s2">"/index.html"</span><span class="p">):</span>
+                <span class="n">html</span> <span class="o">=</span> <span class="n">render_dashboard_html</span><span class="p">(</span><span class="n">state_holder</span><span class="p">[</span><span class="s2">"state"</span><span class="p">])</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_send_bytes</span><span class="p">(</span><span class="n">html</span><span class="p">,</span> <span class="s2">"text/html; charset=utf-8"</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">==</span> <span class="s2">"/api/state"</span><span class="p">:</span>
+                <span class="n">body</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">state_holder</span><span class="p">[</span><span class="s2">"state"</span><span class="p">])</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_send_bytes</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="s2">"application/json; charset=utf-8"</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">==</span> <span class="s2">"/api/health"</span><span class="p">:</span>
+                <span class="n">body</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"project"</span><span class="p">:</span> <span class="s2">"reflexgraph"</span><span class="p">})</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_send_bytes</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="s2">"application/json; charset=utf-8"</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_send_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s1">'{"error":"not_found"}'</span><span class="p">,</span> <span class="s2">"application/json"</span><span class="p">,</span> <span class="n">HTTPStatus</span><span class="o">.</span><span class="n">NOT_FOUND</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">do_POST</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># noqa: N802</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">==</span> <span class="s2">"/api/run-gauntlet"</span><span class="p">:</span>
+                <span class="n">tb</span> <span class="o">=</span> <span class="n">build_default_taskboard</span><span class="p">()</span>
+                <span class="n">phys</span> <span class="o">=</span> <span class="n">PhysicsEngine</span><span class="p">(</span><span class="n">engine</span><span class="o">=</span><span class="n">engine</span><span class="p">)</span>
+                <span class="n">state_holder</span><span class="p">[</span><span class="s2">"state"</span><span class="p">]</span> <span class="o">=</span> <span class="n">run_full_gauntlet</span><span class="p">(</span><span class="n">tb</span><span class="p">,</span> <span class="n">phys</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="n">state_dir</span><span class="p">)</span>
+                <span class="n">body</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">state_holder</span><span class="p">[</span><span class="s2">"state"</span><span class="p">])</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_send_bytes</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="s2">"application/json; charset=utf-8"</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_send_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s1">'{"error":"not_found"}'</span><span class="p">,</span> <span class="s2">"application/json"</span><span class="p">,</span> <span class="n">HTTPStatus</span><span class="o">.</span><span class="n">NOT_FOUND</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">log_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fmt</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># noqa: A002</span>
+            <span class="c1"># Suppress noisy stderr access logs during interactive use</span>
+            <span class="k">return</span>
+
+    <span class="k">return</span> <span class="n">ThreadingHTTPServer</span><span class="p">((</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="p">),</span> <span class="n">ReflexGraphHandler</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="serve_dashboard">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.webapp.serve_dashboard">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">serve_dashboard</span><span class="p">(</span>
+    <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"0.0.0.0"</span><span class="p">,</span>
+    <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8081</span><span class="p">,</span>
+    <span class="n">state_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">=</span> <span class="s2">"outputs"</span><span class="p">,</span>
+    <span class="n">engine</span><span class="p">:</span> <span class="n">EngineName</span> <span class="o">=</span> <span class="s2">"mujoco"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run the localhost ReflexGraph web dashboard until interrupted."""</span>
+    <span class="n">server</span> <span class="o">=</span> <span class="n">create_server</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">,</span> <span class="n">state_dir</span><span class="o">=</span><span class="n">state_dir</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="n">engine</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ReflexGraph Dashboard listening at http://</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">port</span><span class="si">}</span><span class="s2"> (0 external CDNs)"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">server</span><span class="o">.</span><span class="n">serve_forever</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">server</span><span class="o">.</span><span class="n">server_close</span><span class="p">()</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Trushant Adeshara
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Trushant Adeshara.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 22, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1518 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>reflexgraph.graph_ir &#8212; ReflexGraph Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=d6049aeb" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=de5a9c30"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: auto;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: auto;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "neutral", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "neutral", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/reflexgraph/graph_ir';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/responsive-nav.js?v=421567d3"></script>
+    <script src="../../_static/js/mermaid-interactive.js?v=8202828b"></script>
+    <link rel="icon" href="../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0" />
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="dark">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-dark" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-light pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">ReflexGraph</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Project Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/trushant05/reflexgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/trushant05/reflexgraph/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../index.html">
+                    ReflexGraph
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/implementation.html">Implementation Blueprint &amp; Trilogy Context</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/overview/changelog.html">Changelog</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../source/getting_started/index.html">Getting Started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/getting_started/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Usage &amp; Examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../source/usage/index.html">Usage &amp; Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../source/usage/examples.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../source/usage/components.html">UI Components</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API &amp; References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../source/api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../source/references/index.html">References &amp; License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/trushant05/reflexgraph" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/trushant05/reflexgraph/issues/new?title=Issue%20on%20page%20%2F_modules/reflexgraph/graph_ir.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for reflexgraph.graph_ir</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Versioned typed ReflexGraph IR, DAG validation, and structural graph diff.</span>
+
+<span class="sd">ReflexGraph extends flat skill-graph policies with typed fault-triggered reflex</span>
+<span class="sd">sub-graphs. Every policy revision is represented as a strictly acyclic</span>
+<span class="sd">:class:`PolicyGraph` whose nodes map to verifiable robotic primitives and whose</span>
+<span class="sd">edges encode nominal transitions or fault-conditioned surgical reflexes.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
+
+<span class="n">ConnectorKind</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"any"</span><span class="p">,</span> <span class="s2">"SFP"</span><span class="p">,</span> <span class="s2">"SC"</span><span class="p">]</span>
+<span class="n">NodeRole</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"nominal"</span><span class="p">,</span> <span class="s2">"reflex"</span><span class="p">,</span> <span class="s2">"guard"</span><span class="p">,</span> <span class="s2">"terminal"</span><span class="p">]</span>
+
+<span class="n">DEFAULT_WORKSPACE_BOUNDS_MM</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"x"</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mf">140.0</span><span class="p">,</span> <span class="mf">140.0</span><span class="p">),</span>
+    <span class="s2">"y"</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mf">120.0</span><span class="p">,</span> <span class="mf">120.0</span><span class="p">),</span>
+    <span class="s2">"z"</span><span class="p">:</span> <span class="p">(</span><span class="mf">22.0</span><span class="p">,</span> <span class="mf">260.0</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">SAFETY_LIMITS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"max_speed_mm_s"</span><span class="p">:</span> <span class="mf">120.0</span><span class="p">,</span>
+    <span class="s2">"max_force_n"</span><span class="p">:</span> <span class="mf">18.0</span><span class="p">,</span>
+    <span class="s2">"max_grip_force_n"</span><span class="p">:</span> <span class="mf">18.0</span><span class="p">,</span>
+    <span class="s2">"min_z_floor_mm"</span><span class="p">:</span> <span class="mf">22.0</span><span class="p">,</span>
+    <span class="s2">"max_z_ceiling_mm"</span><span class="p">:</span> <span class="mf">260.0</span><span class="p">,</span>
+    <span class="s2">"max_yaw_sweep_deg"</span><span class="p">:</span> <span class="mf">15.0</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">SKILL_CATALOG</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"MoveToPregrasp"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"role"</span><span class="p">:</span> <span class="s2">"nominal"</span><span class="p">,</span>
+        <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">"any"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Position end-effector above staged transceiver or optical plug."</span><span class="p">,</span>
+        <span class="s2">"fault_trigger"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"CloseGripper"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"role"</span><span class="p">:</span> <span class="s2">"nominal"</span><span class="p">,</span>
+        <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">"any"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Close parallel-jaw fingers to target normal force with slip monitor."</span><span class="p">,</span>
+        <span class="s2">"fault_trigger"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"LiftClear"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"role"</span><span class="p">:</span> <span class="s2">"nominal"</span><span class="p">,</span>
+        <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">"any"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Lift grasped module vertically above staging tray."</span><span class="p">,</span>
+        <span class="s2">"fault_trigger"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"MoveAboveBay"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"role"</span><span class="p">:</span> <span class="s2">"nominal"</span><span class="p">,</span>
+        <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">"any"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Transit to target bay pre-insertion pose above faceplate."</span><span class="p">,</span>
+        <span class="s2">"fault_trigger"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"LinearInsert"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"role"</span><span class="p">:</span> <span class="s2">"nominal"</span><span class="p">,</span>
+        <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">"any"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Rigid axial insertion along bay normal until seat depth or force stop."</span><span class="p">,</span>
+        <span class="s2">"fault_trigger"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"ReleaseAndVerify"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"role"</span><span class="p">:</span> <span class="s2">"terminal"</span><span class="p">,</span>
+        <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">"any"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Release latch-seated module, retreat safely, and verify depth via ZED."</span><span class="p">,</span>
+        <span class="s2">"fault_trigger"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"ForceRampRegrasp"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"role"</span><span class="p">:</span> <span class="s2">"reflex"</span><span class="p">,</span>
+        <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">"any"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Re-index fingers, ramp normal force with tactile micro-tug check for low-friction modules."</span><span class="p">,</span>
+        <span class="s2">"fault_trigger"</span><span class="p">:</span> <span class="s2">"low_friction_slip"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"CompliantLeadInWiggle"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"role"</span><span class="p">:</span> <span class="s2">"reflex"</span><span class="p">,</span>
+        <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">"SFP"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Admittance-compliant spiral/lissajous micro-wiggle to clear tight SFP cage bevel wedges."</span><span class="p">,</span>
+        <span class="s2">"fault_trigger"</span><span class="p">:</span> <span class="s2">"sfp_cage_lip_wedge"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"KeyAlignRotateAndSeat"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"role"</span><span class="p">:</span> <span class="s2">"reflex"</span><span class="p">,</span>
+        <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">"SC"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Light axial preload + bounded wrist roll sweep to engage SC keyway slot and snap-seat."</span><span class="p">,</span>
+        <span class="s2">"fault_trigger"</span><span class="p">:</span> <span class="s2">"sc_key_mismatch"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"VerticalClearanceDropIn"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"role"</span><span class="p">:</span> <span class="s2">"reflex"</span><span class="p">,</span>
+        <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">"any"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Elevate above 22 mm neighbor boots and execute XY-locked vertical lane drop-in."</span><span class="p">,</span>
+        <span class="s2">"fault_trigger"</span><span class="p">:</span> <span class="s2">"neighbor_corridor_collision"</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="SkillNode">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.SkillNode">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SkillNode</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Typed skill node inside a :class:`PolicyGraph`."""</span>
+
+    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">skill</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">connector</span><span class="p">:</span> <span class="n">ConnectorKind</span> <span class="o">=</span> <span class="s2">"any"</span>
+    <span class="n">role</span><span class="p">:</span> <span class="n">NodeRole</span> <span class="o">=</span> <span class="s2">"nominal"</span>
+    <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">target_bay</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+
+<div class="viewcode-block" id="SkillNode.to_dict">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.SkillNode.to_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Serialize node to a JSON-compatible dictionary."""</span>
+        <span class="k">return</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SkillNode.from_dict">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.SkillNode.from_dict">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">SkillNode</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Deserialize a :class:`SkillNode` from a dictionary."""</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="n">node_id</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">"node_id"</span><span class="p">]),</span>
+            <span class="n">skill</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">"skill"</span><span class="p">]),</span>
+            <span class="n">connector</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"connector"</span><span class="p">,</span> <span class="s2">"any"</span><span class="p">),</span>
+            <span class="n">role</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"role"</span><span class="p">,</span> <span class="s2">"nominal"</span><span class="p">),</span>
+            <span class="n">params</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"params"</span><span class="p">,</span> <span class="p">{})),</span>
+            <span class="n">target_bay</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"target_bay"</span><span class="p">),</span>
+            <span class="n">metadata</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"metadata"</span><span class="p">,</span> <span class="p">{})),</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ReflexEdge">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.ReflexEdge">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReflexEdge</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Directed control or fault-recovery edge between two :class:`SkillNode` items."""</span>
+
+    <span class="n">edge_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">target</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">condition</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"on_success"</span>
+    <span class="n">priority</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">is_reflex</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+
+<div class="viewcode-block" id="ReflexEdge.to_dict">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.ReflexEdge.to_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Serialize edge to a JSON-compatible dictionary."""</span>
+        <span class="k">return</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReflexEdge.from_dict">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.ReflexEdge.from_dict">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ReflexEdge</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Deserialize a :class:`ReflexEdge` from a dictionary."""</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="n">edge_id</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">"edge_id"</span><span class="p">]),</span>
+            <span class="n">source</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]),</span>
+            <span class="n">target</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">"target"</span><span class="p">]),</span>
+            <span class="n">condition</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"condition"</span><span class="p">,</span> <span class="s2">"on_success"</span><span class="p">)),</span>
+            <span class="n">priority</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"priority"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
+            <span class="n">is_reflex</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"is_reflex"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)),</span>
+            <span class="n">label</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"label"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)),</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="PolicyGraph">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PolicyGraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Versioned, strictly acyclic policy DAG with surgical reflex branches."""</span>
+
+    <span class="n">graph_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">version</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">entry_node</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">nodes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SkillNode</span><span class="p">]</span>
+    <span class="n">edges</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ReflexEdge</span><span class="p">]</span>
+    <span class="n">parent_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">workspace_bounds_mm</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">DEFAULT_WORKSPACE_BOUNDS_MM</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+
+<div class="viewcode-block" id="PolicyGraph.clone">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph.clone">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clone</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">new_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PolicyGraph</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a deep copy of the graph, optionally advancing its version."""</span>
+        <span class="n">cloned</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">new_version</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">cloned</span><span class="o">.</span><span class="n">parent_version</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span>
+            <span class="n">cloned</span><span class="o">.</span><span class="n">version</span> <span class="o">=</span> <span class="n">new_version</span>
+        <span class="k">return</span> <span class="n">cloned</span></div>
+
+
+<div class="viewcode-block" id="PolicyGraph.outgoing_edges">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph.outgoing_edges">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">outgoing_edges</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ReflexEdge</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return outgoing edges from ``node_id`` ordered by priority."""</span>
+        <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="n">edge</span> <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">edges</span> <span class="k">if</span> <span class="n">edge</span><span class="o">.</span><span class="n">source</span> <span class="o">==</span> <span class="n">node_id</span><span class="p">]</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">matches</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">item</span><span class="p">:</span> <span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">priority</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">edge_id</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="PolicyGraph.reflex_nodes">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph.reflex_nodes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reflex_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">SkillNode</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return all nodes marked with ``role == 'reflex'``."""</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">node</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">"reflex"</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="PolicyGraph.has_reflex_skill">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph.has_reflex_skill">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_reflex_skill</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">skill_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return True if any reflex node in the graph uses ``skill_name``."""</span>
+        <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">skill</span> <span class="o">==</span> <span class="n">skill_name</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">values</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="PolicyGraph.to_dict">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph.to_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Serialize graph to a deterministic JSON-compatible dict."""</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"graph_id"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">graph_id</span><span class="p">,</span>
+            <span class="s2">"version"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">,</span>
+            <span class="s2">"parent_version"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent_version</span><span class="p">,</span>
+            <span class="s2">"entry_node"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry_node</span><span class="p">,</span>
+            <span class="s2">"description"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
+            <span class="s2">"workspace_bounds_mm"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="n">axis</span><span class="p">:</span> <span class="p">[</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+                <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">bounds</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">workspace_bounds_mm</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="p">},</span>
+            <span class="s2">"nodes"</span><span class="p">:</span> <span class="p">{</span><span class="n">nid</span><span class="p">:</span> <span class="n">node</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="k">for</span> <span class="n">nid</span><span class="p">,</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+            <span class="s2">"edges"</span><span class="p">:</span> <span class="p">[</span><span class="n">edge</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">edges</span><span class="p">],</span>
+            <span class="s2">"metadata"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">),</span>
+        <span class="p">}</span></div>
+
+
+<div class="viewcode-block" id="PolicyGraph.from_dict">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph.from_dict">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">PolicyGraph</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Deserialize a :class:`PolicyGraph` from a dictionary."""</span>
+        <span class="n">raw_bounds</span> <span class="o">=</span> <span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"workspace_bounds_mm"</span><span class="p">,</span> <span class="n">DEFAULT_WORKSPACE_BOUNDS_MM</span><span class="p">)</span>
+        <span class="n">bounds</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">axis</span><span class="p">:</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+            <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">raw_bounds</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">}</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">nid</span><span class="p">:</span> <span class="n">SkillNode</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">node_data</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">nid</span><span class="p">,</span> <span class="n">node_data</span> <span class="ow">in</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"nodes"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">}</span>
+        <span class="n">edges</span> <span class="o">=</span> <span class="p">[</span><span class="n">ReflexEdge</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">edge_data</span><span class="p">)</span> <span class="k">for</span> <span class="n">edge_data</span> <span class="ow">in</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"edges"</span><span class="p">]]</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="n">graph_id</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">"graph_id"</span><span class="p">]),</span>
+            <span class="n">version</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">"version"</span><span class="p">]),</span>
+            <span class="n">parent_version</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"parent_version"</span><span class="p">),</span>
+            <span class="n">entry_node</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">"entry_node"</span><span class="p">]),</span>
+            <span class="n">description</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"description"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)),</span>
+            <span class="n">workspace_bounds_mm</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span>
+            <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span>
+            <span class="n">edges</span><span class="o">=</span><span class="n">edges</span><span class="p">,</span>
+            <span class="n">metadata</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"metadata"</span><span class="p">,</span> <span class="p">{})),</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PolicyGraph.to_json">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph.to_json">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_json</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">indent</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Render the policy graph as formatted JSON."""</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="n">indent</span><span class="o">=</span><span class="n">indent</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PolicyGraph.from_json">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph.from_json">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_json</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">raw_json</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PolicyGraph</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Parse a policy graph from a JSON string."""</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">raw_json</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="PolicyGraph.save">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph.save">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Persist the policy graph to disk as JSON."""</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">target</span></div>
+
+
+<div class="viewcode-block" id="PolicyGraph.load">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph.load">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PolicyGraph</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load a policy graph JSON file from disk."""</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="PolicyGraph.to_bart_graph_spec">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.PolicyGraph.to_bart_graph_spec">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_bart_graph_spec</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Export to an upstream BART ``graph-as-policy`` compatible dictionary."""</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"schema"</span><span class="p">:</span> <span class="s2">"bart.graph_as_policy/v1-reflex-ext"</span><span class="p">,</span>
+            <span class="s2">"policy_id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">graph_id</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"root"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry_node</span><span class="p">,</span>
+            <span class="s2">"skills"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">"id"</span><span class="p">:</span> <span class="n">node</span><span class="o">.</span><span class="n">node_id</span><span class="p">,</span>
+                    <span class="s2">"primitive"</span><span class="p">:</span> <span class="n">node</span><span class="o">.</span><span class="n">skill</span><span class="p">,</span>
+                    <span class="s2">"connector"</span><span class="p">:</span> <span class="n">node</span><span class="o">.</span><span class="n">connector</span><span class="p">,</span>
+                    <span class="s2">"role"</span><span class="p">:</span> <span class="n">node</span><span class="o">.</span><span class="n">role</span><span class="p">,</span>
+                    <span class="s2">"parameters"</span><span class="p">:</span> <span class="n">node</span><span class="o">.</span><span class="n">params</span><span class="p">,</span>
+                <span class="p">}</span>
+                <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+            <span class="p">],</span>
+            <span class="s2">"transitions"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">"id"</span><span class="p">:</span> <span class="n">edge</span><span class="o">.</span><span class="n">edge_id</span><span class="p">,</span>
+                    <span class="s2">"from"</span><span class="p">:</span> <span class="n">edge</span><span class="o">.</span><span class="n">source</span><span class="p">,</span>
+                    <span class="s2">"to"</span><span class="p">:</span> <span class="n">edge</span><span class="o">.</span><span class="n">target</span><span class="p">,</span>
+                    <span class="s2">"guard"</span><span class="p">:</span> <span class="n">edge</span><span class="o">.</span><span class="n">condition</span><span class="p">,</span>
+                    <span class="s2">"reflex"</span><span class="p">:</span> <span class="n">edge</span><span class="o">.</span><span class="n">is_reflex</span><span class="p">,</span>
+                <span class="p">}</span>
+                <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">edges</span>
+            <span class="p">],</span>
+        <span class="p">}</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="GraphValidationReport">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.GraphValidationReport">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GraphValidationReport</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validation report produced by :func:`validate_graph`."""</span>
+
+    <span class="n">valid</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">graph_version</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">node_count</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">edge_count</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">reflex_count</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">topological_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">warnings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+
+<div class="viewcode-block" id="GraphValidationReport.to_dict">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.GraphValidationReport.to_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Serialize validation report into a dictionary."""</span>
+        <span class="k">return</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="GraphDiff">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.GraphDiff">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GraphDiff</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Structural diff comparing a baseline and spliced :class:`PolicyGraph`."""</span>
+
+    <span class="n">before_version</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">after_version</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">added_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
+    <span class="n">removed_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">modified_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
+    <span class="n">added_edges</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
+    <span class="n">removed_edges</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">spliced_fault_triggers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">nominal_path_preserved</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">summary</span><span class="p">:</span> <span class="nb">str</span>
+
+<div class="viewcode-block" id="GraphDiff.to_dict">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.GraphDiff.to_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Serialize graph diff into a JSON-compatible dictionary."""</span>
+        <span class="k">return</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="validate_graph">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.validate_graph">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_graph</span><span class="p">(</span><span class="n">graph</span><span class="p">:</span> <span class="n">PolicyGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GraphValidationReport</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate DAG acyclicity, node reachability, skill types, and safety bounds."""</span>
+    <span class="n">errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">warnings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
+        <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Graph contains zero nodes."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">graph</span><span class="o">.</span><span class="n">entry_node</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
+        <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Entry node '</span><span class="si">{</span><span class="n">graph</span><span class="o">.</span><span class="n">entry_node</span><span class="si">}</span><span class="s2">' is missing from graph.nodes."</span><span class="p">)</span>
+
+    <span class="n">seen_edge_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">adjacency</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span><span class="n">nid</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">nid</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">}</span>
+    <span class="n">indegree</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">nid</span><span class="p">:</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">nid</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">}</span>
+
+    <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">edge</span><span class="o">.</span><span class="n">edge_id</span> <span class="ow">in</span> <span class="n">seen_edge_ids</span><span class="p">:</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Duplicate edge_id '</span><span class="si">{</span><span class="n">edge</span><span class="o">.</span><span class="n">edge_id</span><span class="si">}</span><span class="s2">'."</span><span class="p">)</span>
+        <span class="n">seen_edge_ids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">edge</span><span class="o">.</span><span class="n">edge_id</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">edge</span><span class="o">.</span><span class="n">source</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Edge '</span><span class="si">{</span><span class="n">edge</span><span class="o">.</span><span class="n">edge_id</span><span class="si">}</span><span class="s2">' references unknown source '</span><span class="si">{</span><span class="n">edge</span><span class="o">.</span><span class="n">source</span><span class="si">}</span><span class="s2">'."</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">edge</span><span class="o">.</span><span class="n">target</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Edge '</span><span class="si">{</span><span class="n">edge</span><span class="o">.</span><span class="n">edge_id</span><span class="si">}</span><span class="s2">' references unknown target '</span><span class="si">{</span><span class="n">edge</span><span class="o">.</span><span class="n">target</span><span class="si">}</span><span class="s2">'."</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">adjacency</span><span class="p">[</span><span class="n">edge</span><span class="o">.</span><span class="n">source</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">edge</span><span class="o">.</span><span class="n">target</span><span class="p">)</span>
+        <span class="n">indegree</span><span class="p">[</span><span class="n">edge</span><span class="o">.</span><span class="n">target</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="c1"># Topological sort (Kahn's algorithm) for strict cycle detection</span>
+    <span class="n">queue</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">nid</span> <span class="k">for</span> <span class="n">nid</span><span class="p">,</span> <span class="n">deg</span> <span class="ow">in</span> <span class="n">indegree</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">deg</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">topo</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="n">queue</span><span class="p">:</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">topo</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">nxt</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">adjacency</span><span class="p">[</span><span class="n">current</span><span class="p">]):</span>
+            <span class="n">indegree</span><span class="p">[</span><span class="n">nxt</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">indegree</span><span class="p">[</span><span class="n">nxt</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nxt</span><span class="p">)</span>
+                <span class="n">queue</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">topo</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">):</span>
+        <span class="n">cyclic_nodes</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">topo</span><span class="p">))</span>
+        <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cycle detected involving nodes: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cyclic_nodes</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+
+    <span class="c1"># Reachability from entry_node</span>
+    <span class="k">if</span> <span class="n">graph</span><span class="o">.</span><span class="n">entry_node</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
+        <span class="n">visited</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">stack</span> <span class="o">=</span> <span class="p">[</span><span class="n">graph</span><span class="o">.</span><span class="n">entry_node</span><span class="p">]</span>
+        <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
+            <span class="n">curr</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">curr</span> <span class="ow">in</span> <span class="n">visited</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">visited</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">curr</span><span class="p">)</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">adjacency</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">curr</span><span class="p">,</span> <span class="p">[]))</span>
+        <span class="n">orphans</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">)</span> <span class="o">-</span> <span class="n">visited</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">orphans</span><span class="p">:</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unreachable nodes from entry '</span><span class="si">{</span><span class="n">graph</span><span class="o">.</span><span class="n">entry_node</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">orphans</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+
+    <span class="c1"># Skill catalog &amp; workspace / force safety envelopes</span>
+    <span class="n">x_min</span><span class="p">,</span> <span class="n">x_max</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">workspace_bounds_mm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">DEFAULT_WORKSPACE_BOUNDS_MM</span><span class="p">[</span><span class="s2">"x"</span><span class="p">])</span>
+    <span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">workspace_bounds_mm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">DEFAULT_WORKSPACE_BOUNDS_MM</span><span class="p">[</span><span class="s2">"y"</span><span class="p">])</span>
+    <span class="n">z_min</span><span class="p">,</span> <span class="n">z_max</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">workspace_bounds_mm</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"z"</span><span class="p">,</span> <span class="n">DEFAULT_WORKSPACE_BOUNDS_MM</span><span class="p">[</span><span class="s2">"z"</span><span class="p">])</span>
+
+    <span class="k">for</span> <span class="n">nid</span><span class="p">,</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">skill</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SKILL_CATALOG</span><span class="p">:</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Node '</span><span class="si">{</span><span class="n">nid</span><span class="si">}</span><span class="s2">' uses unregistered skill '</span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">skill</span><span class="si">}</span><span class="s2">'."</span><span class="p">)</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">params</span>
+
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"descent_speed_mm_s"</span><span class="p">,</span> <span class="s2">"speed_mm_s"</span><span class="p">,</span> <span class="s2">"approach_speed_mm_s"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">params</span> <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="o">&gt;</span> <span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s2">"max_speed_mm_s"</span><span class="p">]:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Node '</span><span class="si">{</span><span class="n">nid</span><span class="si">}</span><span class="s2">' param </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">params</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">}</span><span class="s2"> exceeds max speed </span><span class="si">{</span><span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s1">'max_speed_mm_s'</span><span class="p">]</span><span class="si">}</span><span class="s2"> mm/s."</span>
+                <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"max_force_n"</span><span class="p">,</span> <span class="s2">"preload_force_n"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">params</span> <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="o">&gt;</span> <span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s2">"max_force_n"</span><span class="p">]:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Node '</span><span class="si">{</span><span class="n">nid</span><span class="si">}</span><span class="s2">' param </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">params</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">}</span><span class="s2"> exceeds force limit </span><span class="si">{</span><span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s1">'max_force_n'</span><span class="p">]</span><span class="si">}</span><span class="s2"> N."</span>
+                <span class="p">)</span>
+
+        <span class="k">if</span> <span class="s2">"grip_force_n"</span> <span class="ow">in</span> <span class="n">params</span><span class="p">:</span>
+            <span class="n">gf</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">"grip_force_n"</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">gf</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">gf</span> <span class="o">&gt;</span> <span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s2">"max_grip_force_n"</span><span class="p">]:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Node '</span><span class="si">{</span><span class="n">nid</span><span class="si">}</span><span class="s2">' grip_force_n=</span><span class="si">{</span><span class="n">gf</span><span class="si">}</span><span class="s2"> outside (0, </span><span class="si">{</span><span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s1">'max_grip_force_n'</span><span class="p">]</span><span class="si">}</span><span class="s2">] N."</span>
+                <span class="p">)</span>
+
+        <span class="k">if</span> <span class="s2">"target_x_mm"</span> <span class="ow">in</span> <span class="n">params</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">x_min</span> <span class="o">&lt;=</span> <span class="nb">float</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">"target_x_mm"</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">x_max</span><span class="p">):</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Node '</span><span class="si">{</span><span class="n">nid</span><span class="si">}</span><span class="s2">' target_x_mm=</span><span class="si">{</span><span class="n">params</span><span class="p">[</span><span class="s1">'target_x_mm'</span><span class="p">]</span><span class="si">}</span><span class="s2"> out of bounds [</span><span class="si">{</span><span class="n">x_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">x_max</span><span class="si">}</span><span class="s2">]."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"target_y_mm"</span> <span class="ow">in</span> <span class="n">params</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">y_min</span> <span class="o">&lt;=</span> <span class="nb">float</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">"target_y_mm"</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">y_max</span><span class="p">):</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Node '</span><span class="si">{</span><span class="n">nid</span><span class="si">}</span><span class="s2">' target_y_mm=</span><span class="si">{</span><span class="n">params</span><span class="p">[</span><span class="s1">'target_y_mm'</span><span class="p">]</span><span class="si">}</span><span class="s2"> out of bounds [</span><span class="si">{</span><span class="n">y_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y_max</span><span class="si">}</span><span class="s2">]."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"target_z_mm"</span> <span class="ow">in</span> <span class="n">params</span><span class="p">:</span>
+            <span class="n">tz</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">"target_z_mm"</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">tz</span> <span class="o">&lt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">z_min</span><span class="p">,</span> <span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s2">"min_z_floor_mm"</span><span class="p">])</span> <span class="ow">or</span> <span class="n">tz</span> <span class="o">&gt;</span> <span class="nb">min</span><span class="p">(</span><span class="n">z_max</span><span class="p">,</span> <span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s2">"max_z_ceiling_mm"</span><span class="p">]):</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Node '</span><span class="si">{</span><span class="n">nid</span><span class="si">}</span><span class="s2">' target_z_mm=</span><span class="si">{</span><span class="n">tz</span><span class="si">}</span><span class="s2"> violates Z safety envelope [</span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="n">z_min</span><span class="p">,</span><span class="w"> </span><span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s1">'min_z_floor_mm'</span><span class="p">])</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">min</span><span class="p">(</span><span class="n">z_max</span><span class="p">,</span><span class="w"> </span><span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s1">'max_z_ceiling_mm'</span><span class="p">])</span><span class="si">}</span><span class="s2">]."</span>
+                <span class="p">)</span>
+
+        <span class="k">if</span> <span class="s2">"yaw_sweep_deg"</span> <span class="ow">in</span> <span class="n">params</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">"yaw_sweep_deg"</span><span class="p">]))</span> <span class="o">&gt;</span> <span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s2">"max_yaw_sweep_deg"</span><span class="p">]:</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Node '</span><span class="si">{</span><span class="n">nid</span><span class="si">}</span><span class="s2">' yaw_sweep_deg=</span><span class="si">{</span><span class="n">params</span><span class="p">[</span><span class="s1">'yaw_sweep_deg'</span><span class="p">]</span><span class="si">}</span><span class="s2"> exceeds ±</span><span class="si">{</span><span class="n">SAFETY_LIMITS</span><span class="p">[</span><span class="s1">'max_yaw_sweep_deg'</span><span class="p">]</span><span class="si">}</span><span class="s2"> deg."</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">"reflex"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">target</span> <span class="o">==</span> <span class="n">nid</span> <span class="ow">and</span> <span class="n">e</span><span class="o">.</span><span class="n">is_reflex</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">):</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Reflex node '</span><span class="si">{</span><span class="n">nid</span><span class="si">}</span><span class="s2">' has no incoming reflex-marked edge."</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">GraphValidationReport</span><span class="p">(</span>
+        <span class="n">valid</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">graph_version</span><span class="o">=</span><span class="n">graph</span><span class="o">.</span><span class="n">version</span><span class="p">,</span>
+        <span class="n">node_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">),</span>
+        <span class="n">edge_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">),</span>
+        <span class="n">reflex_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">reflex_nodes</span><span class="p">()),</span>
+        <span class="n">topological_order</span><span class="o">=</span><span class="n">topo</span><span class="p">,</span>
+        <span class="n">errors</span><span class="o">=</span><span class="n">errors</span><span class="p">,</span>
+        <span class="n">warnings</span><span class="o">=</span><span class="n">warnings</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="diff_graphs">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.diff_graphs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">diff_graphs</span><span class="p">(</span><span class="n">before</span><span class="p">:</span> <span class="n">PolicyGraph</span><span class="p">,</span> <span class="n">after</span><span class="p">:</span> <span class="n">PolicyGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GraphDiff</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compute a structural diff highlighting spliced reflex nodes and edges."""</span>
+    <span class="n">before_ids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">before</span><span class="o">.</span><span class="n">nodes</span><span class="p">)</span>
+    <span class="n">after_ids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">after</span><span class="o">.</span><span class="n">nodes</span><span class="p">)</span>
+
+    <span class="n">added_nodes</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">"node_id"</span><span class="p">:</span> <span class="n">nid</span><span class="p">,</span>
+            <span class="s2">"skill"</span><span class="p">:</span> <span class="n">after</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">nid</span><span class="p">]</span><span class="o">.</span><span class="n">skill</span><span class="p">,</span>
+            <span class="s2">"role"</span><span class="p">:</span> <span class="n">after</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">nid</span><span class="p">]</span><span class="o">.</span><span class="n">role</span><span class="p">,</span>
+            <span class="s2">"connector"</span><span class="p">:</span> <span class="n">after</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">nid</span><span class="p">]</span><span class="o">.</span><span class="n">connector</span><span class="p">,</span>
+            <span class="s2">"params"</span><span class="p">:</span> <span class="n">after</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">nid</span><span class="p">]</span><span class="o">.</span><span class="n">params</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">for</span> <span class="n">nid</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">after_ids</span> <span class="o">-</span> <span class="n">before_ids</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">removed_nodes</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">before_ids</span> <span class="o">-</span> <span class="n">after_ids</span><span class="p">)</span>
+
+    <span class="n">modified_nodes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">nid</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">before_ids</span> <span class="o">&amp;</span> <span class="n">after_ids</span><span class="p">):</span>
+        <span class="n">b_node</span> <span class="o">=</span> <span class="n">before</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">nid</span><span class="p">]</span>
+        <span class="n">a_node</span> <span class="o">=</span> <span class="n">after</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">nid</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">b_node</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">!=</span> <span class="n">a_node</span><span class="o">.</span><span class="n">to_dict</span><span class="p">():</span>
+            <span class="n">modified_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"node_id"</span><span class="p">:</span> <span class="n">nid</span><span class="p">,</span>
+                    <span class="s2">"before_params"</span><span class="p">:</span> <span class="n">b_node</span><span class="o">.</span><span class="n">params</span><span class="p">,</span>
+                    <span class="s2">"after_params"</span><span class="p">:</span> <span class="n">a_node</span><span class="o">.</span><span class="n">params</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+
+    <span class="n">before_edges</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="o">.</span><span class="n">edge_id</span><span class="p">:</span> <span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">before</span><span class="o">.</span><span class="n">edges</span><span class="p">}</span>
+    <span class="n">after_edges</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="o">.</span><span class="n">edge_id</span><span class="p">:</span> <span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">after</span><span class="o">.</span><span class="n">edges</span><span class="p">}</span>
+
+    <span class="n">added_edges</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">after_edges</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">after_edges</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">before_edges</span><span class="p">))</span>
+    <span class="p">]</span>
+    <span class="n">removed_edges</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">before_edges</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">after_edges</span><span class="p">))</span>
+
+    <span class="n">spliced_triggers</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="n">edge</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">added_edges</span>
+            <span class="k">if</span> <span class="n">edge</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"is_reflex"</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">edge</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"condition"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"on_fault:"</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Nominal path is preserved when zero nominal nodes/edges were removed or modified</span>
+    <span class="n">nominal_before_nodes</span> <span class="o">=</span> <span class="p">{</span><span class="n">nid</span> <span class="k">for</span> <span class="n">nid</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">before</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">role</span> <span class="o">!=</span> <span class="s2">"reflex"</span><span class="p">}</span>
+    <span class="n">nominal_before_edges</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="o">.</span><span class="n">edge_id</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">before</span><span class="o">.</span><span class="n">edges</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">e</span><span class="o">.</span><span class="n">is_reflex</span><span class="p">}</span>
+    <span class="n">nominal_preserved</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">nid</span> <span class="ow">in</span> <span class="n">nominal_before_nodes</span> <span class="k">for</span> <span class="n">nid</span> <span class="ow">in</span> <span class="n">removed_nodes</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"node_id"</span><span class="p">]</span> <span class="ow">in</span> <span class="n">nominal_before_nodes</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">modified_nodes</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">eid</span> <span class="ow">in</span> <span class="n">nominal_before_edges</span> <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">removed_edges</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="n">summary</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Diff </span><span class="si">{</span><span class="n">before</span><span class="o">.</span><span class="n">version</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">after</span><span class="o">.</span><span class="n">version</span><span class="si">}</span><span class="s2">: "</span>
+        <span class="sa">f</span><span class="s2">"+</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">added_nodes</span><span class="p">)</span><span class="si">}</span><span class="s2"> node(s), +</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">added_edges</span><span class="p">)</span><span class="si">}</span><span class="s2"> edge(s), "</span>
+        <span class="sa">f</span><span class="s2">"-</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">removed_nodes</span><span class="p">)</span><span class="si">}</span><span class="s2"> node(s), nominal_preserved=</span><span class="si">{</span><span class="n">nominal_preserved</span><span class="si">}</span><span class="s2">."</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">GraphDiff</span><span class="p">(</span>
+        <span class="n">before_version</span><span class="o">=</span><span class="n">before</span><span class="o">.</span><span class="n">version</span><span class="p">,</span>
+        <span class="n">after_version</span><span class="o">=</span><span class="n">after</span><span class="o">.</span><span class="n">version</span><span class="p">,</span>
+        <span class="n">added_nodes</span><span class="o">=</span><span class="n">added_nodes</span><span class="p">,</span>
+        <span class="n">removed_nodes</span><span class="o">=</span><span class="n">removed_nodes</span><span class="p">,</span>
+        <span class="n">modified_nodes</span><span class="o">=</span><span class="n">modified_nodes</span><span class="p">,</span>
+        <span class="n">added_edges</span><span class="o">=</span><span class="n">added_edges</span><span class="p">,</span>
+        <span class="n">removed_edges</span><span class="o">=</span><span class="n">removed_edges</span><span class="p">,</span>
+        <span class="n">spliced_fault_triggers</span><span class="o">=</span><span class="n">spliced_triggers</span><span class="p">,</span>
+        <span class="n">nominal_path_preserved</span><span class="o">=</span><span class="n">nominal_preserved</span><span class="p">,</span>
+        <span class="n">summary</span><span class="o">=</span><span class="n">summary</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="build_baseline_v0_graph">
+<a class="viewcode-back" href="../../source/api/index.html#reflexgraph.graph_ir.build_baseline_v0_graph">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_baseline_v0_graph</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">PolicyGraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build the clean nominal ``v0`` 6-node linear policy DAG (no reflexes)."""</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"n0_pregrasp"</span><span class="p">:</span> <span class="n">SkillNode</span><span class="p">(</span>
+            <span class="n">node_id</span><span class="o">=</span><span class="s2">"n0_pregrasp"</span><span class="p">,</span>
+            <span class="n">skill</span><span class="o">=</span><span class="s2">"MoveToPregrasp"</span><span class="p">,</span>
+            <span class="n">connector</span><span class="o">=</span><span class="s2">"any"</span><span class="p">,</span>
+            <span class="n">role</span><span class="o">=</span><span class="s2">"nominal"</span><span class="p">,</span>
+            <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"speed_mm_s"</span><span class="p">:</span> <span class="mf">65.0</span><span class="p">,</span> <span class="s2">"hover_z_mm"</span><span class="p">:</span> <span class="mf">45.0</span><span class="p">},</span>
+        <span class="p">),</span>
+        <span class="s2">"n1_grasp"</span><span class="p">:</span> <span class="n">SkillNode</span><span class="p">(</span>
+            <span class="n">node_id</span><span class="o">=</span><span class="s2">"n1_grasp"</span><span class="p">,</span>
+            <span class="n">skill</span><span class="o">=</span><span class="s2">"CloseGripper"</span><span class="p">,</span>
+            <span class="n">connector</span><span class="o">=</span><span class="s2">"any"</span><span class="p">,</span>
+            <span class="n">role</span><span class="o">=</span><span class="s2">"nominal"</span><span class="p">,</span>
+            <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"grip_force_n"</span><span class="p">:</span> <span class="mf">6.0</span><span class="p">,</span> <span class="s2">"slip_threshold_mm"</span><span class="p">:</span> <span class="mf">1.2</span><span class="p">},</span>
+        <span class="p">),</span>
+        <span class="s2">"n2_lift"</span><span class="p">:</span> <span class="n">SkillNode</span><span class="p">(</span>
+            <span class="n">node_id</span><span class="o">=</span><span class="s2">"n2_lift"</span><span class="p">,</span>
+            <span class="n">skill</span><span class="o">=</span><span class="s2">"LiftClear"</span><span class="p">,</span>
+            <span class="n">connector</span><span class="o">=</span><span class="s2">"any"</span><span class="p">,</span>
+            <span class="n">role</span><span class="o">=</span><span class="s2">"nominal"</span><span class="p">,</span>
+            <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"z_clearance_mm"</span><span class="p">:</span> <span class="mf">18.0</span><span class="p">,</span> <span class="s2">"speed_mm_s"</span><span class="p">:</span> <span class="mf">45.0</span><span class="p">},</span>
+        <span class="p">),</span>
+        <span class="s2">"n3_approach"</span><span class="p">:</span> <span class="n">SkillNode</span><span class="p">(</span>
+            <span class="n">node_id</span><span class="o">=</span><span class="s2">"n3_approach"</span><span class="p">,</span>
+            <span class="n">skill</span><span class="o">=</span><span class="s2">"MoveAboveBay"</span><span class="p">,</span>
+            <span class="n">connector</span><span class="o">=</span><span class="s2">"any"</span><span class="p">,</span>
+            <span class="n">role</span><span class="o">=</span><span class="s2">"nominal"</span><span class="p">,</span>
+            <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"approach_z_mm"</span><span class="p">:</span> <span class="mf">16.0</span><span class="p">,</span> <span class="s2">"speed_mm_s"</span><span class="p">:</span> <span class="mf">55.0</span><span class="p">,</span> <span class="s2">"lateral_margin_mm"</span><span class="p">:</span> <span class="mf">6.0</span><span class="p">},</span>
+        <span class="p">),</span>
+        <span class="s2">"n4_insert"</span><span class="p">:</span> <span class="n">SkillNode</span><span class="p">(</span>
+            <span class="n">node_id</span><span class="o">=</span><span class="s2">"n4_insert"</span><span class="p">,</span>
+            <span class="n">skill</span><span class="o">=</span><span class="s2">"LinearInsert"</span><span class="p">,</span>
+            <span class="n">connector</span><span class="o">=</span><span class="s2">"any"</span><span class="p">,</span>
+            <span class="n">role</span><span class="o">=</span><span class="s2">"nominal"</span><span class="p">,</span>
+            <span class="n">params</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"descent_speed_mm_s"</span><span class="p">:</span> <span class="mf">28.0</span><span class="p">,</span>
+                <span class="s2">"max_force_n"</span><span class="p">:</span> <span class="mf">12.0</span><span class="p">,</span>
+                <span class="s2">"compliance_mode"</span><span class="p">:</span> <span class="s2">"rigid"</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">),</span>
+        <span class="s2">"n5_release_verify"</span><span class="p">:</span> <span class="n">SkillNode</span><span class="p">(</span>
+            <span class="n">node_id</span><span class="o">=</span><span class="s2">"n5_release_verify"</span><span class="p">,</span>
+            <span class="n">skill</span><span class="o">=</span><span class="s2">"ReleaseAndVerify"</span><span class="p">,</span>
+            <span class="n">connector</span><span class="o">=</span><span class="s2">"terminal"</span><span class="p">,</span>
+            <span class="n">role</span><span class="o">=</span><span class="s2">"terminal"</span><span class="p">,</span>
+            <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"seat_depth_tol_mm"</span><span class="p">:</span> <span class="mf">0.45</span><span class="p">,</span> <span class="s2">"retreat_z_mm"</span><span class="p">:</span> <span class="mf">42.0</span><span class="p">},</span>
+        <span class="p">),</span>
+    <span class="p">}</span>
+    <span class="c1"># Ensure connector uses valid literal</span>
+    <span class="n">nodes</span><span class="p">[</span><span class="s2">"n5_release_verify"</span><span class="p">]</span><span class="o">.</span><span class="n">connector</span> <span class="o">=</span> <span class="s2">"any"</span>
+
+    <span class="n">edges</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">ReflexEdge</span><span class="p">(</span><span class="s2">"e0_pregrasp_grasp"</span><span class="p">,</span> <span class="s2">"n0_pregrasp"</span><span class="p">,</span> <span class="s2">"n1_grasp"</span><span class="p">,</span> <span class="s2">"on_success"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"aligned"</span><span class="p">),</span>
+        <span class="n">ReflexEdge</span><span class="p">(</span><span class="s2">"e1_grasp_lift"</span><span class="p">,</span> <span class="s2">"n1_grasp"</span><span class="p">,</span> <span class="s2">"n2_lift"</span><span class="p">,</span> <span class="s2">"on_success"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"grasped"</span><span class="p">),</span>
+        <span class="n">ReflexEdge</span><span class="p">(</span><span class="s2">"e2_lift_approach"</span><span class="p">,</span> <span class="s2">"n2_lift"</span><span class="p">,</span> <span class="s2">"n3_approach"</span><span class="p">,</span> <span class="s2">"on_success"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"cleared"</span><span class="p">),</span>
+        <span class="n">ReflexEdge</span><span class="p">(</span><span class="s2">"e3_approach_insert"</span><span class="p">,</span> <span class="s2">"n3_approach"</span><span class="p">,</span> <span class="s2">"n4_insert"</span><span class="p">,</span> <span class="s2">"on_success"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"over bay"</span><span class="p">),</span>
+        <span class="n">ReflexEdge</span><span class="p">(</span><span class="s2">"e4_insert_verify"</span><span class="p">,</span> <span class="s2">"n4_insert"</span><span class="p">,</span> <span class="s2">"n5_release_verify"</span><span class="p">,</span> <span class="s2">"on_success"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"seated"</span><span class="p">),</span>
+    <span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">PolicyGraph</span><span class="p">(</span>
+        <span class="n">graph_id</span><span class="o">=</span><span class="s2">"datacenter_optics_3sfp_3sc"</span><span class="p">,</span>
+        <span class="n">version</span><span class="o">=</span><span class="s2">"v0"</span><span class="p">,</span>
+        <span class="n">parent_version</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">entry_node</span><span class="o">=</span><span class="s2">"n0_pregrasp"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Nominal rigid linear insertion DAG for 3xSFP + 3xSC datacenter optics taskboard."</span><span class="p">,</span>
+        <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span>
+        <span class="n">edges</span><span class="o">=</span><span class="n">edges</span><span class="p">,</span>
+        <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"author"</span><span class="p">:</span> <span class="s2">"ReflexGraph"</span><span class="p">,</span> <span class="s2">"target_hardware"</span><span class="p">:</span> <span class="s2">"Seeed reBot Arm + Orin AGX ZED X Nano"</span><span class="p">},</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Trushant Adeshara
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Trushant Adeshara.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 22, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

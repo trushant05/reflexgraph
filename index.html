@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Project Name &#8212; Project Name Documentation</title>
+    <title>ReflexGraph &#8212; ReflexGraph Documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=203abdac" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=d6049aeb" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -381,7 +381,7 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "neutral", "theme");
             await mermaid.initialize(
-                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
                 ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
                 }
             );
@@ -407,7 +407,7 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "neutral", "theme");
 mermaid.initialize(
-    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
     ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
     }
 );
@@ -417,6 +417,7 @@ window.runMermaid = runMermaid;</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/js/responsive-nav.js?v=421567d3"></script>
+    <script src="_static/js/mermaid-interactive.js?v=8202828b"></script>
     <link rel="icon" href="_static/logo.svg"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -424,7 +425,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.1.0" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -557,7 +558,7 @@ window.runMermaid = runMermaid;</script>
     <img src="_static/logo.svg" class="logo__image only-light pst-js-only" alt=""/>
   
   
-    <p class="title logo__title">Project Name</p>
+    <p class="title logo__title">ReflexGraph</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -571,7 +572,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/trushant05/reflexgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -582,7 +583,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
+          <a href="https://github.com/trushant05/reflexgraph/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
         </li>
 </ul></div>
         <div class="sidebar-primary-item">
@@ -598,7 +599,7 @@ window.runMermaid = runMermaid;</script>
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1 current active">
                 <a class="reference internal" href="#">
-                    Project Name
+                    ReflexGraph
                 </a>
             </li>
         </ul>
@@ -606,6 +607,7 @@ window.runMermaid = runMermaid;</script>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="source/overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="source/overview/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="source/overview/implementation.html">Implementation Blueprint &amp; Trilogy Context</a></li>
 <li class="toctree-l1"><a class="reference internal" href="source/overview/changelog.html">Changelog</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
@@ -688,7 +690,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug" target="_blank"
+      <li><a href="https://github.com/trushant05/reflexgraph" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -705,7 +707,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug/edit/main/docs/index.md" target="_blank"
+      <li><a href="https://github.com/trushant05/reflexgraph/edit/main/docs/index.md" target="_blank"
    class="btn btn-sm btn-source-edit-button dropdown-item"
    title="Suggest edit"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -722,7 +724,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug/issues/new?title=Issue%20on%20page%20%2Findex.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/trushant05/reflexgraph/issues/new?title=Issue%20on%20page%20%2Findex.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -835,7 +837,7 @@ window.runMermaid = runMermaid;</script>
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Project Name</h1>
+    <h1>ReflexGraph</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -846,8 +848,8 @@ window.runMermaid = runMermaid;</script>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-capabilities">Key Capabilities</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#second-quickstart">60-Second Quickstart</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#system-overview">System Overview</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#second-zero-hardware-quickstart">60-Second Zero-Hardware Quickstart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#end-to-end-online-repair-loop">End-to-End Online Repair Loop</a><ul class="pst-show_toc_level nav section-nav flex-column">
 </ul>
 </li>
 </ul>
@@ -861,21 +863,23 @@ window.runMermaid = runMermaid;</script>
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="project-name">
-<h1>Project Name<a class="headerlink" href="#project-name" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="reflexgraph">
+<h1>ReflexGraph<a class="headerlink" href="#reflexgraph" title="Link to this heading">#</a></h1>
 <div class="portfolio-hero">
   <div class="hero-eyebrow">
     <span class="hero-dot"></span>
-    Standalone Project · v0.1.0 · Apache 2.0
+    Dell Pro Max T2 · NVIDIA RTX PRO 6000 (96 GB) · PPLX 27B Local · v0.1.0
   </div>
-  <div class="hero-title">Project Name</div>
+  <div class="hero-title">ReflexGraph</div>
   <p class="hero-subtitle">
-    Short one-sentence description of what this standalone project builds and solves.
+    Online Real&rarr;Sim&rarr;Real failure residual calibration and surgical reflex splicing for
+    3&times;SFP + 3&times;SC datacenter optics insertion: 100% local, zero cloud credits,
+    zero nominal regression.
   </p>
   <div class="hero-actions">
-    <a class="btn-modern-primary" href="source/getting_started/quickstart.html">Quickstart &rarr;</a>
-    <a class="btn-modern-ghost" href="source/overview/architecture.html">Architecture</a>
-    <a class="btn-modern-ghost" href="source/api/index.html">API Reference</a>
+    <a class="btn-modern-primary" href="source/getting_started/quickstart.html">60-Second Quickstart &rarr;</a>
+    <a class="btn-modern-ghost" href="source/overview/architecture.html">Architecture &amp; DAG Diff</a>
+    <a class="btn-modern-ghost" href="source/api/index.html">Python API</a>
   </div>
 </div><section id="key-capabilities">
 <h2>Key Capabilities<a class="headerlink" href="#key-capabilities" title="Link to this heading">#</a></h2>
@@ -885,11 +889,11 @@ window.runMermaid = runMermaid;</script>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm project-card docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Core Capability 01</div>
-<p class="sd-card-text">Replace with the primary technical capability, algorithm, or workflow that makes <strong>Project Name</strong> unique.</p>
+Online Real→Sim Residual Calibration</div>
+<p class="sd-card-text">Ingests ZED X Nano 3D pose slip, early Z-contact depth, and reBot Arm joint torque residuals to infer the minimal physical perturbation (<code class="docutils literal notranslate"><span class="pre">friction_mu</span></code>, <code class="docutils literal notranslate"><span class="pre">pose_offset_mm</span></code>, <code class="docutils literal notranslate"><span class="pre">yaw_err_deg</span></code>, <code class="docutils literal notranslate"><span class="pre">key_rot_deg</span></code>, <code class="docutils literal notranslate"><span class="pre">occupied_neighbor_bboxes</span></code>) reproducing physical failure in simulation with <strong>95.5%–99.9%</strong> telemetry match.</p>
 </div>
 <div class="sd-card-footer docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Core</span> <span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">Local-First</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">MAP Inverse Solver</span> <span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">–engine mujoco|bart</span></p>
 </div>
 </div>
 </div>
@@ -897,11 +901,11 @@ Core Capability 01</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm project-card docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Zero-Hardware Verification</div>
-<p class="sd-card-text">Ships with a deterministic <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">sim</span></code> backend so reviewers and CI can verify the full pipeline without physical hardware.</p>
+Surgical Reflex Splicing + Zero-Regression Gate</div>
+<p class="sd-card-text">Instead of rewriting a brittle monolithic script, <strong>ReflexGraph</strong> grafts typed recovery branches (<code class="docutils literal notranslate"><span class="pre">ForceRampRegrasp</span></code>, <code class="docutils literal notranslate"><span class="pre">CompliantLeadInWiggle</span></code>, <code class="docutils literal notranslate"><span class="pre">KeyAlignRotateAndSeat</span></code>, <code class="docutils literal notranslate"><span class="pre">VerticalClearanceDropIn</span></code>) onto ONLY the failing node, driving perturbed gauntlet pass rate from <strong>16.7% → 94.4%</strong> with <strong>0.0% Bay 1 nominal regression</strong>.</p>
 </div>
 <div class="sd-card-footer docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Reproducible</span> <span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">–mode sim</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Typed DAG IR</span> <span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">0.0% Regression</span></p>
 </div>
 </div>
 </div>
@@ -909,66 +913,65 @@ Zero-Hardware Verification</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm project-card docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Guarded Hardware Execution</div>
-<p class="sd-card-text">Clean driver boundary (<code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">hardware</span></code>) with explicit <code class="docutils literal notranslate"><span class="pre">--confirm</span></code> safety gating and compact JSON CLI output.</p>
+100% Local Dell RTX PRO 6000 Stack</div>
+<p class="sd-card-text">Co-residents <strong>Perplexity Portable Computer (<code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code>)</strong>, physics simulation, ZED perception, <code class="docutils literal notranslate"><span class="pre">&lt;450</span></code>-token JSON CLI, guarded Seeed Studio reBot Arm ROS2 YAML deployment (<code class="docutils literal notranslate"><span class="pre">--confirm</span></code>), and an offline Obsidian DAG Diff dashboard (<code class="docutils literal notranslate"><span class="pre">:8081</span></code>) inside <strong>96 GB VRAM</strong> with <strong>0 cloud credits</strong>.</p>
 </div>
 <div class="sd-card-footer docutils">
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Hardware Ready</span> <span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Safety Gate</span></p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">0 Cloud Credits</span> <span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Safety Gate</span></p>
 </div>
 </div>
 </div>
 </div>
 </div>
 </section>
-<section id="second-quickstart">
-<span id="60-second-quickstart"></span><h2>60-Second Quickstart<a class="headerlink" href="#second-quickstart" title="Link to this heading">#</a></h2>
-<p>Select your operating system once—every command block across the documentation updates automatically.</p>
+<section id="second-zero-hardware-quickstart">
+<span id="60-second-zero-hardware-quickstart"></span><h2>60-Second Zero-Hardware Quickstart<a class="headerlink" href="#second-zero-hardware-quickstart" title="Link to this heading">#</a></h2>
+<p>Select your operating system once, and every command block across the documentation updates automatically.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="platform" data-sync-id="linux" for="sd-tab-item-0">
 Linux</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/trushant05/project-slug.git
-<span class="nb">cd</span><span class="w"> </span>project-slug
-bash<span class="w"> </span>scripts/install.sh
-bash<span class="w"> </span>scripts/smoke_test.sh
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/trushant05/reflexgraph.git
+<span class="nb">cd</span><span class="w"> </span>reflexgraph
+pixi<span class="w"> </span>run<span class="w"> </span>smoke-test<span class="w">            </span><span class="c1"># or: bash scripts/smoke_test.sh</span>
+pixi<span class="w"> </span>run<span class="w"> </span>serve<span class="w">                 </span><span class="c1"># Obsidian DAG Diff UI at http://localhost:8081</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="platform" data-sync-id="macos" for="sd-tab-item-1">
 macOS</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="highlight-zsh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/trushant05/project-slug.git
-<span class="nb">cd</span><span class="w"> </span>project-slug
-bash<span class="w"> </span>scripts/install.sh
-bash<span class="w"> </span>scripts/smoke_test.sh
+<div class="highlight-zsh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/trushant05/reflexgraph.git
+<span class="nb">cd</span><span class="w"> </span>reflexgraph
+pixi<span class="w"> </span>run<span class="w"> </span>smoke-test<span class="w">            </span><span class="c1"># or: bash scripts/smoke_test.sh</span>
+pixi<span class="w"> </span>run<span class="w"> </span>serve<span class="w">                 </span><span class="c1"># Obsidian DAG Diff UI at http://localhost:8081</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="platform" data-sync-id="windows" for="sd-tab-item-2">
 Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">trushant05</span><span class="p">/</span><span class="n">project-slug</span><span class="p">.</span><span class="n">git</span>
-<span class="nb">cd </span><span class="n">project-slug</span>
-<span class="n">python</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
-<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
-<span class="n">pip</span> <span class="n">install</span> <span class="n">-e</span> <span class="p">.</span>
-<span class="n">project-cli</span> <span class="n">status</span> <span class="p">-</span><span class="n">-mode</span> <span class="n">sim</span>
-<span class="n">project-cli</span> <span class="n">run</span> <span class="p">-</span><span class="n">-mode</span> <span class="n">sim</span>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">trushant05</span><span class="p">/</span><span class="n">reflexgraph</span><span class="p">.</span><span class="n">git</span>
+<span class="nb">cd </span><span class="n">reflexgraph</span>
+<span class="n">pixi</span> <span class="n">run</span> <span class="n">gauntlet</span>
+<span class="n">pixi</span> <span class="n">run</span> <span class="n">serve</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
-<section id="system-overview">
-<h2>System Overview<a class="headerlink" href="#system-overview" title="Link to this heading">#</a></h2>
+<section id="end-to-end-online-repair-loop">
+<h2>End-to-End Online Repair Loop<a class="headerlink" href="#end-to-end-online-repair-loop" title="Link to this heading">#</a></h2>
 <pre  class="mermaid">
-        flowchart LR
-    IN[User / Agent Prompt] --&gt; CLI[project-cli&lt;br/&gt;Compact JSON CLI]
-    CLI --&gt; CORE[project_pkg.core&lt;br/&gt;Workflow + Safety Gate]
-    CORE --&gt; SIM[drivers.sim&lt;br/&gt;Zero-Hardware Mode]
-    CORE --&gt; HW[drivers.hardware&lt;br/&gt;Physical Hardware Mode]
-    SIM --&gt; OUT[Structured JSON &amp; Reports]
-    HW --&gt; OUT
+        flowchart TD
+    PPLX[Perplexity Portable Computer&lt;br/&gt;PPLX 27B Local · SKILL.md] --&gt;|&quot;compact JSON &lt;450 tok&quot;| CLI[reflexgraph CLI]
+    ZED[Orin AGX + ZED X Nano&lt;br/&gt;3xSFP + 3xSC Failure Trace] --&gt; CAL[Residual Calibrator&lt;br/&gt;reflexgraph.residuals]
+    CLI --&gt; CAL
+    CAL --&gt;|&quot;minimal perturbation θ̂&quot;| SIM[Pluggable Physics Engine&lt;br/&gt;mujoco / BART bridge]
+    SIM --&gt; SPLICE[Surgical Reflex Splicer&lt;br/&gt;reflexgraph.splicer]
+    SPLICE --&gt;|&quot;structural DAG diff&quot;| GATE[Zero-Regression Gate&lt;br/&gt;16.7% → 94.4% · 0% Reg]
+    GATE --&gt;|&quot;--mode sim&quot;| UI[Obsidian Web UI :8081&lt;br/&gt;DAG Diff + Bay Heatmap]
+    GATE --&gt;|&quot;--mode hardware --confirm&quot;| ARM[Seeed reBot Arm&lt;br/&gt;rebotArm_ctrl ROS2 YAML]
     </pre><div class="toctree-wrapper compound">
 </div>
 <div class="toctree-wrapper compound">
@@ -1019,8 +1022,8 @@ Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-capabilities">Key Capabilities</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#second-quickstart">60-Second Quickstart</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#system-overview">System Overview</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#second-zero-hardware-quickstart">60-Second Zero-Hardware Quickstart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#end-to-end-online-repair-loop">End-to-End Online Repair Loop</a><ul class="pst-show_toc_level nav section-nav flex-column">
 </ul>
 </li>
 </ul>
@@ -1056,7 +1059,7 @@ By Trushant Adeshara
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>

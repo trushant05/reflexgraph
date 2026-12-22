@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; Project Name Documentation</title>
+    <title>Index &#8212; ReflexGraph Documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=203abdac" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=d6049aeb" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -380,7 +380,7 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "neutral", "theme");
             await mermaid.initialize(
-                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
                 ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
                 }
             );
@@ -406,7 +406,7 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "neutral", "theme");
 mermaid.initialize(
-    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
     ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
     }
 );
@@ -416,13 +416,14 @@ window.runMermaid = runMermaid;</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/js/responsive-nav.js?v=421567d3"></script>
+    <script src="_static/js/mermaid-interactive.js?v=8202828b"></script>
     <link rel="icon" href="_static/logo.svg"/>
     <link rel="index" title="Index" href="#" />
     <link rel="search" title="Search" href="search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.1.0" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="_static/searchtools.js"></script>
@@ -551,7 +552,7 @@ window.runMermaid = runMermaid;</script>
     <img src="_static/logo.svg" class="logo__image only-light pst-js-only" alt=""/>
   
   
-    <p class="title logo__title">Project Name</p>
+    <p class="title logo__title">ReflexGraph</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -565,7 +566,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/trushant05/reflexgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -576,7 +577,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
+          <a href="https://github.com/trushant05/reflexgraph/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
         </li>
 </ul></div>
         <div class="sidebar-primary-item">
@@ -592,7 +593,7 @@ window.runMermaid = runMermaid;</script>
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="index.html">
-                    Project Name
+                    ReflexGraph
                 </a>
             </li>
         </ul>
@@ -600,6 +601,7 @@ window.runMermaid = runMermaid;</script>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="source/overview/index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="source/overview/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="source/overview/implementation.html">Implementation Blueprint &amp; Trilogy Context</a></li>
 <li class="toctree-l1"><a class="reference internal" href="source/overview/changelog.html">Changelog</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
@@ -682,7 +684,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug" target="_blank"
+      <li><a href="https://github.com/trushant05/reflexgraph" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -699,7 +701,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug/issues/new?title=Issue%20on%20page%20%2Fgenindex.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/trushant05/reflexgraph/issues/new?title=Issue%20on%20page%20%2Fgenindex.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -781,29 +783,144 @@ window.runMermaid = runMermaid;</script>
 
 <div class="genindex-jumpbox">
  <a href="#_"><strong>_</strong></a>
+ | <a href="#A"><strong>A</strong></a>
  | <a href="#B"><strong>B</strong></a>
  | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
  | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
  | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#K"><strong>K</strong></a>
+ | <a href="#L"><strong>L</strong></a>
  | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
  | <a href="#P"><strong>P</strong></a>
  | <a href="#R"><strong>R</strong></a>
  | <a href="#S"><strong>S</strong></a>
  | <a href="#T"><strong>T</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ | <a href="#Y"><strong>Y</strong></a>
+ | <a href="#Z"><strong>Z</strong></a>
  
 </div>
 <h2 id="_">_</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.__init__">__init__() (project_pkg.core.RunResult method)</a>
+      <li><a href="source/api/index.html#reflexgraph.core.RunResult.__init__">__init__() (reflexgraph.core.RunResult method)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.__init__">(reflexgraph.graph_ir.GraphDiff method)</a>
 </li>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphValidationReport.__init__">(reflexgraph.graph_ir.GraphValidationReport method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.__init__">(reflexgraph.graph_ir.PolicyGraph method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.ReflexEdge.__init__">(reflexgraph.graph_ir.ReflexEdge method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.SkillNode.__init__">(reflexgraph.graph_ir.SkillNode method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.__init__">(reflexgraph.regression.EvaluationReport method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.regression.GauntletCase.__init__">(reflexgraph.regression.GauntletCase method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.__init__">(reflexgraph.regression.RegressionGateResult method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.__init__">(reflexgraph.residuals.CalibrationResult method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.__init__">(reflexgraph.residuals.ObservedFailureTrace method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.PerturbationSpec.__init__">(reflexgraph.sim_engine.PerturbationSpec method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.PhysicsEngine.__init__">(reflexgraph.sim_engine.PhysicsEngine method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.__init__">(reflexgraph.sim_engine.TrialTelemetry method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe.__init__">(reflexgraph.splicer.ReflexRecipe method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.splicer.SpliceResult.__init__">(reflexgraph.splicer.SpliceResult method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.__init__">(reflexgraph.taskboard.BaySpec method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.__init__">(reflexgraph.taskboard.ConnectorSpec method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.NeighborBBox.__init__">(reflexgraph.taskboard.NeighborBBox method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.TaskboardModel.__init__">(reflexgraph.taskboard.TaskboardModel method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.added_edges">added_edges (reflexgraph.graph_ir.GraphDiff attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.SpliceResult.added_node_ids">added_node_ids (reflexgraph.splicer.SpliceResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.added_nodes">added_nodes (reflexgraph.graph_ir.GraphDiff attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.after_version">after_version (reflexgraph.graph_ir.GraphDiff attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.after_version">(reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.splicer.SpliceResult.after_version">(reflexgraph.splicer.SpliceResult attribute)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.cli.build_parser">build_parser() (in module project_pkg.cli)</a>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.bay_group">bay_group (reflexgraph.taskboard.BaySpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.GauntletCase.bay_id">bay_id (reflexgraph.regression.GauntletCase attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.bay_id">(reflexgraph.residuals.CalibrationResult attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.bay_id">(reflexgraph.residuals.ObservedFailureTrace attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.bay_id">(reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.bay_id">(reflexgraph.taskboard.BaySpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.TaskboardModel.bay_ids_by_group">bay_ids_by_group() (reflexgraph.taskboard.TaskboardModel method)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.TaskboardModel.bays">bays (reflexgraph.taskboard.TaskboardModel attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec">BaySpec (class in reflexgraph.taskboard)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.before_version">before_version (reflexgraph.graph_ir.GraphDiff attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.before_version">(reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.splicer.SpliceResult.before_version">(reflexgraph.splicer.SpliceResult attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.build_baseline_v0_graph">build_baseline_v0_graph() (in module reflexgraph.graph_ir)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.build_default_taskboard">build_default_taskboard() (in module reflexgraph.taskboard)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.build_gauntlet_suite">build_gauntlet_suite() (in module reflexgraph.regression)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.cli.build_parser">build_parser() (in module reflexgraph.cli)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.by_bay">by_bay (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.by_suite">by_suite (reflexgraph.regression.EvaluationReport attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -811,7 +928,91 @@ window.runMermaid = runMermaid;</script>
 <h2 id="C">C</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.command">command (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#reflexgraph.residuals.calibrate_residual">calibrate_residual() (in module reflexgraph.residuals)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult">CalibrationResult (class in reflexgraph.residuals)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.drivers.hardware.capture_zed_scene">capture_zed_scene() (in module reflexgraph.drivers.hardware)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.TaskboardModel.captured_failure_traces">captured_failure_traces (reflexgraph.taskboard.TaskboardModel attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.GauntletCase.case_id">case_id (reflexgraph.regression.GauntletCase attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.NeighborBBox.center_offset_mm">center_offset_mm (reflexgraph.taskboard.NeighborBBox attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.chamfer_bevel_mm">chamfer_bevel_mm (reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.check_graph">check_graph() (in module reflexgraph.core)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.drivers.hardware.check_hardware_envelope">check_hardware_envelope() (in module reflexgraph.drivers.hardware)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.clearance_mm">clearance_mm (reflexgraph.taskboard.BaySpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.clone">clone() (reflexgraph.graph_ir.PolicyGraph method)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.RunResult.command">command (reflexgraph.core.RunResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.drivers.hardware.compile_rebot_yaml">compile_rebot_yaml() (in module reflexgraph.drivers.hardware)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.ReflexEdge.condition">condition (reflexgraph.graph_ir.ReflexEdge attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.SkillNode.connector">connector (reflexgraph.graph_ir.SkillNode attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.connector">(reflexgraph.residuals.CalibrationResult attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.connector">(reflexgraph.residuals.ObservedFailureTrace attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.connector">(reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe.connector">(reflexgraph.splicer.ReflexRecipe attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.connector">(reflexgraph.taskboard.BaySpec attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.connector">(reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec">ConnectorSpec (class in reflexgraph.taskboard)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.contact_z_depth_mm">contact_z_depth_mm (reflexgraph.residuals.ObservedFailureTrace attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.contact_z_depth_mm">(reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.webapp.create_server">create_server() (in module reflexgraph.webapp)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.cycle_time_s">cycle_time_s (reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.dag_valid">dag_valid (reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.default_scene_asset_path">default_scene_asset_path() (in module reflexgraph.taskboard)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.deploy_policy">deploy_policy() (in module reflexgraph.core)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.drivers.hardware.deploy_policy">(in module reflexgraph.drivers.hardware)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.drivers.sim.deploy_replay">deploy_replay() (in module reflexgraph.drivers.sim)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.description">description (reflexgraph.graph_ir.PolicyGraph attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.SpliceResult.diff">diff (reflexgraph.splicer.SpliceResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.diff_graphs">diff_graphs() (in module reflexgraph.graph_ir)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.TaskboardModel.dimensions_mm">dimensions_mm (reflexgraph.taskboard.TaskboardModel attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -819,15 +1020,77 @@ window.runMermaid = runMermaid;</script>
 <h2 id="E">E</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.drivers.hardware.execute">execute() (in module project_pkg.drivers.hardware)</a>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphValidationReport.edge_count">edge_count (reflexgraph.graph_ir.GraphValidationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.ReflexEdge.edge_id">edge_id (reflexgraph.graph_ir.ReflexEdge attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.edges">edges (reflexgraph.graph_ir.PolicyGraph attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.engine">engine (reflexgraph.regression.EvaluationReport attribute)</a>
 
       <ul>
-        <li><a href="source/api/index.html#project_pkg.drivers.sim.execute">(in module project_pkg.drivers.sim)</a>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.engine">(reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.entry_node">entry_node (reflexgraph.graph_ir.PolicyGraph attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphValidationReport.errors">errors (reflexgraph.graph_ir.GraphValidationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.eval_sim">eval_sim() (in module reflexgraph.core)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.evaluate_policy">evaluate_policy() (in module reflexgraph.regression)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport">EvaluationReport (class in reflexgraph.regression)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.drivers.hardware.execute">execute() (in module reflexgraph.drivers.hardware)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.drivers.sim.execute">(in module reflexgraph.drivers.sim)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.core.execute_workflow">execute_workflow() (in module reflexgraph.core)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.failed_node_id">failed_node_id (reflexgraph.residuals.ObservedFailureTrace attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.failed_node_id">(reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.fault_counts">fault_counts (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.fault_type">fault_type (reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe.fault_type">(reflexgraph.splicer.ReflexRecipe attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.PerturbationSpec.friction_mu">friction_mu (reflexgraph.sim_engine.PerturbationSpec attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.friction_mu">(reflexgraph.taskboard.BaySpec attribute)</a>
 </li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.execute_workflow">execute_workflow() (in module project_pkg.core)</a>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.from_dict">from_dict() (reflexgraph.graph_ir.PolicyGraph class method)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.ReflexEdge.from_dict">(reflexgraph.graph_ir.ReflexEdge class method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.SkillNode.from_dict">(reflexgraph.graph_ir.SkillNode class method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.from_dict">(reflexgraph.residuals.ObservedFailureTrace class method)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.from_json">from_json() (reflexgraph.graph_ir.PolicyGraph class method)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -835,7 +1098,115 @@ window.runMermaid = runMermaid;</script>
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.get_status">get_status() (in module project_pkg.core)</a>
+      <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.gate_passed">gate_passed (reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.GauntletCase">GauntletCase (class in reflexgraph.regression)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.TaskboardModel.get_bay">get_bay() (reflexgraph.taskboard.TaskboardModel method)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.get_status">get_status() (in module reflexgraph.core)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.SpliceResult.graph">graph (reflexgraph.splicer.SpliceResult attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.graph_id">graph_id (reflexgraph.graph_ir.PolicyGraph attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphValidationReport.graph_version">graph_version (reflexgraph.graph_ir.GraphValidationReport attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.graph_version">(reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff">GraphDiff (class in reflexgraph.graph_ir)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphValidationReport">GraphValidationReport (class in reflexgraph.graph_ir)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.has_reflex_skill">has_reflex_skill() (reflexgraph.graph_ir.PolicyGraph method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.height_mm">height_mm (reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.inferred_perturbation">inferred_perturbation (reflexgraph.residuals.CalibrationResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.PhysicsEngine.info">info() (reflexgraph.sim_engine.PhysicsEngine method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.core.init_scene">init_scene() (in module reflexgraph.core)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.insert_depth_mm">insert_depth_mm (reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.ReflexEdge.is_reflex">is_reflex (reflexgraph.graph_ir.ReflexEdge attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="K">K</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.PerturbationSpec.key_rot_deg">key_rot_deg (reflexgraph.sim_engine.PerturbationSpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.key_tol_nominal_deg">key_tol_nominal_deg (reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.key_tol_tight_deg">key_tol_tight_deg (reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.key_tolerance_deg">key_tolerance_deg (reflexgraph.taskboard.BaySpec property)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.keyed">keyed (reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.ReflexEdge.label">label (reflexgraph.graph_ir.ReflexEdge attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.PerturbationSpec.label">(reflexgraph.sim_engine.PerturbationSpec attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.NeighborBBox.label">(reflexgraph.taskboard.NeighborBBox attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.latch_depth_mm">latch_depth_mm (reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.lateral_contact_force_n">lateral_contact_force_n (reflexgraph.residuals.ObservedFailureTrace attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.lateral_contact_force_n">(reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.core.list_skills">list_skills() (in module reflexgraph.core)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.load">load() (reflexgraph.graph_ir.PolicyGraph class method)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.load">(reflexgraph.residuals.CalibrationResult class method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.load">(reflexgraph.residuals.ObservedFailureTrace class method)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.webapp.load_or_generate_state">load_or_generate_state() (in module reflexgraph.webapp)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.drivers.sim.load_scene">load_scene() (in module reflexgraph.drivers.sim)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -843,76 +1214,331 @@ window.runMermaid = runMermaid;</script>
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.cli.main">main() (in module project_pkg.cli)</a>
+      <li><a href="source/api/index.html#reflexgraph.cli.main">main() (in module reflexgraph.cli)</a>
 </li>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.metrics">metrics (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.mean_cycle_time_s">mean_cycle_time_s (reflexgraph.regression.EvaluationReport attribute)</a>
 </li>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.mode">mode (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.metadata">metadata (reflexgraph.graph_ir.PolicyGraph attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.SkillNode.metadata">(reflexgraph.graph_ir.SkillNode attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.core.RunResult.metrics">metrics (reflexgraph.core.RunResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.RunResult.mode">mode (reflexgraph.core.RunResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.modified_nodes">modified_nodes (reflexgraph.graph_ir.GraphDiff attribute)</a>
 </li>
       <li>
     module
 
       <ul>
-        <li><a href="source/api/index.html#module-project_pkg.cli">project_pkg.cli</a>
+        <li><a href="source/api/index.html#module-reflexgraph.cli">reflexgraph.cli</a>
 </li>
-        <li><a href="source/api/index.html#module-project_pkg.core">project_pkg.core</a>
+        <li><a href="source/api/index.html#module-reflexgraph.core">reflexgraph.core</a>
 </li>
-        <li><a href="source/api/index.html#module-project_pkg.drivers.hardware">project_pkg.drivers.hardware</a>
+        <li><a href="source/api/index.html#module-reflexgraph.drivers.hardware">reflexgraph.drivers.hardware</a>
 </li>
-        <li><a href="source/api/index.html#module-project_pkg.drivers.sim">project_pkg.drivers.sim</a>
+        <li><a href="source/api/index.html#module-reflexgraph.drivers.sim">reflexgraph.drivers.sim</a>
+</li>
+        <li><a href="source/api/index.html#module-reflexgraph.graph_ir">reflexgraph.graph_ir</a>
+</li>
+        <li><a href="source/api/index.html#module-reflexgraph.regression">reflexgraph.regression</a>
+</li>
+        <li><a href="source/api/index.html#module-reflexgraph.residuals">reflexgraph.residuals</a>
+</li>
+        <li><a href="source/api/index.html#module-reflexgraph.sim_engine">reflexgraph.sim_engine</a>
+</li>
+        <li><a href="source/api/index.html#module-reflexgraph.splicer">reflexgraph.splicer</a>
+</li>
+        <li><a href="source/api/index.html#module-reflexgraph.taskboard">reflexgraph.taskboard</a>
+</li>
+        <li><a href="source/api/index.html#module-reflexgraph.webapp">reflexgraph.webapp</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.module_mass_kg">module_mass_kg (reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.TaskboardModel.name">name (reflexgraph.taskboard.TaskboardModel attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.neighbor_boot_height_mm">neighbor_boot_height_mm (reflexgraph.taskboard.BaySpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.neighbor_pitch_mm">neighbor_pitch_mm (reflexgraph.taskboard.BaySpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.NeighborBBox">NeighborBBox (class in reflexgraph.taskboard)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphValidationReport.node_count">node_count (reflexgraph.graph_ir.GraphValidationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.SkillNode.node_id">node_id (reflexgraph.graph_ir.SkillNode attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe.node_id">(reflexgraph.splicer.ReflexRecipe attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.nodes">nodes (reflexgraph.graph_ir.PolicyGraph attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.nominal_after_pct">nominal_after_pct (reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.nominal_before_pct">nominal_before_pct (reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.nominal_insert_force_n">nominal_insert_force_n (reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.nominal_pass_rate_pct">nominal_pass_rate_pct (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.nominal_passed">nominal_passed (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.nominal_path_preserved">nominal_path_preserved (reflexgraph.graph_ir.GraphDiff attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.nominal_path_preserved">(reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.nominal_regression_pct">nominal_regression_pct (reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.nominal_total">nominal_total (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.notes">notes (reflexgraph.residuals.ObservedFailureTrace attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace">ObservedFailureTrace (class in reflexgraph.residuals)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.PerturbationSpec.occupied_neighbor_bboxes">occupied_neighbor_bboxes (reflexgraph.sim_engine.PerturbationSpec attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.occupied_neighbor_bboxes">(reflexgraph.taskboard.BaySpec attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.occupied_neighbors">occupied_neighbors (reflexgraph.residuals.ObservedFailureTrace attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.PerturbationSpec.occupied_neighbors">(reflexgraph.sim_engine.PerturbationSpec attribute)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.occupied_neighbors">(reflexgraph.taskboard.BaySpec attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.optimization_evals">optimization_evals (reflexgraph.residuals.CalibrationResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.outgoing_edges">outgoing_edges() (reflexgraph.graph_ir.PolicyGraph method)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.drivers.hardware.probe">probe() (in module project_pkg.drivers.hardware)</a>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.SkillNode.params">params (reflexgraph.graph_ir.SkillNode attribute)</a>
 
       <ul>
-        <li><a href="source/api/index.html#project_pkg.drivers.sim.probe">(in module project_pkg.drivers.sim)</a>
+        <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe.params">(reflexgraph.splicer.ReflexRecipe attribute)</a>
 </li>
       </ul></li>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.project">project (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.parent_version">parent_version (reflexgraph.graph_ir.PolicyGraph attribute)</a>
 </li>
-      <li>
-    project_pkg.cli
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.pass_rate_pct">pass_rate_pct (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.passed_trials">passed_trials (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.peak_axial_force_n">peak_axial_force_n (reflexgraph.residuals.ObservedFailureTrace attribute)</a>
 
       <ul>
-        <li><a href="source/api/index.html#module-project_pkg.cli">module</a>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.peak_axial_force_n">(reflexgraph.sim_engine.TrialTelemetry attribute)</a>
 </li>
       </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.peak_joint_torque_nm">peak_joint_torque_nm (reflexgraph.residuals.ObservedFailureTrace attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.peak_joint_torque_nm">(reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.regression.GauntletCase.perturbation">perturbation (reflexgraph.regression.GauntletCase attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.perturbation_label">perturbation_label (reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.PerturbationSpec">PerturbationSpec (class in reflexgraph.sim_engine)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.perturbed_after_pct">perturbed_after_pct (reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.perturbed_before_pct">perturbed_before_pct (reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li>
-    project_pkg.core
+      <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.perturbed_gain_pct">perturbed_gain_pct (reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.perturbed_pass_rate_pct">perturbed_pass_rate_pct (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.perturbed_passed">perturbed_passed (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.perturbed_total">perturbed_total (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.PhysicsEngine">PhysicsEngine (class in reflexgraph.sim_engine)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph">PolicyGraph (class in reflexgraph.graph_ir)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.pose_mm">pose_mm (reflexgraph.taskboard.BaySpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.PerturbationSpec.pose_offset_mm">pose_offset_mm (reflexgraph.sim_engine.PerturbationSpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.primary_fault">primary_fault (reflexgraph.residuals.CalibrationResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.ReflexEdge.priority">priority (reflexgraph.graph_ir.ReflexEdge attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.drivers.hardware.probe">probe() (in module reflexgraph.drivers.hardware)</a>
 
       <ul>
-        <li><a href="source/api/index.html#module-project_pkg.core">module</a>
+        <li><a href="source/api/index.html#reflexgraph.drivers.sim.probe">(in module reflexgraph.drivers.sim)</a>
 </li>
       </ul></li>
-      <li>
-    project_pkg.drivers.hardware
-
-      <ul>
-        <li><a href="source/api/index.html#module-project_pkg.drivers.hardware">module</a>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.probe_gpu_vram">probe_gpu_vram() (in module reflexgraph.sim_engine)</a>
 </li>
-      </ul></li>
-      <li>
-    project_pkg.drivers.sim
-
-      <ul>
-        <li><a href="source/api/index.html#module-project_pkg.drivers.sim">module</a>
+      <li><a href="source/api/index.html#reflexgraph.core.RunResult.project">project (reflexgraph.core.RunResult attribute)</a>
 </li>
-      </ul></li>
   </ul></td>
 </tr></table>
 
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult">RunResult (class in project_pkg.core)</a>
+      <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe.rationale">rationale (reflexgraph.splicer.ReflexRecipe attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.reason">reason (reflexgraph.regression.RegressionGateResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.recommended_faults">recommended_faults (reflexgraph.residuals.CalibrationResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphValidationReport.reflex_count">reflex_count (reflexgraph.graph_ir.GraphValidationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.reflex_nodes">reflex_nodes() (reflexgraph.graph_ir.PolicyGraph method)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.ReflexEdge">ReflexEdge (class in reflexgraph.graph_ir)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.reflexes_triggered">reflexes_triggered (reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+      <li>
+    reflexgraph.cli
+
+      <ul>
+        <li><a href="source/api/index.html#module-reflexgraph.cli">module</a>
+</li>
+      </ul></li>
+      <li>
+    reflexgraph.core
+
+      <ul>
+        <li><a href="source/api/index.html#module-reflexgraph.core">module</a>
+</li>
+      </ul></li>
+      <li>
+    reflexgraph.drivers.hardware
+
+      <ul>
+        <li><a href="source/api/index.html#module-reflexgraph.drivers.hardware">module</a>
+</li>
+      </ul></li>
+      <li>
+    reflexgraph.drivers.sim
+
+      <ul>
+        <li><a href="source/api/index.html#module-reflexgraph.drivers.sim">module</a>
+</li>
+      </ul></li>
+      <li>
+    reflexgraph.graph_ir
+
+      <ul>
+        <li><a href="source/api/index.html#module-reflexgraph.graph_ir">module</a>
+</li>
+      </ul></li>
+      <li>
+    reflexgraph.regression
+
+      <ul>
+        <li><a href="source/api/index.html#module-reflexgraph.regression">module</a>
+</li>
+      </ul></li>
+      <li>
+    reflexgraph.residuals
+
+      <ul>
+        <li><a href="source/api/index.html#module-reflexgraph.residuals">module</a>
+</li>
+      </ul></li>
+      <li>
+    reflexgraph.sim_engine
+
+      <ul>
+        <li><a href="source/api/index.html#module-reflexgraph.sim_engine">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    reflexgraph.splicer
+
+      <ul>
+        <li><a href="source/api/index.html#module-reflexgraph.splicer">module</a>
+</li>
+      </ul></li>
+      <li>
+    reflexgraph.taskboard
+
+      <ul>
+        <li><a href="source/api/index.html#module-reflexgraph.taskboard">module</a>
+</li>
+      </ul></li>
+      <li>
+    reflexgraph.webapp
+
+      <ul>
+        <li><a href="source/api/index.html#module-reflexgraph.webapp">module</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe">ReflexRecipe (class in reflexgraph.splicer)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult">RegressionGateResult (class in reflexgraph.regression)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe.rejoin_label">rejoin_label (reflexgraph.splicer.ReflexRecipe attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe.rejoin_node">rejoin_node (reflexgraph.splicer.ReflexRecipe attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.removed_edges">removed_edges (reflexgraph.graph_ir.GraphDiff attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.removed_nodes">removed_nodes (reflexgraph.graph_ir.GraphDiff attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.webapp.render_dashboard_html">render_dashboard_html() (in module reflexgraph.webapp)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.reproduced_in_sim">reproduced_in_sim (reflexgraph.residuals.CalibrationResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.residual_errors">residual_errors (reflexgraph.residuals.CalibrationResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.SkillNode.role">role (reflexgraph.graph_ir.SkillNode attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.run_calibrate_residual">run_calibrate_residual() (in module reflexgraph.core)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.run_full_gauntlet">run_full_gauntlet() (in module reflexgraph.regression)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.run_gauntlet">run_gauntlet() (in module reflexgraph.core)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.run_regression_gate">run_regression_gate() (in module reflexgraph.regression)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.run_splice_reflex">run_splice_reflex() (in module reflexgraph.core)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.RunResult">RunResult (class in reflexgraph.core)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -920,19 +1546,191 @@ window.runMermaid = runMermaid;</script>
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.status">status (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.save">save() (reflexgraph.graph_ir.PolicyGraph method)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.save">(reflexgraph.residuals.CalibrationResult method)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.secondary_faults">secondary_faults (reflexgraph.residuals.CalibrationResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.TaskboardModel.sensor_meta">sensor_meta (reflexgraph.taskboard.TaskboardModel attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.webapp.serve_dashboard">serve_dashboard() (in module reflexgraph.webapp)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.sim_match_score">sim_match_score (reflexgraph.residuals.CalibrationResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.sim_repro_telemetry">sim_repro_telemetry (reflexgraph.residuals.CalibrationResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.PhysicsEngine.simulate_trial">simulate_trial() (reflexgraph.sim_engine.PhysicsEngine method)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.NeighborBBox.size_mm">size_mm (reflexgraph.taskboard.NeighborBBox attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.SkillNode.skill">skill (reflexgraph.graph_ir.SkillNode attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe.skill">(reflexgraph.splicer.ReflexRecipe attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.SkillNode">SkillNode (class in reflexgraph.graph_ir)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.summary">summary (project_pkg.core.RunResult attribute)</a>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.ReflexEdge.source">source (reflexgraph.graph_ir.ReflexEdge attribute)</a>
 </li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe.source_node">source_node (reflexgraph.splicer.ReflexRecipe attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.spec">spec (reflexgraph.taskboard.BaySpec property)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.splice_reflex">splice_reflex() (in module reflexgraph.splicer)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.spliced_fault_triggers">spliced_fault_triggers (reflexgraph.graph_ir.GraphDiff attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.SpliceResult.spliced_faults">spliced_faults (reflexgraph.splicer.SpliceResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.SpliceResult">SpliceResult (class in reflexgraph.splicer)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.standard">standard (reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.RunResult.status">status (reflexgraph.core.RunResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.success">success (reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.GauntletCase.suite">suite (reflexgraph.regression.GauntletCase attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.RunResult.summary">summary (reflexgraph.core.RunResult attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.summary">(reflexgraph.graph_ir.GraphDiff attribute)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="source/api/index.html#project_pkg.core.RunResult.to_dict">to_dict() (project_pkg.core.RunResult method)</a>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.ReflexEdge.target">target (reflexgraph.graph_ir.ReflexEdge attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.SkillNode.target_bay">target_bay (reflexgraph.graph_ir.SkillNode attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.target_depth_mm">target_depth_mm (reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.TaskboardModel">TaskboardModel (class in reflexgraph.taskboard)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.to_bart_graph_spec">to_bart_graph_spec() (reflexgraph.graph_ir.PolicyGraph method)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.SpliceResult.to_compact_dict">to_compact_dict() (reflexgraph.splicer.SpliceResult method)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.core.RunResult.to_dict">to_dict() (reflexgraph.core.RunResult method)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphDiff.to_dict">(reflexgraph.graph_ir.GraphDiff method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphValidationReport.to_dict">(reflexgraph.graph_ir.GraphValidationReport method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.to_dict">(reflexgraph.graph_ir.PolicyGraph method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.ReflexEdge.to_dict">(reflexgraph.graph_ir.ReflexEdge method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.graph_ir.SkillNode.to_dict">(reflexgraph.graph_ir.SkillNode method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.to_dict">(reflexgraph.regression.EvaluationReport method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.regression.RegressionGateResult.to_dict">(reflexgraph.regression.RegressionGateResult method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.to_dict">(reflexgraph.residuals.CalibrationResult method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.to_dict">(reflexgraph.residuals.ObservedFailureTrace method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.PerturbationSpec.to_dict">(reflexgraph.sim_engine.PerturbationSpec method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.to_dict">(reflexgraph.sim_engine.TrialTelemetry method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.BaySpec.to_dict">(reflexgraph.taskboard.BaySpec method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.to_dict">(reflexgraph.taskboard.ConnectorSpec method)</a>
+</li>
+        <li><a href="source/api/index.html#reflexgraph.taskboard.NeighborBBox.to_dict">(reflexgraph.taskboard.NeighborBBox method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.to_json">to_json() (reflexgraph.graph_ir.PolicyGraph method)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.TaskboardModel.to_summary_dict">to_summary_dict() (reflexgraph.taskboard.TaskboardModel method)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphValidationReport.topological_order">topological_order (reflexgraph.graph_ir.GraphValidationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.total_trials">total_trials (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.CalibrationResult.trace_id">trace_id (reflexgraph.residuals.CalibrationResult attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.trace_id">(reflexgraph.residuals.ObservedFailureTrace attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="source/api/index.html#reflexgraph.regression.EvaluationReport.trials">trials (reflexgraph.regression.EvaluationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry">TrialTelemetry (class in reflexgraph.sim_engine)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.splicer.ReflexRecipe.trigger_label">trigger_label (reflexgraph.splicer.ReflexRecipe attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphValidationReport.valid">valid (reflexgraph.graph_ir.GraphValidationReport attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.validate_graph">validate_graph() (in module reflexgraph.graph_ir)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.splicer.SpliceResult.validation">validation (reflexgraph.splicer.SpliceResult attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.version">version (reflexgraph.graph_ir.PolicyGraph attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.GraphValidationReport.warnings">warnings (reflexgraph.graph_ir.GraphValidationReport attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.taskboard.ConnectorSpec.width_mm">width_mm (reflexgraph.taskboard.ConnectorSpec attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.graph_ir.PolicyGraph.workspace_bounds_mm">workspace_bounds_mm (reflexgraph.graph_ir.PolicyGraph attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Y">Y</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.sim_engine.PerturbationSpec.yaw_err_deg">yaw_err_deg (reflexgraph.sim_engine.PerturbationSpec attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Z">Z</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.zed_pose_slip_mm">zed_pose_slip_mm (reflexgraph.residuals.ObservedFailureTrace attribute)</a>
+
+      <ul>
+        <li><a href="source/api/index.html#reflexgraph.sim_engine.TrialTelemetry.zed_pose_slip_mm">(reflexgraph.sim_engine.TrialTelemetry attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.zed_xy_residual_mm">zed_xy_residual_mm (reflexgraph.residuals.ObservedFailureTrace attribute)</a>
+</li>
+      <li><a href="source/api/index.html#reflexgraph.residuals.ObservedFailureTrace.zed_yaw_residual_deg">zed_yaw_residual_deg (reflexgraph.residuals.ObservedFailureTrace attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -984,7 +1782,7 @@ By Trushant Adeshara
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>

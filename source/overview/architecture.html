@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Architecture &#8212; Project Name Documentation</title>
+    <title>Architecture &#8212; ReflexGraph Documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=203abdac" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=d6049aeb" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -381,7 +381,7 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "neutral", "theme");
             await mermaid.initialize(
-                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+                {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
                 ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
                 }
             );
@@ -407,7 +407,7 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "neutral", "theme");
 mermaid.initialize(
-    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 44, "rankSpacing": 56, "padding": 18, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "14px"}},
+    {...{"startOnLoad": false, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 46, "padding": 16, "htmlLabels": true, "useMaxWidth": true}, "sequence": {"mirrorActors": false, "useMaxWidth": true}, "themeVariables": {"fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "fontSize": "17px"}},
     ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "neutral" },
     }
 );
@@ -417,15 +417,16 @@ window.runMermaid = runMermaid;</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'source/overview/architecture';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../_static/js/responsive-nav.js?v=421567d3"></script>
+    <script src="../../_static/js/mermaid-interactive.js?v=8202828b"></script>
     <link rel="icon" href="../../_static/logo.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Changelog" href="changelog.html" />
+    <link rel="next" title="Implementation Blueprint &amp; Trilogy Context" href="implementation.html" />
     <link rel="prev" title="Overview" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.1.0" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -556,7 +557,7 @@ window.runMermaid = runMermaid;</script>
     <img src="../../_static/logo.svg" class="logo__image only-light pst-js-only" alt=""/>
   
   
-    <p class="title logo__title">Project Name</p>
+    <p class="title logo__title">ReflexGraph</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -570,7 +571,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/trushant05/reflexgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -581,7 +582,7 @@ window.runMermaid = runMermaid;</script>
           
           
           
-          <a href="https://github.com/trushant05/project-slug/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
+          <a href="https://github.com/trushant05/reflexgraph/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
         </li>
 </ul></div>
         <div class="sidebar-primary-item">
@@ -597,7 +598,7 @@ window.runMermaid = runMermaid;</script>
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../../index.html">
-                    Project Name
+                    ReflexGraph
                 </a>
             </li>
         </ul>
@@ -605,6 +606,7 @@ window.runMermaid = runMermaid;</script>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Overview</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implementation.html">Implementation Blueprint &amp; Trilogy Context</a></li>
 <li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
@@ -687,7 +689,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug" target="_blank"
+      <li><a href="https://github.com/trushant05/reflexgraph" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -704,7 +706,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug/edit/main/docs/source/overview/architecture.md" target="_blank"
+      <li><a href="https://github.com/trushant05/reflexgraph/edit/main/docs/source/overview/architecture.md" target="_blank"
    class="btn btn-sm btn-source-edit-button dropdown-item"
    title="Suggest edit"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -721,7 +723,7 @@ window.runMermaid = runMermaid;</script>
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug/issues/new?title=Issue%20on%20page%20%2Fsource/overview/architecture.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/trushant05/reflexgraph/issues/new?title=Issue%20on%20page%20%2Fsource/overview/architecture.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -844,7 +846,8 @@ window.runMermaid = runMermaid;</script>
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#system-diagram">System Diagram</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#system-dataflow">System Dataflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#surgical-reflex-splicing-topology-v0-v3">Surgical Reflex Splicing Topology (<code class="docutils literal notranslate"><span class="pre">v0</span> <span class="pre">→</span> <span class="pre">v3</span></code>)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-responsibilities">Module Responsibilities</a></li>
 </ul>
             </nav>
@@ -859,17 +862,50 @@ window.runMermaid = runMermaid;</script>
                   
   <section class="tex2jax_ignore mathjax_ignore" id="architecture">
 <h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h1>
-<section id="system-diagram">
-<h2>System Diagram<a class="headerlink" href="#system-diagram" title="Link to this heading">#</a></h2>
+<section id="system-dataflow">
+<h2>System Dataflow<a class="headerlink" href="#system-dataflow" title="Link to this heading">#</a></h2>
 <pre  class="mermaid">
         flowchart TD
-    USER[Operator or AI Agent Harness] --&gt; SKILL[skills/project-skill/SKILL.md]
-    SKILL --&gt; CLI[project-cli&lt;br/&gt;src/project_pkg/cli.py]
-    CLI --&gt; CORE[Core Orchestrator&lt;br/&gt;src/project_pkg/core.py]
-    CORE --&gt;|&quot;--mode sim&quot;| SIM[Simulation Driver&lt;br/&gt;src/project_pkg/drivers/sim.py]
-    CORE --&gt;|&quot;--mode hardware --confirm&quot;| HW[Hardware Driver&lt;br/&gt;src/project_pkg/drivers/hardware.py]
-    SIM --&gt; RESULT[RunResult JSON + Artifacts]
-    HW --&gt; RESULT
+    PPLX[Perplexity Portable Computer&lt;br/&gt;PPLX 27B Local] --&gt; SKILL[skills/reflexgraph/SKILL.md]
+    SKILL --&gt;|&quot;compact JSON &lt;450 tok&quot;| CLI[reflexgraph CLI&lt;br/&gt;src/reflexgraph/cli.py]
+    CLI --&gt; CORE[Core Orchestrator&lt;br/&gt;src/reflexgraph/core.py]
+
+    CORE --&gt; IR[ReflexGraph IR &amp; Taskboard&lt;br/&gt;graph_ir.py + taskboard.py]
+    CORE --&gt; CAL[Residual Calibrator&lt;br/&gt;src/reflexgraph/residuals.py]
+    IR --&gt; SPLICE[Surgical Reflex Splicer&lt;br/&gt;src/reflexgraph/splicer.py]
+    CAL --&gt; ENG[Pluggable Physics Engine&lt;br/&gt;src/reflexgraph/sim_engine.py]
+
+    ENG --&gt;|&quot;--engine mujoco&quot;| MJ[Calibrated Contact Solver]
+    ENG --&gt;|&quot;--engine bart&quot;| BART[Upstream BART / RoboSim Bridge]
+    SPLICE --&gt; GATE[Zero-Regression Gate&lt;br/&gt;src/reflexgraph/regression.py]
+    MJ --&gt; GATE
+    BART --&gt; GATE
+
+    GATE --&gt;|&quot;--mode sim&quot;| SIM[ZED Replay + Web UI :8081&lt;br/&gt;drivers/sim.py + webapp.py]
+    GATE --&gt;|&quot;--mode hardware --confirm&quot;| HW[reBot Arm + Orin ZED Driver&lt;br/&gt;drivers/hardware.py]
+    </pre></section>
+<section id="surgical-reflex-splicing-topology-v0-v3">
+<span id="surgical-reflex-splicing-topology-v0--v3"></span><h2>Surgical Reflex Splicing Topology (<code class="docutils literal notranslate"><span class="pre">v0</span> <span class="pre">→</span> <span class="pre">v3</span></code>)<a class="headerlink" href="#surgical-reflex-splicing-topology-v0-v3" title="Link to this heading">#</a></h2>
+<p>All six nominal spine nodes (<code class="docutils literal notranslate"><span class="pre">n0_pregrasp</span> <span class="pre">→</span> <span class="pre">n5_release_verify</span></code>) remain untouched across every version. Fault edges branch ONLY on measured physical failure triggers and rejoin cleanly without introducing cycles:</p>
+<pre  class="mermaid">
+        flowchart TD
+    N0[n0_pregrasp&lt;br/&gt;MoveToPregrasp] --&gt; N1[n1_grasp&lt;br/&gt;CloseGripper]
+    N1 --&gt; N2[n2_lift&lt;br/&gt;LiftClear]
+    N2 --&gt; N3[n3_approach&lt;br/&gt;MoveAboveBay]
+    N3 --&gt; N4[n4_insert&lt;br/&gt;LinearInsert]
+    N4 --&gt; N5[n5_release_verify&lt;br/&gt;ReleaseAndVerify]
+
+    N1 --&gt;|&quot;on_fault: low_friction_slip&quot;| RX1[rx_force_ramp_regrasp&lt;br/&gt;ForceRampRegrasp]
+    RX1 --&gt;|&quot;on_recovery_ok&quot;| N2
+
+    N3 --&gt;|&quot;on_fault: neighbor_corridor_collision&quot;| RX4[rx_vertical_dropin&lt;br/&gt;VerticalClearanceDropIn]
+    RX4 --&gt;|&quot;on_recovery_ok&quot;| N4
+
+    N4 --&gt;|&quot;on_fault: sfp_cage_lip_wedge&quot;| RX2[rx_sfp_leadin_wiggle&lt;br/&gt;CompliantLeadInWiggle]
+    RX2 --&gt;|&quot;on_recovery_ok&quot;| N5
+
+    N4 --&gt;|&quot;on_fault: sc_key_mismatch&quot;| RX3[rx_sc_key_align&lt;br/&gt;KeyAlignRotateAndSeat]
+    RX3 --&gt;|&quot;on_recovery_ok&quot;| N5
     </pre></section>
 <section id="module-responsibilities">
 <h2>Module Responsibilities<a class="headerlink" href="#module-responsibilities" title="Link to this heading">#</a></h2>
@@ -881,25 +917,49 @@ window.runMermaid = runMermaid;</script>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td class="text-left"><p><strong>CLI Layer</strong></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/project_pkg/cli.py</span></code></p></td>
-<td class="text-left"><p>Argument parsing, subcommands, and compact JSON emission.</p></td>
+<tr class="row-even"><td class="text-left"><p><strong>ReflexGraph IR</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/reflexgraph/graph_ir.py</span></code></p></td>
+<td class="text-left"><p>Versioned typed <code class="docutils literal notranslate"><span class="pre">PolicyGraph</span></code> DAG, JSON/BART serialization, cycle &amp; safety bounds validation, structural <code class="docutils literal notranslate"><span class="pre">diff_graphs</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><strong>Core Workflow</strong></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/project_pkg/core.py</span></code></p></td>
-<td class="text-left"><p>Domain orchestration, validation, and <code class="docutils literal notranslate"><span class="pre">--confirm</span></code> safety gates.</p></td>
+<tr class="row-odd"><td class="text-left"><p><strong>Optics Taskboard</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/reflexgraph/taskboard.py</span></code></p></td>
+<td class="text-left"><p>Exact MSA SFP (<code class="docutils literal notranslate"><span class="pre">13.9</span> <span class="pre">×</span> <span class="pre">9.2</span> <span class="pre">mm</span></code>) &amp; keyed SC (<code class="docutils literal notranslate"><span class="pre">9.4</span> <span class="pre">×</span> <span class="pre">9.4</span> <span class="pre">mm</span></code>) geometry across Bay 1 Nominal, Bay 2 Tight-Fit, Bay 3 Crowded (<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">mm</span></code> pitch).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Physics Engine</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/reflexgraph/sim_engine.py</span></code></p></td>
+<td class="text-left"><p>Deterministic contact/slip/corridor/keyway solver (<code class="docutils literal notranslate"><span class="pre">--engine</span> <span class="pre">mujoco</span></code>), upstream BART adapter (<code class="docutils literal notranslate"><span class="pre">--engine</span> <span class="pre">bart</span></code>), and live <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> 96 GB VRAM probe.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Residual Calibrator</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/reflexgraph/residuals.py</span></code></p></td>
+<td class="text-left"><p>MAP inverse solver estimating <code class="docutils literal notranslate"><span class="pre">(friction_mu,</span> <span class="pre">pose_offset_mm,</span> <span class="pre">yaw_err_deg,</span> <span class="pre">key_rot_deg,</span> <span class="pre">occupied_neighbor_bboxes)</span></code> from ZED + torque failure traces.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Surgical Splicer</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/reflexgraph/splicer.py</span></code></p></td>
+<td class="text-left"><p>Grafts minimal reflex branches onto failing nodes while guaranteeing <code class="docutils literal notranslate"><span class="pre">nominal_path_preserved</span> <span class="pre">=</span> <span class="pre">True</span></code> and DAG acyclicity.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Zero-Regression Gate</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/reflexgraph/regression.py</span></code></p></td>
+<td class="text-left"><p>48-trial gauntlet (12 nominal Bay 1 lock + 36 perturbed P1/P2/P3 trials) verifying strict gain with <code class="docutils literal notranslate"><span class="pre">0.0%</span></code> nominal regression.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>Sim Driver</strong></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/project_pkg/drivers/sim.py</span></code></p></td>
-<td class="text-left"><p>Zero-hardware digital twin or deterministic replay backend.</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/reflexgraph/drivers/sim.py</span></code></p></td>
+<td class="text-left"><p>Zero-hardware ZED X Nano replay driver backed by <code class="docutils literal notranslate"><span class="pre">assets/sample_zed_taskboard_scene.json</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>Hardware Driver</strong></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/project_pkg/drivers/hardware.py</span></code></p></td>
-<td class="text-left"><p>Real device / SDK / LAN / sensor integration.</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/reflexgraph/drivers/hardware.py</span></code></p></td>
+<td class="text-left"><p>Guarded Seeed Studio reBot Arm (<code class="docutils literal notranslate"><span class="pre">rebotArm_ctrl</span></code> / ROS2 YAML bridge with <code class="docutils literal notranslate"><span class="pre">22</span> <span class="pre">mm</span></code> Z-floor &amp; torque caps) + Jetson Orin AGX ZED LAN capture.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Compact JSON CLI</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/reflexgraph/cli.py</span></code></p></td>
+<td class="text-left"><p>10-command CLI emitting <code class="docutils literal notranslate"><span class="pre">&lt;450</span></code>-token deterministic JSON payloads tuned for <code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Obsidian Web UI</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/reflexgraph/webapp.py</span></code></p></td>
+<td class="text-left"><p>Zero-CDN stdlib HTTP dashboard (<code class="docutils literal notranslate"><span class="pre">:8081</span></code>) displaying interactive DAG Diff SVG, bay heatmap, VRAM gauge, and <code class="docutils literal notranslate"><span class="pre">v0</span> <span class="pre">→</span> <span class="pre">v3</span></code> chart.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>Agent Skill</strong></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">skills/project-skill/SKILL.md</span></code></p></td>
-<td class="text-left"><p>Optional instructions for local AI harnesses (e.g., Perplexity Portable Computer).</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">skills/reflexgraph/SKILL.md</span></code></p></td>
+<td class="text-left"><p>Idiomatic Perplexity Portable Computer instructions enforcing local execution and <code class="docutils literal notranslate"><span class="pre">--confirm</span></code> safety gating.</p></td>
 </tr>
 </tbody>
 </table>
@@ -928,11 +988,11 @@ window.runMermaid = runMermaid;</script>
       </div>
     </a>
     <a class="right-next"
-       href="changelog.html"
+       href="implementation.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Changelog</p>
+        <p class="prev-next-title">Implementation Blueprint &amp; Trilogy Context</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -954,7 +1014,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#system-diagram">System Diagram</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#system-dataflow">System Dataflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#surgical-reflex-splicing-topology-v0-v3">Surgical Reflex Splicing Topology (<code class="docutils literal notranslate"><span class="pre">v0</span> <span class="pre">→</span> <span class="pre">v3</span></code>)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-responsibilities">Module Responsibilities</a></li>
 </ul>
   </nav></div>
@@ -989,7 +1050,7 @@ By Trushant Adeshara
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>

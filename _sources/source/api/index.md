@@ -1,21 +1,49 @@
 # API Reference
 
-Auto-generated Python API documentation for `project_pkg`.
+Auto-generated Python API documentation for `reflexgraph`.
 
 ```{eval-rst}
-.. automodule:: project_pkg.core
+.. automodule:: reflexgraph.graph_ir
    :members:
    :undoc-members:
 
-.. automodule:: project_pkg.cli
+.. automodule:: reflexgraph.taskboard
    :members:
    :undoc-members:
 
-.. automodule:: project_pkg.drivers.sim
+.. automodule:: reflexgraph.sim_engine
    :members:
    :undoc-members:
 
-.. automodule:: project_pkg.drivers.hardware
+.. automodule:: reflexgraph.residuals
+   :members:
+   :undoc-members:
+
+.. automodule:: reflexgraph.splicer
+   :members:
+   :undoc-members:
+
+.. automodule:: reflexgraph.regression
+   :members:
+   :undoc-members:
+
+.. automodule:: reflexgraph.core
+   :members:
+   :undoc-members:
+
+.. automodule:: reflexgraph.cli
+   :members:
+   :undoc-members:
+
+.. automodule:: reflexgraph.webapp
+   :members:
+   :undoc-members:
+
+.. automodule:: reflexgraph.drivers.sim
+   :members:
+   :undoc-members:
+
+.. automodule:: reflexgraph.drivers.hardware
    :members:
    :undoc-members:
 ```

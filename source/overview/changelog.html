@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; Project Name Documentation</title>
+    <title>Changelog &#8212; ReflexGraph Documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=203abdac" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=d6049aeb" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -59,15 +59,16 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'source/overview/changelog';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../_static/js/responsive-nav.js?v=421567d3"></script>
+    <script src="../../_static/js/mermaid-interactive.js?v=8202828b"></script>
     <link rel="icon" href="../../_static/logo.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Getting Started" href="../getting_started/index.html" />
-    <link rel="prev" title="Architecture" href="architecture.html" />
+    <link rel="prev" title="Implementation Blueprint &amp; Trilogy Context" href="implementation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.1.0" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -198,7 +199,7 @@
     <img src="../../_static/logo.svg" class="logo__image only-light pst-js-only" alt=""/>
   
   
-    <p class="title logo__title">Project Name</p>
+    <p class="title logo__title">ReflexGraph</p>
   
 </a></div>
         <div class="sidebar-primary-item"><ul class="navbar-icon-links"
@@ -212,7 +213,7 @@
           
           
           
-          <a href="https://github.com/trushant05/project-slug" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/trushant05/reflexgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
         <li class="nav-item">
           
@@ -223,7 +224,7 @@
           
           
           
-          <a href="https://github.com/trushant05/project-slug/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
+          <a href="https://github.com/trushant05/reflexgraph/issues" title="Issues" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-circle-dot fa-lg" aria-hidden="true"></i><span class="visually-hidden">Issues</span></a>
         </li>
 </ul></div>
         <div class="sidebar-primary-item">
@@ -239,7 +240,7 @@
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../../index.html">
-                    Project Name
+                    ReflexGraph
                 </a>
             </li>
         </ul>
@@ -247,6 +248,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="implementation.html">Implementation Blueprint &amp; Trilogy Context</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Changelog</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
@@ -329,7 +331,7 @@
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug" target="_blank"
+      <li><a href="https://github.com/trushant05/reflexgraph" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -346,7 +348,7 @@
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug/edit/main/docs/source/overview/changelog.md" target="_blank"
+      <li><a href="https://github.com/trushant05/reflexgraph/edit/main/docs/source/overview/changelog.md" target="_blank"
    class="btn btn-sm btn-source-edit-button dropdown-item"
    title="Suggest edit"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -363,7 +365,7 @@
       
       
       
-      <li><a href="https://github.com/trushant05/project-slug/issues/new?title=Issue%20on%20page%20%2Fsource/overview/changelog.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/trushant05/reflexgraph/issues/new?title=Issue%20on%20page%20%2Fsource/overview/changelog.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -486,7 +488,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0-initial-release">v0.1.0 — Initial Release</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0-dell-pro-precision-nvidia-perplexity-hackathon-release">v0.1.0: Dell Pro Precision × NVIDIA × Perplexity Hackathon Release</a></li>
 </ul>
             </nav>
         </div>
@@ -500,11 +502,14 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
-<section id="v0-1-0-initial-release">
-<span id="v010--initial-release"></span><h2>v0.1.0 — Initial Release<a class="headerlink" href="#v0-1-0-initial-release" title="Link to this heading">#</a></h2>
+<section id="v0-1-0-dell-pro-precision-nvidia-perplexity-hackathon-release">
+<span id="v010-dell-pro-precision--nvidia--perplexity-hackathon-release"></span><h2>v0.1.0: Dell Pro Precision × NVIDIA × Perplexity Hackathon Release<a class="headerlink" href="#v0-1-0-dell-pro-precision-nvidia-perplexity-hackathon-release" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Initialized standalone project repository from the pure-black Sphinx Book template.</p></li>
-<li><p>Added core package (<code class="docutils literal notranslate"><span class="pre">project_pkg</span></code>), compact JSON CLI (<code class="docutils literal notranslate"><span class="pre">project-cli</span></code>), dual <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">sim|hardware</span></code> drivers, smoke tests, and automated GitHub Pages documentation workflow.</p></li>
+<li><p><strong>ReflexGraph IR (<code class="docutils literal notranslate"><span class="pre">graph_ir.py</span></code>):</strong> Added versioned typed <code class="docutils literal notranslate"><span class="pre">PolicyGraph</span></code> DAG (<code class="docutils literal notranslate"><span class="pre">SkillNode</span></code>, <code class="docutils literal notranslate"><span class="pre">ReflexEdge</span></code>), Kahn cycle detection, workspace/force safety envelope checks, BART <code class="docutils literal notranslate"><span class="pre">graph-as-policy</span></code> export, and structural <code class="docutils literal notranslate"><span class="pre">diff_graphs</span></code>.</p></li>
+<li><p><strong>3×SFP + 3×SC Taskboard &amp; Pluggable Physics (<code class="docutils literal notranslate"><span class="pre">taskboard.py</span></code>, <code class="docutils literal notranslate"><span class="pre">sim_engine.py</span></code>):</strong> Modeled MSA SFF-8432 SFP (<code class="docutils literal notranslate"><span class="pre">13.9</span> <span class="pre">×</span> <span class="pre">9.2</span> <span class="pre">mm</span></code>) and keyed SC (<code class="docutils literal notranslate"><span class="pre">9.4</span> <span class="pre">×</span> <span class="pre">9.4</span> <span class="pre">mm</span></code>) bays across Nominal, Tight-Fit (<code class="docutils literal notranslate"><span class="pre">0.15</span> <span class="pre">mm</span></code> + <code class="docutils literal notranslate"><span class="pre">μ=0.16</span></code>), and Crowded (<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">mm</span></code> pitch) regimes, plus <code class="docutils literal notranslate"><span class="pre">--engine</span> <span class="pre">mujoco|bart</span></code> adapters and live <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> 96 GB VRAM probe.</p></li>
+<li><p><strong>Online Residual Calibrator &amp; Surgical Splicer (<code class="docutils literal notranslate"><span class="pre">residuals.py</span></code>, <code class="docutils literal notranslate"><span class="pre">splicer.py</span></code>, <code class="docutils literal notranslate"><span class="pre">regression.py</span></code>):</strong> Implemented MAP failure residual calibration (<code class="docutils literal notranslate"><span class="pre">0.955–0.999</span></code> sim match), 4 typed reflex primitives, and adversarial zero-regression gating (<strong>16.7% → 94.4%</strong> perturbed pass rate, <strong>0.0%</strong> Bay 1 nominal regression).</p></li>
+<li><p><strong>Dual Drivers, Compact CLI &amp; Offline Web Dashboard (<code class="docutils literal notranslate"><span class="pre">drivers/</span></code>, <code class="docutils literal notranslate"><span class="pre">cli.py</span></code>, <code class="docutils literal notranslate"><span class="pre">webapp.py</span></code>):</strong> Added bundled ZED X Nano replay scene, guarded Seeed Studio reBot Arm ROS2 YAML deployment (<code class="docutils literal notranslate"><span class="pre">--confirm</span></code>), 10 <code class="docutils literal notranslate"><span class="pre">&lt;450</span></code>-token JSON CLI subcommands, and a zero-CDN Obsidian DAG Diff dashboard (<code class="docutils literal notranslate"><span class="pre">:8081</span></code>).</p></li>
+<li><p><strong>Packaging &amp; Agent Integration:</strong> Added Pixi 0.63 workspace (<code class="docutils literal notranslate"><span class="pre">pixi.toml</span></code>), multi-target Pixi <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile</span></code> (<code class="docutils literal notranslate"><span class="pre">runtime</span></code> + <code class="docutils literal notranslate"><span class="pre">docs</span></code>), <code class="docutils literal notranslate"><span class="pre">skills/reflexgraph/SKILL.md</span></code> for <code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code>, 16 unit tests, and 1-page hackathon brief.</p></li>
 </ul>
 </section>
 </section>
@@ -521,12 +526,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="architecture.html"
+       href="implementation.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Architecture</p>
+        <p class="prev-next-title">Implementation Blueprint &amp; Trilogy Context</p>
       </div>
     </a>
     <a class="right-next"
@@ -556,7 +561,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0-initial-release">v0.1.0 — Initial Release</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-1-0-dell-pro-precision-nvidia-perplexity-hackathon-release">v0.1.0: Dell Pro Precision × NVIDIA × Perplexity Hackathon Release</a></li>
 </ul>
   </nav></div>
 
@@ -590,7 +595,7 @@ By Trushant Adeshara
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 22, 2026.
   <br/>
 </p>
   </div>
