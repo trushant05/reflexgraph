@@ -73,6 +73,23 @@ Offline agentic robotics toolkits (e.g., UC Berkeley + NVIDIA **BART**) synthesi
 
 ---
 
+## Perplexity Portable Computer Setup (Dell Pro Max T2 · RTX PRO 6000)
+
+Install **Perplexity Portable Computer** locally on your **Dell Pro Max T2 (NVIDIA RTX PRO 6000 Blackwell, 96 GB ECC VRAM)**, enable **`PPLX 27B`** (0 cloud credits), and point it at [skills/reflexgraph/SKILL.md](skills/reflexgraph/SKILL.md):
+
+- **Linux (`PPLX 27B`):**
+  ```bash
+  sudo curl -fsSL https://packages.perplexity.ai/perplexity.gpg -o /usr/share/keyrings/perplexity.gpg
+  echo "deb [signed-by=/usr/share/keyrings/perplexity.gpg] https://packages.perplexity.ai/deb stable main" \
+    | sudo tee /etc/apt/sources.list.d/perplexity.list
+  sudo apt-get update && sudo apt-get install -y perplexity
+  ```
+- **Windows:** Install the Perplexity app for Windows (`perplexity.ai/hub/products/computer-for-windows`) and enable **`PPLX 27B`** under Settings.
+
+For the full Dell Pro Max T2 production engineering checklist, MuJoCo/BART bridge roadmap, Jetson Orin ZED edge service spec, and agent handoff guide, see [AGENTS.md](AGENTS.md).
+
+---
+
 ## Connecting Physical Hardware (`--mode hardware`)
 
 ```bash
