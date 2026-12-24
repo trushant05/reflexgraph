@@ -5,10 +5,51 @@
 - **Recommended Package Manager:** [Pixi](https://pixi.sh) `>= 0.63` (zero-sudo, reproducible environments on `linux-64`, `linux-aarch64`, `osx-arm64`, `win-64`) **or** Python `>= 3.10` (core `reflexgraph` uses pure Python stdlib with zero mandatory third-party runtime dependencies!).
 - **Optional Container Runtime:** Docker + Docker Compose (`docker/Dockerfile` targets `runtime` and `docs`).
 - **Optional Physical Cell (`--mode hardware`):**
-  - Dell Pro Max T2 workstation with NVIDIA RTX PRO 6000 Blackwell (96 GB VRAM) running Perplexity Portable Computer (`PPLX 27B`) locally
+  - **Dell Pro Max T2** workstation with NVIDIA RTX PRO 6000 Blackwell (96 GB ECC VRAM) running **Perplexity Portable Computer (`PPLX 27B`)** locally
   - Seeed Studio **reBot Arm** (`rebotArm_ctrl` / ROS2 bridge on LAN)
-  - **NVIDIA Jetson Orin AGX + Stereolabs ZED X Nano** over LAN
+  - **NVIDIA Jetson Orin AGX** (with ZED Expansion Card) + **Stereolabs ZED X Nano** (or Jetson Thor) over LAN
   - 3D-printed `180 × 120 × 28 mm` 3×SFP + 3×SC Datacenter Optics Taskboard
+
+## Perplexity Portable Computer Setup (Dell Pro Max T2 · RTX PRO 6000)
+
+Install **Perplexity Portable Computer** locally on your Dell Pro Max T2, enable **`PPLX 27B`** (**0 cloud credits**; RTX PRO workstations run `PPLX 27B` only), and point it at `skills/reflexgraph/SKILL.md`:
+
+::::{tab-set}
+:sync-group: platform
+
+:::{tab-item} Linux
+:sync: linux
+
+```bash
+sudo curl -fsSL https://packages.perplexity.ai/perplexity.gpg -o /usr/share/keyrings/perplexity.gpg
+echo "deb [signed-by=/usr/share/keyrings/perplexity.gpg] https://packages.perplexity.ai/deb stable main" \
+  | sudo tee /etc/apt/sources.list.d/perplexity.list
+sudo apt-get update
+sudo apt-get install -y perplexity
+```
+:::
+
+:::{tab-item} macOS
+:sync: macos
+
+```zsh
+# For zero-hardware simulation and development on macOS, use Pixi or Python below.
+# Target hackathon local inference runs on Dell Pro Max T2 (Linux or Windows) with PPLX 27B.
+pixi install -e default
+```
+:::
+
+:::{tab-item} Windows
+:sync: windows
+
+```powershell
+# Install the Perplexity app for Windows:
+#   https://perplexity.ai/hub/products/computer-for-windows
+# Then open Settings -> Local Models and enable PPLX 27B (0 cloud credits).
+```
+:::
+
+::::
 
 :::{admonition} Synced Platform Selector
 :class: tip
