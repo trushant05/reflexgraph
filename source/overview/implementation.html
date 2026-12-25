@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Implementation Blueprint &amp; Trilogy Context &#8212; ReflexGraph Documentation</title>
+    <title>Implementation Blueprint &amp; Dell Pro Max T2 Build Plan &#8212; ReflexGraph Documentation</title>
   
   
   
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.1.0" />
-    <meta name="docbuild:last-update" content="Dec 22, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 25, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -248,7 +248,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Implementation Blueprint &amp; Trilogy Context</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Implementation Blueprint &amp; Dell Pro Max T2 Build Plan</a></li>
 <li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
@@ -478,7 +478,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Implementation Blueprint & Trilogy Context</h1>
+    <h1>Implementation Blueprint & Dell Pro Max T2 Build Plan</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -490,8 +490,9 @@
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connected-hackathon-trilogy-100-standalone-repos">Connected Hackathon Trilogy (100% Standalone Repos)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-reflexgraph-extends-bart-s-6-offline-tools">How ReflexGraph Extends BART’s 6 Offline Tools</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-hardware-integration-specification">Physical Hardware Integration Specification</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#self-contained-pixi-docker-architecture">Self-Contained Pixi &amp; Docker Architecture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-repo-mechanical-contract-3sfp-3sc-optics-taskboard">Cross-Repo Mechanical Contract: 3×SFP + 3×SC Optics Taskboard</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-hardware-cell-safety-matrix">Physical Hardware Cell &amp; Safety Matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#milestone-dell-pro-max-t2-build-roadmap">7-Milestone Dell Pro Max T2 Build Roadmap</a></li>
 </ul>
             </nav>
         </div>
@@ -503,16 +504,16 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="implementation-blueprint-trilogy-context">
-<span id="implementation-blueprint--trilogy-context"></span><h1>Implementation Blueprint &amp; Trilogy Context<a class="headerlink" href="#implementation-blueprint-trilogy-context" title="Link to this heading">#</a></h1>
-<p>This page captures the complete implementation specification, hardware integration roadmap, and cross-project synergy so engineers (and AI coding agents reading <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>) can extend <strong>ReflexGraph</strong> cleanly on dedicated hardware.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="implementation-blueprint-dell-pro-max-t2-build-plan">
+<span id="implementation-blueprint--dell-pro-max-t2-build-plan"></span><h1>Implementation Blueprint &amp; Dell Pro Max T2 Build Plan<a class="headerlink" href="#implementation-blueprint-dell-pro-max-t2-build-plan" title="Link to this heading">#</a></h1>
+<p>This page captures the complete engineering specification, BART differentiation, cross-repo mechanical contract, hardware safety matrix, and 7-milestone production build roadmap for <strong>ReflexGraph</strong> on a <strong>Dell Pro Max T2 (NVIDIA RTX PRO 6000 Blackwell, 96 GB ECC VRAM)</strong> (mirrored for coding agents in root <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>).</p>
 <section id="connected-hackathon-trilogy-100-standalone-repos">
 <h2>Connected Hackathon Trilogy (100% Standalone Repos)<a class="headerlink" href="#connected-hackathon-trilogy-100-standalone-repos" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Entry</p></th>
 <th class="head text-left"><p>Repository</p></th>
-<th class="head text-left"><p>Dell Workstation &amp; Model</p></th>
+<th class="head text-left"><p>Dell Workstation &amp; Local Model</p></th>
 <th class="head text-left"><p>Role in Closed-Loop Story</p></th>
 </tr>
 </thead>
@@ -524,7 +525,7 @@
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>2</strong></p></td>
 <td class="text-left"><p><a class="reference external" href="https://github.com/trushant05/rapidprototyper">RapidPrototyper</a></p></td>
-<td class="text-left"><p><strong>Dell Pro Precision GB10</strong> (128 GB Unified) · <code class="docutils literal notranslate"><span class="pre">Qwen</span> <span class="pre">3.8</span> <span class="pre">27B</span></code></p></td>
+<td class="text-left"><p><strong>Dell Pro Precision with GB10</strong> (128 GB Unified) · <code class="docutils literal notranslate"><span class="pre">Qwen</span> <span class="pre">3.8</span> <span class="pre">27B</span></code></p></td>
 <td class="text-left"><p>Voice-designs, DFM-repairs, slices, and 3D-prints the compact 3×SFP + 3×SC taskboard on Bambu Lab P2S over LAN.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>3</strong></p></td>
@@ -536,8 +537,8 @@
 </table>
 </div>
 <div class="note admonition">
-<p class="admonition-title">Standalone Guarantee</p>
-<p>Although the three projects connect physically, <strong>ReflexGraph</strong> ships its own 3×SFP + 3×SC geometry (<code class="docutils literal notranslate"><span class="pre">taskboard.py</span></code>), captured ZED X Nano sample scene (<code class="docutils literal notranslate"><span class="pre">assets/sample_zed_taskboard_scene.json</span></code>), and zero-hardware physics solver so reviewers can verify the complete <code class="docutils literal notranslate"><span class="pre">v0</span> <span class="pre">→</span> <span class="pre">v3</span></code> gauntlet without installing the other repositories.</p>
+<p class="admonition-title">Standalone &amp; Judging Compliance</p>
+<p>Although the three projects connect physically, <strong>ReflexGraph</strong> ships its own 3×SFP + 3×SC geometry (<code class="docutils literal notranslate"><span class="pre">taskboard.py</span></code>), captured ZED X Nano sample scene (<code class="docutils literal notranslate"><span class="pre">assets/sample_zed_taskboard_scene.json</span></code>), and zero-hardware physics solver so reviewers can verify the complete <code class="docutils literal notranslate"><span class="pre">v0</span> <span class="pre">→</span> <span class="pre">v3</span></code> gauntlet without installing the other repositories. On the <strong>Dell Pro Max T2</strong>, <strong>Perplexity Portable Computer (<code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code>)</strong> runs co-resident with local GPU physics inside <strong>96 GB ECC VRAM</strong> (<strong>0 cloud credits</strong>).</p>
 </div>
 </section>
 <section id="how-reflexgraph-extends-bart-s-6-offline-tools">
@@ -574,34 +575,78 @@
 </table>
 </div>
 </section>
-<section id="physical-hardware-integration-specification">
-<h2>Physical Hardware Integration Specification<a class="headerlink" href="#physical-hardware-integration-specification" title="Link to this heading">#</a></h2>
-<ol class="arabic simple">
-<li><p><strong>Seeed Studio reBot Arm (<code class="docutils literal notranslate"><span class="pre">src/reflexgraph/drivers/hardware.py</span></code>):</strong></p>
-<ul class="simple">
-<li><p>Configure <code class="docutils literal notranslate"><span class="pre">REBOT_CONFIG_YAML</span></code> (<code class="docutils literal notranslate"><span class="pre">B601-DM</span></code> Damiao or <code class="docutils literal notranslate"><span class="pre">B601-RS</span></code> RobStride) and optional <code class="docutils literal notranslate"><span class="pre">REBOT_ROS2_NAMESPACE</span></code> in <code class="docutils literal notranslate"><span class="pre">.env</span></code>.</p></li>
-<li><p>Enforced safety limits: <code class="docutils literal notranslate"><span class="pre">table_z_floor_mm</span> <span class="pre">&gt;=</span> <span class="pre">22.0</span></code>, <code class="docutils literal notranslate"><span class="pre">max_joint_torque_nm</span> <span class="pre">&lt;=</span> <span class="pre">2.2</span></code>, <code class="docutils literal notranslate"><span class="pre">max_axial_force_n</span> <span class="pre">&lt;=</span> <span class="pre">15.0</span></code>, and mandatory <code class="docutils literal notranslate"><span class="pre">--confirm</span></code> on <code class="docutils literal notranslate"><span class="pre">deploy</span> <span class="pre">--mode</span> <span class="pre">hardware</span></code>.</p></li>
-</ul>
-</li>
-<li><p><strong>Jetson Orin AGX + ZED X Nano Capture:</strong></p>
-<ul class="simple">
-<li><p>Configure <code class="docutils literal notranslate"><span class="pre">ZED_ORIN_HOST</span></code> and <code class="docutils literal notranslate"><span class="pre">ZED_STREAM_PORT</span></code> in <code class="docutils literal notranslate"><span class="pre">.env</span></code> to stream metric 3D SFP/SC poses and neighbor bounding boxes over LAN (<code class="docutils literal notranslate"><span class="pre">pyzed.sl</span></code>).</p></li>
-</ul>
-</li>
-<li><p><strong>Upstream BART GPU Physics (<code class="docutils literal notranslate"><span class="pre">--engine</span> <span class="pre">bart</span></code>):</strong></p>
-<ul class="simple">
-<li><p>Point <code class="docutils literal notranslate"><span class="pre">BART_ROOT</span></code> in <code class="docutils literal notranslate"><span class="pre">.env</span></code> at a local checkout of <code class="docutils literal notranslate"><span class="pre">Berkeley-Agentic-Robotics-Toolkit</span></code> on the RTX PRO 6000 (96 GB) so <code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code> (~18.4 GB) and GPU sim (~14.3 GB) execute co-resident with ~63 GB headroom.</p></li>
-</ul>
-</li>
-</ol>
+<section id="cross-repo-mechanical-contract-3sfp-3sc-optics-taskboard">
+<span id="cross-repo-mechanical-contract-3sfp--3sc-optics-taskboard"></span><h2>Cross-Repo Mechanical Contract: 3×SFP + 3×SC Optics Taskboard<a class="headerlink" href="#cross-repo-mechanical-contract-3sfp-3sc-optics-taskboard" title="Link to this heading">#</a></h2>
+<p>The physical taskboard fabricated by Entry #2 (<code class="docutils literal notranslate"><span class="pre">rapidprototyper</span></code>) matches <code class="docutils literal notranslate"><span class="pre">src/reflexgraph/taskboard.py</span></code> directly:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Feature</p></th>
+<th class="head text-left"><p>Exact Mechanical Specification</p></th>
+<th class="head text-left"><p>Purpose in Manipulation Gauntlet</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Board Envelope</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">180.0</span> <span class="pre">×</span> <span class="pre">120.0</span> <span class="pre">×</span> <span class="pre">28.0</span> <span class="pre">mm</span></code></p></td>
+<td class="text-left"><p>Clamped rigidly to robot table via 4 M4 (<code class="docutils literal notranslate"><span class="pre">4.4</span> <span class="pre">mm</span></code>) tabs</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>MSA SFF-8432 SFP/SFP+ Cages (×3)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">13.9</span> <span class="pre">×</span> <span class="pre">9.2</span> <span class="pre">mm</span></code> aperture, depth <code class="docutils literal notranslate"><span class="pre">14.5</span> <span class="pre">mm</span></code>, latch <code class="docutils literal notranslate"><span class="pre">14.0</span> <span class="pre">mm</span></code>, bevel <code class="docutils literal notranslate"><span class="pre">0.60</span> <span class="pre">mm</span></code>, nominal force <code class="docutils literal notranslate"><span class="pre">3.4</span> <span class="pre">N</span></code>, mass <code class="docutils literal notranslate"><span class="pre">32</span> <span class="pre">g</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">bay1_sfp</span></code>, <code class="docutils literal notranslate"><span class="pre">bay2_sfp</span></code>, <code class="docutils literal notranslate"><span class="pre">bay3_sfp</span></code> along <code class="docutils literal notranslate"><span class="pre">Y=+26</span> <span class="pre">mm</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>IEC 61754-4 Keyed SC Bulkheads (×3)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">9.4</span> <span class="pre">×</span> <span class="pre">9.4</span> <span class="pre">mm</span></code> aperture + <code class="docutils literal notranslate"><span class="pre">2.4</span> <span class="pre">×</span> <span class="pre">1.6</span> <span class="pre">mm</span></code> top keyway, depth <code class="docutils literal notranslate"><span class="pre">11.0</span> <span class="pre">mm</span></code>, bevel <code class="docutils literal notranslate"><span class="pre">0.45</span> <span class="pre">mm</span></code>, nominal force <code class="docutils literal notranslate"><span class="pre">2.9</span> <span class="pre">N</span></code>, mass <code class="docutils literal notranslate"><span class="pre">18</span> <span class="pre">g</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">bay1_sc</span></code>, <code class="docutils literal notranslate"><span class="pre">bay2_sc</span></code>, <code class="docutils literal notranslate"><span class="pre">bay3_sc</span></code> along <code class="docutils literal notranslate"><span class="pre">Y=-26</span> <span class="pre">mm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Progressive 3-Bay Difficulty</strong></p></td>
+<td class="text-left"><p><strong>Bay 1 Nominal</strong> (<code class="docutils literal notranslate"><span class="pre">X=-55</span> <span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">0.40</span> <span class="pre">mm</span></code> clr, <code class="docutils literal notranslate"><span class="pre">μ=0.42</span></code>), <strong>Bay 2 Tight-Fit</strong> (<code class="docutils literal notranslate"><span class="pre">X=0</span> <span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">0.15</span> <span class="pre">mm</span></code> clr, <code class="docutils literal notranslate"><span class="pre">μ=0.16</span></code>), <strong>Bay 3 Crowded</strong> (<code class="docutils literal notranslate"><span class="pre">X=+55</span> <span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">0.25</span> <span class="pre">mm</span></code> clr, <code class="docutils literal notranslate"><span class="pre">4.0</span> <span class="pre">mm</span></code> neighbor corridor + twin <code class="docutils literal notranslate"><span class="pre">22</span> <span class="pre">mm</span></code> dummy boots)</p></td>
+<td class="text-left"><p>Locks Bay 1 at <code class="docutils literal notranslate"><span class="pre">100.0%</span></code> (<code class="docutils literal notranslate"><span class="pre">0.0%</span></code> regression) while driving P1/P2/P3 physical faults</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Optical Fiducials &amp; Staging</strong></p></td>
+<td class="text-left"><p>4 corner <code class="docutils literal notranslate"><span class="pre">13</span> <span class="pre">×</span> <span class="pre">13</span> <span class="pre">mm</span></code> AprilTag / ChArUco pads + 6-slot transceiver pickup rail</p></td>
+<td class="text-left"><p>Sub-millimeter ZED X Nano 6-DoF registration + repeatable pickup</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="self-contained-pixi-docker-architecture">
-<span id="self-contained-pixi--docker-architecture"></span><h2>Self-Contained Pixi &amp; Docker Architecture<a class="headerlink" href="#self-contained-pixi-docker-architecture" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">pixi.toml</span></code></strong> pins cross-platform environments (<code class="docutils literal notranslate"><span class="pre">linux-64</span></code>, <code class="docutils literal notranslate"><span class="pre">linux-aarch64</span></code>, <code class="docutils literal notranslate"><span class="pre">osx-arm64</span></code>, <code class="docutils literal notranslate"><span class="pre">win-64</span></code>) with isolated <code class="docutils literal notranslate"><span class="pre">default</span></code>, <code class="docutils literal notranslate"><span class="pre">hardware</span></code>, and <code class="docutils literal notranslate"><span class="pre">docs</span></code> features and tasks (<code class="docutils literal notranslate"><span class="pre">smoke-test</span></code>, <code class="docutils literal notranslate"><span class="pre">test</span></code>, <code class="docutils literal notranslate"><span class="pre">gauntlet</span></code>, <code class="docutils literal notranslate"><span class="pre">serve</span></code>, <code class="docutils literal notranslate"><span class="pre">docs-build</span></code>, <code class="docutils literal notranslate"><span class="pre">docs-serve</span></code>).</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">docker/Dockerfile</span></code></strong> builds multi-target <code class="docutils literal notranslate"><span class="pre">runtime</span></code> and <code class="docutils literal notranslate"><span class="pre">docs</span></code> containers from <code class="docutils literal notranslate"><span class="pre">ghcr.io/prefix-dev/pixi:latest</span></code>; <code class="docutils literal notranslate"><span class="pre">docker/docker-compose.yml</span></code> enables optional NVIDIA GPU passthrough.</p></li>
-<li><p><strong>Agent Handoff:</strong> See root <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> for full architectural invariants, deferred Web UI polish notes, and mandatory pre-commit verification commands.</p></li>
-</ul>
+<section id="physical-hardware-cell-safety-matrix">
+<span id="physical-hardware-cell--safety-matrix"></span><h2>Physical Hardware Cell &amp; Safety Matrix<a class="headerlink" href="#physical-hardware-cell-safety-matrix" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Subsystem</p></th>
+<th class="head text-left"><p>Interface / Env Vars</p></th>
+<th class="head text-left"><p>Safety &amp; Engineering Invariant</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Seeed Studio reBot Arm</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">REBOT_ARM_HOST</span></code>, <code class="docutils literal notranslate"><span class="pre">REBOT_ARM_PORT</span></code>, <code class="docutils literal notranslate"><span class="pre">REBOT_CONFIG_YAML</span></code> (<code class="docutils literal notranslate"><span class="pre">B601-DM</span></code> / <code class="docutils literal notranslate"><span class="pre">B601-RS</span></code>), <code class="docutils literal notranslate"><span class="pre">REBOT_ROS2_NAMESPACE</span></code>, <code class="docutils literal notranslate"><span class="pre">REBOT_CAN_INTERFACE</span></code></p></td>
+<td class="text-left"><p>Mandatory <code class="docutils literal notranslate"><span class="pre">--confirm</span></code> on <code class="docutils literal notranslate"><span class="pre">deploy</span> <span class="pre">--mode</span> <span class="pre">hardware</span></code>, <code class="docutils literal notranslate"><span class="pre">table_z_floor_mm</span> <span class="pre">&gt;=</span> <span class="pre">22.0</span></code>, <code class="docutils literal notranslate"><span class="pre">max_joint_vel_deg_s</span> <span class="pre">&lt;=</span> <span class="pre">35.0</span></code>, <code class="docutils literal notranslate"><span class="pre">max_joint_torque_nm</span> <span class="pre">&lt;=</span> <span class="pre">2.2</span></code>, <code class="docutils literal notranslate"><span class="pre">max_axial_force_n</span> <span class="pre">&lt;=</span> <span class="pre">15.0</span></code>, <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code> watchdog, slow dry-run <code class="docutils literal notranslate"><span class="pre">REBOT_SPEED_SCALE=0.25</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Jetson Orin AGX (or Thor) + ZED X Nano</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ORIN_ZED_URL</span></code> (<code class="docutils literal notranslate"><span class="pre">edge/orin_zed_server.py</span></code>), <code class="docutils literal notranslate"><span class="pre">ZED_CAMERA_SERIAL</span></code>, <code class="docutils literal notranslate"><span class="pre">ZED_SVO2_PATH</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pyzed.sl</span></code> metric RGB-D + 4-corner AprilTag board pose + occupied neighbor bbox detection + post-grasp slip tracking (<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/taskboard/scene</span></code>, <code class="docutils literal notranslate"><span class="pre">/api/trace/latest</span></code>, <code class="docutils literal notranslate"><span class="pre">/api/camera/frame.jpg</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Local Physics &amp; Upstream BART</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BART_HOME</span></code>, <code class="docutils literal notranslate"><span class="pre">ROBOSIMSTUDIO_URL</span></code>, <code class="docutils literal notranslate"><span class="pre">MUJOCO_GL=egl</span></code>, <code class="docutils literal notranslate"><span class="pre">REFLEXGRAPH_TASKBOARD_STL</span></code></p></td>
+<td class="text-left"><p>Real hollow-pocket MuJoCo MJCF (<code class="docutils literal notranslate"><span class="pre">CoACD</span></code> / box-decomposed cages) + upstream BART <code class="docutils literal notranslate"><span class="pre">graph-as-policy</span></code> / <code class="docutils literal notranslate"><span class="pre">robosimstudio</span></code> bridge co-resident with <code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code> inside 96 GB VRAM.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="milestone-dell-pro-max-t2-build-roadmap">
+<span id="7-milestone-dell-pro-max-t2-build-roadmap"></span><h2>7-Milestone Dell Pro Max T2 Build Roadmap<a class="headerlink" href="#milestone-dell-pro-max-t2-build-roadmap" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Dell Pro Max T2 Bring-Up &amp; Perplexity Portable Computer:</strong> Verify <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> (96 GB ECC VRAM), Pixi (<code class="docutils literal notranslate"><span class="pre">default</span></code>, <code class="docutils literal notranslate"><span class="pre">hardware</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code>), install Perplexity Portable Computer (<code class="docutils literal notranslate"><span class="pre">PPLX</span> <span class="pre">27B</span></code>), and test <code class="docutils literal notranslate"><span class="pre">skills/reflexgraph/SKILL.md</span></code> live tool calls.</p></li>
+<li><p><strong>Real MuJoCo MJCF Cell + Upstream BART Bridge:</strong> Author <code class="docutils literal notranslate"><span class="pre">assets/mjcf/{taskboard_3sfp_3sc,rebot_cell}.xml</span></code> with convex collision decomposition and force/torque sensors, integrate <code class="docutils literal notranslate"><span class="pre">mujoco.rollout</span></code> batch evaluation, and wire live <code class="docutils literal notranslate"><span class="pre">--engine</span> <span class="pre">bart</span></code> dispatch to local <code class="docutils literal notranslate"><span class="pre">BART_HOME</span></code> / <code class="docutils literal notranslate"><span class="pre">ROBOSIMSTUDIO_URL</span></code>.</p></li>
+<li><p><strong>Jetson Orin AGX + ZED X Nano Edge Service (<code class="docutils literal notranslate"><span class="pre">edge/orin_zed_server.py</span></code>):</strong> Implement <code class="docutils literal notranslate"><span class="pre">pyzed.sl</span></code> + AprilTag board registration, neighbor boot bbox detection, post-grasp slip tracking, and LAN HTTP/MJPEG endpoints.</p></li>
+<li><p><strong>Seeed Studio reBot Arm ROS2 / CAN Controller (<code class="docutils literal notranslate"><span class="pre">drivers/rebot_ros2.py</span></code>):</strong> Stream validated <code class="docutils literal notranslate"><span class="pre">PolicyGraph</span></code> plans over ROS2 / CAN (<code class="docutils literal notranslate"><span class="pre">B601-DM</span></code> / <code class="docutils literal notranslate"><span class="pre">B601-RS</span></code>) with 50 Hz watchdog, drop-proof park teardown, slow dry-run speed scaling, and live <code class="docutils literal notranslate"><span class="pre">ObservedFailureTrace</span></code> emission.</p></li>
+<li><p><strong>Live Closed-Loop Calibration &amp; Paired CRN Gate:</strong> Fit real physical failure traces (<code class="docutils literal notranslate"><span class="pre">--trace</span> <span class="pre">&lt;live.json&gt;</span></code>) against live MuJoCo/BART rollouts and enforce paired Common Random Numbers (<code class="docutils literal notranslate"><span class="pre">0.0%</span></code> Bay 1 regression).</p></li>
+<li><p><strong>Production Obsidian DAG Diff &amp; Telemetry Studio (<code class="docutils literal notranslate"><span class="pre">webapp.py</span></code>):</strong> Fix SVG <code class="docutils literal notranslate"><span class="pre">height</span></code> / spliced label spacing / <code class="docutils literal notranslate"><span class="pre">v3</span></code> chart margin, add interactive pan/zoom node diff inspector, live Orin ZED camera feed, reBot torque/Z-depth strip chart, live <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> 96 GB VRAM meter, two-step <code class="docutils literal notranslate"><span class="pre">--confirm</span></code> modal, and E-Stop / Park button (zero CDNs).</p></li>
+<li><p><strong>Physical Proof, Docs &amp; Submission Pack:</strong> Execute the real physical <code class="docutils literal notranslate"><span class="pre">v0</span></code> fail -&gt; online calibrate -&gt; surgical splice -&gt; zero-regression re-run on the printed 3×SFP + 3×SC taskboard, capture real photos &amp; VRAM logs into <code class="docutils literal notranslate"><span class="pre">docs/</span></code>, and export <code class="docutils literal notranslate"><span class="pre">brief/one_page_brief.pdf</span></code>.</p></li>
+</ol>
 </section>
 </section>
 
@@ -654,8 +699,9 @@
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connected-hackathon-trilogy-100-standalone-repos">Connected Hackathon Trilogy (100% Standalone Repos)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-reflexgraph-extends-bart-s-6-offline-tools">How ReflexGraph Extends BART’s 6 Offline Tools</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-hardware-integration-specification">Physical Hardware Integration Specification</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#self-contained-pixi-docker-architecture">Self-Contained Pixi &amp; Docker Architecture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-repo-mechanical-contract-3sfp-3sc-optics-taskboard">Cross-Repo Mechanical Contract: 3×SFP + 3×SC Optics Taskboard</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-hardware-cell-safety-matrix">Physical Hardware Cell &amp; Safety Matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#milestone-dell-pro-max-t2-build-roadmap">7-Milestone Dell Pro Max T2 Build Roadmap</a></li>
 </ul>
   </nav></div>
 
@@ -689,7 +735,7 @@ By Trushant Adeshara
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 22, 2026.
+  Last updated on Dec 25, 2026.
   <br/>
 </p>
   </div>
